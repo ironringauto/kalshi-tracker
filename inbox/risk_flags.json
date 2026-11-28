@@ -1,1 +1,24 @@
-{"date": "2026-11-27", "national_risk": "med", "national_reason": "Brent ~+8% since Mon ($89.37 to $96.57) on Houthi strikes at Saudi Jazan/Ras Tanura and Hormuz tanker mine reports; RBOB +5.5c over 3 sessions. US gasoline stocks 3% above 5-yr avg, so pass-through likely muted.", "states": {}, "sources": [{"title": "Brent Settles at $96.57 as Houthi Attacks on Saudi Refineries and Hormuz Mine Reports Stoke Supply Fears", "url": "https://gsmglobalnews.com/article/d20261126-brent96571.html", "date": "2026-11-26"}, {"title": "Oil Prices Rise After Attacks on Middle East Energy Facilities", "url": "https://en.sedaily.com/world/2026/11/27/oil-prices-rise-after-attacks-on-middle-east-energy", "date": "2026-11-27"}, {"title": "Oil prices rise after Houthis say they attacked Saudi refinery", "url": "https://www.cnbc.com/2026/11/25/oil-wti-brent-hormuz-middle-east.html", "date": "2026-11-25"}, {"title": "Gasoline futures near lowest since early March; EIA stocks +1.7M bbl", "url": "https://tradingeconomics.com/commodity/gasoline/news/604438", "date": "2026-11-25"}], "made_utc": "2026-11-27T13:44:49Z"}
+{
+ "date": "2026-11-28",
+ "national_risk": "med",
+ "national_reason": "Brent ~$96, up ~4% on the week on Houthi strikes at Saudi Ras Tanura/Jazan and Hormuz tanker attacks; OPEC+ meets Sun Nov 29. RBOB +3.9c over 3 sessions (flat Fri). Retail still drifting lower, so pass-through likely muted.",
+ "states": {},
+ "sources": [
+  {
+   "title": "Oil Climbs to $96 as Middle East Attacks Persist",
+   "url": "https://wisevoter.com/world/2026/11/28/brent-crude-climbs-middle-east-attacks",
+   "date": "2026-11-28"
+  },
+  {
+   "title": "Houthi Strikes Hit Saudi Refinery, and Brent Near $96 Heads for First Weekly Gain in a Month",
+   "url": "https://www.fx.co/en/analysis/464979",
+   "date": "2026-11-27"
+  },
+  {
+   "title": "Oil rises on supply concerns as Iran claims mine strikes on ships",
+   "url": "https://www.cnbc.com/amp/2026/11/26/oil-wti-brent-hormuz-iran-saudi-arabia.html",
+   "date": "2026-11-26"
+  }
+ ],
+ "made_utc": "2026-11-28T13:44:49+00:00"
+}
