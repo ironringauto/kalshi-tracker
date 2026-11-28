@@ -1,22 +1,22 @@
 {
- "News Desk": {
-  "time_utc": "2026-11-28T11:14:47+00:00",
-  "logged": 0,
-  "note": "Quiet holiday news; Huang Dec 1 closed-door House interview (oath unclear) and BTC/NFL/RBI already priced; no 8c+ edge"
- },
- "News Pulse": {
-  "time_utc": "2026-11-28T13:38:00+00:00",
-  "logged": 0,
-  "note": "Quiet Saturday AM; no movers; no market-settling news (Falklands, Afghanistan, OpenAI-Apple suit)"
- },
- "Gas Risk Scan": {
-  "time_utc": "2026-11-28T13:44:51+00:00",
-  "logged": 0,
-  "note": "national med: Brent ~$96 (+4% wk) on Mideast attacks; retail still easing"
- },
- "Research Picks": {
-  "time_utc": "2026-11-27T22:54:31+00:00",
-  "logged": 2,
-  "note": "Milwaukee (DET without Cade+Duren) and LA Clippers (NOP without Murray)"
- }
+  "News Desk": {
+    "time_utc": "2026-11-28T11:14:47+00:00",
+    "logged": 0,
+    "note": "Quiet holiday news; Huang Dec 1 closed-door House interview (oath unclear) and BTC/NFL/RBI already priced; no 8c+ edge"
+  },
+  "News Pulse": {
+    "time_utc": "2026-11-28T14:38:17+00:00",
+    "logged": 0,
+    "note": "Quiet Saturday morning; no market-moving news, no movers"
+  },
+  "Gas Risk Scan": {
+    "time_utc": "2026-11-28T13:44:51+00:00",
+    "logged": 0,
+    "note": "national med: Brent ~$96 (+4% wk) on Mideast attacks; retail still easing"
+  },
+  "Research Picks": {
+    "time_utc": "2026-11-27T22:54:31+00:00",
+    "logged": 2,
+    "note": "Milwaukee (DET without Cade+Duren) and LA Clippers (NOP without Murray)"
+  }
 }
