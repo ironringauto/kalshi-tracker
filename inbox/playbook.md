@@ -17,3 +17,4 @@ graded results support it. Keep each line to one sentence with the numbers. Neve
 - "When will the AP call this race" ideas went 0-4. Election-call timing is not a source of edge.
 
 ## Lessons from the tasks
+- 2026-11-29 News desk: politics ideas (AP-call timing, concessions, resignations, press-sec picks) went 1-6 for -$21.78 while all graded low-confidence ideas went 1-6; log politics only when the settling fact has already happened.
