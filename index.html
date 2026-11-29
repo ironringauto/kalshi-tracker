@@ -159,6 +159,16 @@ footer{color:var(--muted);font-size:12px}
     </div>
   </section>
 
+  <section>
+    <div class="sec-head"><h2>What the bot has learned</h2><span class="chip" id="ls-chip">—</span></div>
+    <div class="card">
+      <p class="note">The bot re-grades everything every 10 minutes and applies these rules on its own. It can only get more careful: it retires and blocks, it never raises a limit. The research tasks read the same rules before each run.</p>
+      <div class="tbl"><table><thead><tr><th>Rule in force</th></tr></thead><tbody id="ls-rules"></tbody></table></div>
+      <h3>Real money by market</h3>
+      <div class="tbl"><table><thead><tr><th>Market</th><th class="n">Real bets</th><th class="n">Won</th><th class="n">Lost</th><th class="n">Profit</th><th>Status</th></tr></thead><tbody id="ls-live"></tbody></table></div>
+    </div>
+  </section>
+
   <div class="lane"><span>Lane 3</span>Practice lab · paper money, testing ideas before any real money</div>
   <section>
     <div class="sec-head"><h2>Practice scorecard</h2><span class="chip">Paper money</span></div>
@@ -387,7 +397,21 @@ footer{color:var(--muted);font-size:12px}
 
     renderShort();
     renderEvent();
+    renderLessons();
     renderCharts();
+  }
+
+  function renderLessons() {
+    const L = DATA.lessons || {};
+    const rules = L.rules || [];
+    set('ls-chip', L.made_utc ? rules.length + ' rules in force' : 'Starting up');
+    fill('ls-rules', rules, (tr, r) => { cell(tr, r); });
+    const nm = (s) => s === 'KXAAAGASD' ? 'US gas (national)' : s === 'KXDIESELD' ? 'US diesel' : s.startsWith('KXAAAGASD') ? s.slice(9) + ' gas' : s;
+    const rows = (L.live_by_series || []).slice().sort((a, b) => b.bets - a.bets).slice(0, 12);
+    fill('ls-live', rows, (tr, r) => {
+      cell(tr, nm(r.series), 'nw'); cell(tr, cnt(r.bets), 'n'); cell(tr, cnt(r.won), 'n'); cell(tr, cnt(r.lost), 'n');
+      cell(tr, signed(N(r.pnl)), 'n', Math.sign(N(r.pnl))); pill(tr, r.blocked ? 'Blocked' : 'Trading', r.blocked ? 'lost' : 'won');
+    });
   }
 
   function renderEvent() {

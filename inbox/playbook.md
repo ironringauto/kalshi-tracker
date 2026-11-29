@@ -1,0 +1,19 @@
+# Playbook: what we have learned
+
+Every scheduled task reads this file and data.json "lessons" before doing its work, and applies both.
+A task may add ONE dated line at the bottom of "Lessons from the tasks" per run, only when 5 or more
+graded results support it. Keep each line to one sentence with the numbers. Never delete lines.
+
+## Standing lessons (Nov 2026)
+- Only one proven edge so far: betting against long shots in daily gas markets (+2.3% per dollar over 8,500 paper bets).
+- Public news and obvious patterns are already in the price. An idea needs a reason the crowd is wrong, not just news.
+- Big, popular markets (S&P, Nasdaq, Bitcoin, headline events) are priced by professionals. Prefer small, overlooked markets.
+- Small samples lie: research picks went from 10-3 to 16-10. Judge nothing on fewer than 30 results; real money needs about 300.
+- Losses cluster: related bets on one day lose together. Do not log several ideas that depend on the same outcome.
+- A big change (new CEO, new QB, new coach, rule change) breaks base rates. Use 6-8 past examples, and skip or go low-confidence right after a change.
+- Options around big events are priced for bigger moves than usually happen. Betting on market drops lost over 5 years.
+- Selling early and stop-losses cost more than they save in the gas bets. Protection comes from small size and sitting out.
+- The gas bets need pump prices to keep falling. Rising crude oil means fewer good bets and more losses.
+- "When will the AP call this race" ideas went 0-4. Election-call timing is not a source of edge.
+
+## Lessons from the tasks
