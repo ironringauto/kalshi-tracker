@@ -1,24 +1,34 @@
 {
- "date": "2026-11-28",
+ "date": "2026-11-29",
  "national_risk": "med",
- "national_reason": "Brent ~$96, up ~4% on the week on Houthi strikes at Saudi Ras Tanura/Jazan and Hormuz tanker attacks; OPEC+ meets Sun Nov 29. RBOB +3.9c over 3 sessions (flat Fri). Retail still drifting lower, so pass-through likely muted.",
+ "national_reason": "Brent ~$95-96 after first weekly gain of Nov on Houthi strikes at Saudi refineries and Hormuz tanker attacks; RBOB +3.8c over 3 sessions (flat Fri). OPEC+ holding quotas flat (neutral). Retail had been drifting lower, so pass-through likely muted.",
  "states": {},
  "sources": [
   {
-   "title": "Oil Climbs to $96 as Middle East Attacks Persist",
-   "url": "https://wisevoter.com/world/2026/11/28/brent-crude-climbs-middle-east-attacks",
+   "title": "Brent Settles at $95.44 on Gulf Supply Risk",
+   "url": "https://wisevoter.com/world/2026/11/28/brent-crude-settles-gulf-supply-risk",
    "date": "2026-11-28"
   },
   {
-   "title": "Houthi Strikes Hit Saudi Refinery, and Brent Near $96 Heads for First Weekly Gain in a Month",
-   "url": "https://www.fx.co/en/analysis/464979",
+   "title": "Oil Posts First Weekly Gain of November as Attacks on Tankers and Saudi Facilities Revive Supply Fears",
+   "url": "https://political.org/2026/11/27/oil-posts-first-weekly-gain-of-november-as-attacks-on-tankers-and-saudi-facilities-revive-supply-fears/",
    "date": "2026-11-27"
   },
   {
-   "title": "Oil rises on supply concerns as Iran claims mine strikes on ships",
-   "url": "https://www.cnbc.com/amp/2026/11/26/oil-wti-brent-hormuz-iran-saudi-arabia.html",
-   "date": "2026-11-26"
+   "title": "Oil prices rise after Houthis say they attacked Saudi refinery",
+   "url": "https://www.cnbc.com/2026/11/25/oil-wti-brent-hormuz-middle-east.html",
+   "date": "2026-11-25"
+  },
+  {
+   "title": "OPEC+ to Keep Oil Quotas Flat in Early 2027, Delegates Say",
+   "url": "https://bloomberg.com/news/articles/2026-11-29/opec-to-keep-output-quotas-flat-in-first-quarter-delegates-say",
+   "date": "2026-11-29"
+  },
+  {
+   "title": "Pakistan to send troops to Saudi Arabia to bolster defenses following Houthi attacks",
+   "url": "https://www.npr.org/2026/11/29/nx-s1-6057111/pakistan-to-send-troops-to-saudi-arabia-to-bolster-defenses-following-houthi-attacks",
+   "date": "2026-11-29"
   }
  ],
- "made_utc": "2026-11-28T13:44:49+00:00"
+ "made_utc": "2026-11-29T13:44:07+00:00"
 }
