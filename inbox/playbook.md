@@ -18,3 +18,4 @@ graded results support it. Keep each line to one sentence with the numbers. Neve
 
 ## Lessons from the tasks
 - 2026-11-29 News desk: politics ideas (AP-call timing, concessions, resignations, press-sec picks) went 1-6 for -$21.78 while all graded low-confidence ideas went 1-6; log politics only when the settling fact has already happened.
+- 2026-11-29 Research picks: NBA picks are 8-9 (-5.9% ROI) while NHL is 5-0 (+97.7%); NBA injury-angle picks are not beating the price, so hold NBA picks to a higher bar than hockey.
