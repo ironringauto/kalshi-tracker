@@ -30,6 +30,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 var(
 main { max-width: 520px; margin: 0 auto; padding-block: 22px 40px; display: flex; flex-direction: column; gap: 16px; }
 header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 h1 { font: 700 30px/1 var(--display); letter-spacing: .01em; margin: 0; text-transform: uppercase; }
+.rf { font: 600 12px/1 var(--body); color: var(--accent); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.rf:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .fresh { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--won); box-shadow: 0 0 0 0 var(--won); animation: pulse 2s infinite; }
 .dot.stale { background: var(--muted); animation: none; }
@@ -69,12 +71,12 @@ footer { color: var(--muted); font-size: 12px; text-align: center; }
 <main>
   <header>
     <h1>Live bets</h1>
-    <div class="fresh" aria-live="polite"><span class="dot stale" id="dot"></span><span id="fresh">Loading…</span></div>
+    <div class="fresh" aria-live="polite"><span class="dot stale" id="dot"></span><span id="fresh">Loading…</span><button type="button" id="refresh" class="rf">Refresh</button></div>
   </header>
   <div id="slips">
     <div class="empty"><b>Loading your bets</b>Checking for the latest update.</div>
   </div>
-  <footer>Updates about every minute while a bet is open. Chances are the market's live prices. Read-only.</footer>
+  <footer>Fresh each time you open or refresh this page. Chances are the market's live prices. Read-only.</footer>
 </main>
 <script>
 (() => {
@@ -162,7 +164,7 @@ footer { color: var(--muted); font-size: 12px; text-align: center; }
     }
   }
   load();
-  setInterval(load, 60000);
+  $('refresh').addEventListener('click', () => { $('fresh').textContent = 'Refreshing…'; load(); });
   setInterval(tick, 5000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 })();
