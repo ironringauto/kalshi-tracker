@@ -1,34 +1,38 @@
 {
- "date": "2026-11-29",
+ "date": "2026-11-30",
  "national_risk": "med",
- "national_reason": "Brent ~$95-96 after first weekly gain of Nov on Houthi strikes at Saudi refineries and Hormuz tanker attacks; RBOB +3.8c over 3 sessions (flat Fri). OPEC+ holding quotas flat (neutral). Retail had been drifting lower, so pass-through likely muted.",
- "states": {},
+ "national_reason": "GA (33.3c) and NC (41c) gas-tax suspensions end Dec 1; ~7% of US volume could add ~1.5-2.5c to the national average if passed through quickly. Crude/RBOB otherwise calm (RBOB +2.5c 1d).",
+ "states": {
+  "GA": "33.3c/gal state gas tax returns Dec 1 as suspension expires 11:59pm Nov 30; De Haan sees 25-35c rise (Newsweek, Nov 28; WRDW, Nov 29)",
+  "NC": "41c/gal gas tax returns 12:01am Dec 1 after suspension; legislature did not extend (WataugaOnline, Nov 30; Newsweek, Nov 28)",
+  "IN": "Gasoline use tax resets to 25.5c on Dec 1, broader suspension ends Dec 4 with 50-60c jump expected Dec 5 (Newsweek, Nov 28; GasBuddy via Giant FM, Nov 30)"
+ },
  "sources": [
   {
-   "title": "Brent Settles at $95.44 on Gulf Supply Risk",
-   "url": "https://wisevoter.com/world/2026/11/28/brent-crude-settles-gulf-supply-risk",
+   "title": "NC 41-Cent Gas Tax Returns Tuesday After Temporary Suspension",
+   "url": "https://wataugaonline.com/nc-gas-tax-returns-december-1-2026-3",
+   "date": "2026-11-30"
+  },
+  {
+   "title": "US Gas Prices Are Falling - but These States Face a Spike",
+   "url": "https://www.newsweek.com/us-gas-prices-are-falling-but-these-states-face-a-spike-12775780",
    "date": "2026-11-28"
   },
   {
-   "title": "Oil Posts First Weekly Gain of November as Attacks on Tankers and Saudi Facilities Revive Supply Fears",
-   "url": "https://political.org/2026/11/27/oil-posts-first-weekly-gain-of-november-as-attacks-on-tankers-and-saudi-facilities-revive-supply-fears/",
-   "date": "2026-11-27"
-  },
-  {
-   "title": "Oil prices rise after Houthis say they attacked Saudi refinery",
-   "url": "https://www.cnbc.com/2026/11/25/oil-wti-brent-hormuz-middle-east.html",
-   "date": "2026-11-25"
-  },
-  {
-   "title": "OPEC+ to Keep Oil Quotas Flat in Early 2027, Delegates Say",
-   "url": "https://bloomberg.com/news/articles/2026-11-29/opec-to-keep-output-quotas-flat-in-first-quarter-delegates-say",
+   "title": "Fuel prices fall as Georgia gas tax suspension nears end",
+   "url": "https://www.wrdw.com/2026/11/29/fuel-prices-fall-georgia-gas-tax-suspension-nears-end/",
    "date": "2026-11-29"
   },
   {
-   "title": "Pakistan to send troops to Saudi Arabia to bolster defenses following Houthi attacks",
-   "url": "https://www.npr.org/2026/11/29/nx-s1-6057111/pakistan-to-send-troops-to-saudi-arabia-to-bolster-defenses-following-houthi-attacks",
-   "date": "2026-11-29"
+   "title": "Indiana gas prices continue to fall, state taxes resume Dec 5",
+   "url": "https://www.giant.fm/fulton-county/news/local-news/indiana-gas-prices-continue-to-fall-state-taxes-resume-dec-5/",
+   "date": "2026-11-30"
+  },
+  {
+   "title": "Oil prices set for first monthly decline since June as rifts emerge at OPEC+ meeting",
+   "url": "https://www.cnbc.com/2026/11/30/oil-prices-brent-wti-opec-iran-war.html",
+   "date": "2026-11-30"
   }
  ],
- "made_utc": "2026-11-29T13:44:07+00:00"
+ "made_utc": "2026-11-30T13:44:45+00:00"
 }
