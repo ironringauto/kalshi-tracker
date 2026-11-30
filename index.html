@@ -156,28 +156,6 @@ footer{color:var(--muted);font-size:12px}
   </section>
 
   <div class="lane"><span>Lane 2</span>Event desk · real money, you place each trade</div>
-  <section id="mybets">
-    <div class="sec-head"><h2>Your bets</h2><span class="chip" id="mb-chip">—</span></div>
-    <div class="tiles">
-      <div class="tile"><span class="lab">Cash in Kalshi<span class="tag">live</span></span><span class="big" id="mb-cash">—</span><span class="sub" id="mb-cash-sub">Same account the gas bot uses</span></div>
-      <div class="tile"><span class="lab">Your open bets, cashed out now</span><span class="big" id="mb-now">—</span><span class="sub" id="mb-now-sub">—</span></div>
-      <div class="tile"><span class="lab">If all your open bets win</span><span class="big" id="mb-win">—</span><span class="sub" id="mb-win-sub">—</span></div>
-    </div>
-    <div class="card">
-      <p class="note">Your own bets, not the gas bot's. Prices refresh every 10 minutes. To buy or cash out: tap Copy, paste into Terminal on your Mac, check the cost and payout it shows, then type <b>yes</b>. Nothing happens until you do.</p>
-      <h3>Open bets</h3>
-      <div class="glist" id="mb-bets"></div>
-      <div class="sec-head" style="margin-top:6px"><h3>Game board</h3><span class="chip" id="mb-games-chip">—</span></div>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-        <span id="mb-lg" style="display:flex;flex-wrap:wrap;gap:6px"></span>
-        <input id="mb-q" type="search" placeholder="Team" aria-label="Find a team" style="width:120px;font:inherit;font-size:12px;padding:3px 8px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--fg)">
-        <label class="note" style="display:flex;align-items:center;gap:6px">Bet size $<input id="mb-size" type="number" min="1" max="100" step="1" value="10" inputmode="numeric" style="width:60px;font:inherit;padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg)"></label>
-      </div>
-      <div class="glist scroll" id="mb-watch"></div>
-      <p class="note">NBA, NFL, college football and MLB, every game in the next 8 days. Price is what one contract costs (it pays $1 if that team wins). The arrow shows what your bet size costs and what it pays back if that team wins. A buy fills at the listed price or better, or not at all. Want a read on a game or on cashing out? Ask Claude.</p>
-    </div>
-  </section>
-
   <section>
     <div class="sec-head"><h2>Event desk</h2><span class="chip" id="ed-chip">—</span></div>
     <div class="tiles">
@@ -432,7 +410,6 @@ footer{color:var(--muted);font-size:12px}
     renderShort();
     renderEvent();
     renderLessons();
-    renderMyBets();
     renderCharts();
   }
 
@@ -724,8 +701,6 @@ footer{color:var(--muted);font-size:12px}
     }
   }
   load(); setInterval(load, 5 * 60 * 1000);
-  document.getElementById('mb-size').addEventListener('input', () => DATA && renderMyBets());
-  document.getElementById('mb-q').addEventListener('input', () => DATA && renderMyBets());
   let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => DATA && renderCharts(), 150); });
   if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => DATA && renderCharts());
 })();
