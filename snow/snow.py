@@ -610,9 +610,9 @@ def render_card(r, scale):
             f'<span class="chev" aria-hidden="true"></span></div></div>'
             f'<div class="next">Tomorrow <b>{nxt["ovn"]:.0f}"</b> · next 5 days ~{r["total5"]:.0f}" · {best_txt}{lvl_txt}</div>'
             f'<div class="qs" data-q="{r["id"]}"></div></summary><div class="cb">'
-            f'{render_report(r)}{render_wx_alerts(r)}'
+            f'<div class="cbl">{render_report(r)}</div><div class="cbr">{render_wx_alerts(r)}'
             f'<div class="bars" style="grid-template-columns:repeat({len(r["days"])},1fr)">{"".join(bars)}</div>'
-            f'{render_hourly(r)}{render_live(r)}{render_trip(r)}</div></details>')
+            f'{render_hourly(r)}{render_live(r)}{render_trip(r)}</div></div></details>')
 
 
 def render_report(r):
@@ -907,6 +907,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
 .wrap{max-width:1040px;margin:0 auto;padding:14px 12px 40px}
+@media (min-width:1100px){.wrap{max-width:1480px;padding:16px 24px 48px}}
 header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px}
 header h1{margin:0;font-size:21px}
 .stamp{color:var(--mut);font-size:12.5px}
@@ -969,6 +970,16 @@ details.reg:not([open])>summary::before{content:"▸"}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;scroll-margin-top:64px}
 .grid{align-items:start}.grid>.card{min-width:0;max-width:100%}details.card>.cb{min-width:0;overflow:hidden}
+details.card[open]{grid-column:1/-1}
+.cbl,.cbr{min-width:0}
+@media (min-width:980px){
+ details.card[open]{padding:16px 18px}
+ details.card[open]>.cb{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
+ details.card[open] .cbl .mstat{margin-top:0}
+ details.card[open] .cbr>*:first-child{margin-top:0}
+ details.card[open] .cam{flex:0 0 46%;max-width:none}
+ details.card[open] h3{font-size:22px}
+}
 details.card>summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 details.card>summary::-webkit-details-marker{display:none}
 details.card>summary .next{margin-bottom:0}
@@ -1078,7 +1089,7 @@ table.hr td.gw{color:#e0602a;font-weight:700}
 .tmfs{border:1px solid var(--line);border-radius:7px;margin-left:auto}
 .tmap{height:440px;border-radius:9px;overflow:hidden;background:#f1f4f8;border:1px solid var(--line)}
 .tmleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--mut);margin-top:6px;align-items:center}
-.tmleg b{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:4px}
+.tmleg b{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:4px;box-shadow:0 0 0 1px rgba(160,170,180,.6)}
 .tmleg .fade{opacity:.4}
 .tml{white-space:nowrap;font:600 11px/1.1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1d2733;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px #fff;pointer-events:none;transform:translate(-50%,-50%);display:inline-block}
 .tml.lift{font-weight:700;font-size:11px;color:#6b7785}.tml.lift.op{font-weight:800;font-size:11.5px;color:#111}
@@ -1378,6 +1389,8 @@ function card(el,e){
    +'<div class="mbtns">'+(e.map?'<button class="mbtn tmbtn">Trail map</button>':"")+'<button class="mbtn llbtn">Lift by lift</button><a href="'+esc(e.link)+'" target="_blank" rel="noopener">Lift report ↗</a>'+(e.maplink?'<a href="'+esc(e.maplink)+'" target="_blank" rel="noopener">Official trail map ↗</a>':"")+'</div>'
    +'<div class="llist" hidden></div><div class="tmwrap" hidden></div>';
   el.innerHTML=h;el._e=e;
+  var cardEl=el.closest("details.card");
+  if(e.map&&window.innerWidth>=980&&cardEl&&cardEl.open){var tb=el.querySelector(".tmbtn");if(tb)tb.click()}
   var q=document.querySelector('.qs[data-q="'+rid+'"]');
   if(q){var xs=e.x&&e.x.length?' · <span class="qx">@'+esc(e.x[0].h)+' posted <span class="ago" data-t="'+esc(e.x[0].t)+'"></span></span>':"";
     q.innerHTML='<span class="mpill '+cls+'">'+esc(pill)+'</span><span><b>'+e.lifts_open+'</b>/'+e.lifts_total+' lifts · <b>'+e.runs_open+'</b>/'+e.runs_total+' runs</span>'+(e.lifts_sched&&!e.lifts_open?'<span>· '+e.lifts_sched+' scheduled next</span>':"")+xs}
@@ -1447,7 +1460,7 @@ function tmap(wrap,rid,e){
   }
   function setBase(){Object.keys(bases).forEach(function(k){if(k===st.base)bases[k].addTo(m);else m.removeLayer(bases[k])});div.style.background=st.base==="sat"?"#24303c":"#f1f4f8"}
   function fit(){var fb=G.bbox?L.latLngBounds([[G.bbox[1],G.bbox[0]],[G.bbox[3],G.bbox[2]]]):bnd,pr=function(ll){return L.CRS.EPSG3857.project(ll)},p0=pr(fb.getSouthWest()),p1=pr(fb.getNorthEast()),asp=Math.abs((p1.y-p0.y)/(p1.x-p0.x));
-    if(!wrap.classList.contains("full"))div.style.height=Math.round(Math.max(300,Math.min(600,div.clientWidth*asp)))+"px";
+    if(!wrap.classList.contains("full")){var big=window.innerWidth>=980,mx=big?Math.max(520,Math.round(window.innerHeight-170)):600;div.style.height=Math.round(Math.max(big?520:300,Math.min(mx,div.clientWidth*asp)))+"px"}
     m.invalidateSize();var bb=G.bbox?L.latLngBounds([[G.bbox[1],G.bbox[0]],[G.bbox[3],G.bbox[2]]]):bnd;m.fitBounds(bb,{padding:[8,8]});m._fitZ=m.getZoom();m.setMinZoom(m._fitZ-1);m.setMaxZoom(m._fitZ+3.5);labels()}
   fetch("trailmaps/"+rid+".json").then(function(r){return r.json()}).then(function(g){
     G=g;bnd=L.latLngBounds(g.img.bounds);bases.sat=L.imageOverlay(g.img.file,bnd);bases.hill=L.imageOverlay((g.hill||g.img).file,bnd);
@@ -1481,7 +1494,9 @@ var KEY="snowOpenCards";
 function saved(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return[]}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify([].map.call(document.querySelectorAll("details.card[open]"),function(d){return d.id})))}catch(e){}}
 saved().forEach(function(id){var d=document.getElementById(id);if(d&&d.tagName==="DETAILS")d.open=true});
-document.querySelectorAll("details.card").forEach(function(d){d.addEventListener("toggle",function(){save();if(d.open){var m=d.querySelectorAll(".leaflet-container");for(var i=0;i<m.length;i++){window.dispatchEvent(new Event("resize"))}}})});
+document.querySelectorAll("details.card").forEach(function(d){d.addEventListener("toggle",function(){save();if(d.open){
+  if(window.innerWidth>=980){var w=d.querySelector(".tmwrap"),b=d.querySelector(".tmbtn");if(b&&w&&w.hasAttribute("hidden"))b.click()}
+  setTimeout(function(){window.dispatchEvent(new Event("resize"))},60)}})});
 function go(id,smooth){var d=document.getElementById(id);if(!d)return;var reg=d.closest("details.reg");if(reg)reg.open=true;if(d.tagName==="DETAILS"&&d.classList.contains("card"))d.open=true;
   setTimeout(function(){d.scrollIntoView({behavior:smooth===false?"auto":"smooth",block:"start"})},40)}
 var sel=document.getElementById("rjump");
