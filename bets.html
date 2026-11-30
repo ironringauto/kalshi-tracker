@@ -153,7 +153,11 @@ footer { color: var(--muted); font-size: 12px; text-align: center; }
   async function load() {
     try { render(await getData()); }
     catch (e) {
-      if (String(e.message) === 'none') render({ bets: [] });
+      if (String(e.message) === 'none') {
+        const box = $('slips'); box.replaceChildren();
+        const w = el('div', 'empty'); w.append(el('b', '', 'Waiting for the server'), document.createTextNode('The first update is on its way. Open kalshi in Terminal to send one now, or give it up to 10 minutes.'));
+        box.append(w); last = null; tick();
+      }
       else $('fresh').textContent = 'Could not refresh (' + e.message + '). Retrying.';
     }
   }
