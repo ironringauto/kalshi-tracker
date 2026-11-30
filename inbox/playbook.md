@@ -20,3 +20,4 @@ graded results support it. Keep each line to one sentence with the numbers. Neve
 - 2026-11-29 News desk: politics ideas (AP-call timing, concessions, resignations, press-sec picks) went 1-6 for -$21.78 while all graded low-confidence ideas went 1-6; log politics only when the settling fact has already happened.
 - 2026-11-29 Research picks: NBA picks are 8-9 (-5.9% ROI) while NHL is 5-0 (+97.7%); NBA injury-angle picks are not beating the price, so hold NBA picks to a higher bar than hockey.
 - 2026-11-30 Research picks: NBA underdogs entered at 36c or less are 1-5 (-$7.87) while NBA picks at 50c+ are 6-4; skip NBA long-shot injury angles unless a model shows a 6%+ gap.
+- 2026-11-30 Research picks: picks whose stated edge leaned on a Polymarket price gap went 2-5 (-$9.57); a cross-market price gap alone is not a reason, so require an independent injury or model edge too.
