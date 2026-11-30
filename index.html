@@ -71,6 +71,18 @@ footer{color:var(--muted);font-size:12px}
 .lane{display:flex;align-items:baseline;gap:10px;margin:14px 0 -14px;padding-top:16px;border-top:2px solid var(--fg);font-family:var(--serif);font-size:17px}
 .lane span{font-family:var(--sans);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .seg{font:inherit;font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.cp{font:inherit;font-size:12px;padding:2px 10px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;white-space:nowrap}
+.glist{display:flex;flex-direction:column}
+.glist.scroll{max-height:620px;overflow:auto}
+.gm{padding:9px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:5px}
+.gm .h{font-size:11.5px;color:var(--muted)}
+.gm .t{font-weight:500}
+.sd{display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums}
+.sd .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sd .px{font-family:var(--mono);font-size:12px;width:38px;text-align:right}
+.sd .py{color:var(--muted);font-size:12px;white-space:nowrap}
+.glist .empty{color:var(--muted);font-size:12.5px;padding:8px 0}
+.cp.done{color:var(--ok);border-color:var(--ok)}
 .seg[aria-pressed="true"]{color:var(--fg);border-color:var(--fg)}
 </style>
 </head>
@@ -144,6 +156,28 @@ footer{color:var(--muted);font-size:12px}
   </section>
 
   <div class="lane"><span>Lane 2</span>Event desk · real money, you place each trade</div>
+  <section id="mybets">
+    <div class="sec-head"><h2>Your bets</h2><span class="chip" id="mb-chip">—</span></div>
+    <div class="tiles">
+      <div class="tile"><span class="lab">Cash in Kalshi<span class="tag">live</span></span><span class="big" id="mb-cash">—</span><span class="sub" id="mb-cash-sub">Same account the gas bot uses</span></div>
+      <div class="tile"><span class="lab">Your open bets, cashed out now</span><span class="big" id="mb-now">—</span><span class="sub" id="mb-now-sub">—</span></div>
+      <div class="tile"><span class="lab">If all your open bets win</span><span class="big" id="mb-win">—</span><span class="sub" id="mb-win-sub">—</span></div>
+    </div>
+    <div class="card">
+      <p class="note">Your own bets, not the gas bot's. Prices refresh every 10 minutes. To buy or cash out: tap Copy, paste into Terminal on your Mac, check the cost and payout it shows, then type <b>yes</b>. Nothing happens until you do.</p>
+      <h3>Open bets</h3>
+      <div class="glist" id="mb-bets"></div>
+      <div class="sec-head" style="margin-top:6px"><h3>Game board</h3><span class="chip" id="mb-games-chip">—</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <span id="mb-lg" style="display:flex;flex-wrap:wrap;gap:6px"></span>
+        <input id="mb-q" type="search" placeholder="Team" aria-label="Find a team" style="width:120px;font:inherit;font-size:12px;padding:3px 8px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--fg)">
+        <label class="note" style="display:flex;align-items:center;gap:6px">Bet size $<input id="mb-size" type="number" min="1" max="100" step="1" value="10" inputmode="numeric" style="width:60px;font:inherit;padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg)"></label>
+      </div>
+      <div class="glist scroll" id="mb-watch"></div>
+      <p class="note">NBA, NFL, college football and MLB, every game in the next 8 days. Price is what one contract costs (it pays $1 if that team wins). The arrow shows what your bet size costs and what it pays back if that team wins. A buy fills at the listed price or better, or not at all. Want a read on a game or on cashing out? Ask Claude.</p>
+    </div>
+  </section>
+
   <section>
     <div class="sec-head"><h2>Event desk</h2><span class="chip" id="ed-chip">—</span></div>
     <div class="tiles">
@@ -398,7 +432,70 @@ footer{color:var(--muted);font-size:12px}
     renderShort();
     renderEvent();
     renderLessons();
+    renderMyBets();
     renderCharts();
+  }
+
+  function copyBtn(tr, label, cmd) {
+    const td = document.createElement(tr.tagName === 'TR' ? 'td' : 'span'); td.className = 'nw';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'cp'; b.textContent = label; b.title = cmd;
+    b.onclick = async () => {
+      try { await navigator.clipboard.writeText(cmd); } catch (_) {
+        const t = document.createElement('textarea'); t.value = cmd; document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); } catch (__) {} t.remove();
+      }
+      b.textContent = 'Copied'; b.classList.add('done'); setTimeout(() => { b.textContent = label; b.classList.remove('done'); }, 1800);
+    };
+    td.appendChild(b); tr.appendChild(td);
+  }
+  let MB_LG = 'All';
+  function renderMyBets() {
+    const B = DATA.my_bets || {};
+    const bets = B.bets || [], W = B.watch || [];
+    const c2 = (v) => v === null || v === undefined || v === '' ? '--' : Math.round(N(v) * 100) + '\u00a2';
+    set('mb-chip', B.error ? 'Could not read the account' : bets.length + ' open');
+    set('mb-cash', B.cash === undefined ? '—' : money(N(B.cash)));
+    const paid = bets.reduce((s, b) => s + N(b.paid), 0), now = bets.reduce((s, b) => s + N(b.cash_out_now), 0), win = bets.reduce((s, b) => s + N(b.pays_if_wins), 0);
+    set('mb-now', bets.length ? money(now) : '$0.00');
+    set('mb-now-sub', bets.length ? 'Paid ' + money(paid) + ' · ' + signed(now - paid) + ' if you sell everything now' : 'No open bets');
+    set('mb-win', bets.length ? money(win) : '$0.00');
+    set('mb-win-sub', bets.length ? signed(win - paid) + ' profit if every one wins' : '—');
+    const el = (tag, cls, txt, sign) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; if (sign) e.classList.add(sign > 0 ? 'pos' : 'neg'); return e; };
+    const list = (id, items, fn, empty) => { const box = document.getElementById(id); box.replaceChildren(); items.forEach((x) => box.appendChild(fn(x))); if (!items.length) box.appendChild(el('div', 'empty', empty)); };
+    list('mb-bets', bets, (b) => {
+      const g = el('div', 'gm');
+      g.appendChild(el('div', 't', (b.side === 'yes' ? b.backing + ' to win' : b.backing.replace(/^NOT /, '') + ' to lose') + ' · ' + cnt(N(b.contracts)) + ' contracts'));
+      const r1 = el('div', 'sd'); r1.appendChild(el('span', 'nm', 'Cash out now ' + money(N(b.cash_out_now)))); r1.lastChild.appendChild(el('span', '', ' (' + signed(N(b.cash_out_profit)) + ')', Math.sign(N(b.cash_out_profit))));
+      copyBtn(r1, 'Copy cash out', 'kbet cashout ' + b.ticker); g.appendChild(r1);
+      g.appendChild(el('div', 'h', 'Paid ' + money(N(b.paid)) + ' · pays ' + money(N(b.pays_if_wins)) + ' if it wins (' + signed(N(b.profit_if_wins)) + ')'));
+      return g;
+    }, B.error ? 'Could not read the account this run.' : 'No open bets outside the gas bot.');
+    const size = Math.max(1, Math.min(100, N(document.getElementById('mb-size').value) || 10));
+    const G = (B.games || []).slice();
+    W.forEach((w) => { if (!w.status || ['active', 'open'].includes(String(w.status).toLowerCase())) G.push({league: 'Other', day: '', game: w.title,
+      sides: [{ticker: w.ticker, team: w.team + ' wins', price: w.yes_price, side: 'yes'}, {ticker: w.ticker, team: w.team + ' loses', price: w.no_price, side: 'no'}]}); });
+    const lgs = ['All', 'NBA', 'NFL', 'CFB', 'MLB'].concat(G.some((g) => g.league === 'Other') ? ['Other'] : []);
+    const box = document.getElementById('mb-lg'); box.replaceChildren();
+    lgs.forEach((l) => { const n = l === 'All' ? G.length : G.filter((g) => g.league === l).length;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'seg'; b.textContent = l + ' ' + n; b.setAttribute('aria-pressed', String(l === MB_LG));
+      b.onclick = () => { MB_LG = l; renderMyBets(); }; box.appendChild(b); });
+    const q = document.getElementById('mb-q').value.trim().toLowerCase();
+    const shown = G.filter((g) => (MB_LG === 'All' || g.league === MB_LG) && (!q || g.game.toLowerCase().includes(q)));
+    set('mb-games-chip', MB_LG === 'MLB' && !shown.length ? 'MLB is in the offseason' : shown.length + ' games');
+    const dl = (d) => { if (!d) return ''; const t = todayMT(); if (d === t) return 'Today'; const x = new Date(d + 'T12:00:00'); return x.toLocaleDateString('en-US', {weekday: 'short', month: 'short', day: 'numeric'}); };
+    list('mb-watch', shown, (gm) => {
+      const g = el('div', 'gm');
+      g.appendChild(el('div', 'h', [dl(gm.day), gm.league !== 'Other' ? gm.league : ''].filter(Boolean).join(' · ')));
+      gm.sides.forEach((sd) => {
+        const px = N(sd.price), n = px > 0 ? Math.floor(size / px) : 0;
+        const r = el('div', 'sd');
+        r.appendChild(el('span', 'nm', sd.team)); r.appendChild(el('span', 'px', c2(sd.price)));
+        r.appendChild(el('span', 'py', n ? money(n * px) + ' \u2192 ' + money(n) : '--'));
+        if (n) copyBtn(r, 'Copy', 'kbet buy ' + sd.ticker + ' ' + (sd.side || 'yes') + ' ' + n + ' ' + px.toFixed(2)); else r.appendChild(el('span', 'cp', '\u2014'));
+        g.appendChild(r);
+      });
+      return g;
+    }, MB_LG === 'MLB' ? 'No MLB games: it\'s the offseason. They show up here once spring games are listed.' : 'No open games match.');
   }
 
   function renderLessons() {
@@ -627,6 +724,8 @@ footer{color:var(--muted);font-size:12px}
     }
   }
   load(); setInterval(load, 5 * 60 * 1000);
+  document.getElementById('mb-size').addEventListener('input', () => DATA && renderMyBets());
+  document.getElementById('mb-q').addEventListener('input', () => DATA && renderMyBets());
   let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => DATA && renderCharts(), 150); });
   if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => DATA && renderCharts());
 })();
