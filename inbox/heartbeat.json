@@ -1,22 +1,22 @@
 {
- "News Desk": {
-  "time_utc": "2026-12-01T11:13:47+00:00",
-  "logged": 0,
-  "note": "0 ideas: no catalog market closes within 3 days (earliest Dec 5 02:30 UTC); rule requires <=3d and 12c+ gap"
- },
- "News Pulse": {
-  "time_utc": "2026-12-01T13:37:41+00:00",
-  "logged": 0,
-  "note": "Nothing new: BTC bounce/Senate Dem leader vote/Suez movers already priced or unsettled; no 12c+ gap"
- },
- "Gas Risk Scan": {
-  "time_utc": "2026-12-01T13:44:44+00:00",
-  "logged": 2,
-  "note": "national med: GA/NC gas-tax suspensions end Dec 1; crude calm-to-lower"
- },
- "Research Picks": {
-  "time_utc": "2026-11-30T22:52:57+00:00",
-  "logged": 0,
-  "note": "No picks: all NHL goalies but Fowler unconfirmed; NBA held to higher bar; no MNF edge found"
- }
+  "News Desk": {
+    "time_utc": "2026-12-01T11:13:47+00:00",
+    "logged": 0,
+    "note": "0 ideas: no catalog market closes within 3 days (earliest Dec 5 02:30 UTC); rule requires <=3d and 12c+ gap"
+  },
+  "News Pulse": {
+    "time_utc": "2026-12-01T14:38:11+00:00",
+    "logged": 0,
+    "note": "Nothing new: Huang/Congress, BTC bounce, FAA ground-stop cause; no unmoved market with 12c+ gap"
+  },
+  "Gas Risk Scan": {
+    "time_utc": "2026-12-01T13:44:44+00:00",
+    "logged": 2,
+    "note": "national med: GA/NC gas-tax suspensions end Dec 1; crude calm-to-lower"
+  },
+  "Research Picks": {
+    "time_utc": "2026-11-30T22:52:57+00:00",
+    "logged": 0,
+    "note": "No picks: all NHL goalies but Fowler unconfirmed; NBA held to higher bar; no MNF edge found"
+  }
 }
