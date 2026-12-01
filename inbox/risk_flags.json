@@ -1,22 +1,21 @@
 {
- "date": "2026-11-30",
+ "date": "2026-12-01",
  "national_risk": "med",
- "national_reason": "GA (33.3c) and NC (41c) gas-tax suspensions end Dec 1; ~7% of US volume could add ~1.5-2.5c to the national average if passed through quickly. Crude/RBOB otherwise calm (RBOB +2.5c 1d).",
+ "national_reason": "GA (33.3c) and NC (41c) gas-tax suspensions ended overnight Dec 1; pass-through could add ~1-2c to national avg, partly offset by broad declines elsewhere. RBOB +3.9c 1d/+6.7c 5d; Brent ~$95, WTI $82.40 (Nov 30), off ~19-21% in Nov.",
  "states": {
-  "GA": "33.3c/gal state gas tax returns Dec 1 as suspension expires 11:59pm Nov 30; De Haan sees 25-35c rise (Newsweek, Nov 28; WRDW, Nov 29)",
-  "NC": "41c/gal gas tax returns 12:01am Dec 1 after suspension; legislature did not extend (WataugaOnline, Nov 30; Newsweek, Nov 28)",
-  "IN": "Gasoline use tax resets to 25.5c on Dec 1, broader suspension ends Dec 4 with 50-60c jump expected Dec 5 (Newsweek, Nov 28; GasBuddy via Giant FM, Nov 30)"
+  "GA": "33.3c/gal state gas tax returns Dec 1 as suspension ends; De Haan expects prices to rise this week (GasBuddy via WTYE, Dec 1; WRDW, Nov 29)",
+  "NC": "41c/gal gas tax returns 12:01am Dec 1 after suspension; GasBuddy expects rise this week (GasBuddy via WTYE, Dec 1; WataugaOnline, Nov 30)"
  },
  "sources": [
+  {
+   "title": "Gas Prices Continue to Fall (GasBuddy weekly)",
+   "url": "https://www.wtyefm.com/2026/12/01/gas-prices-continue-to-fall-11/",
+   "date": "2026-12-01"
+  },
   {
    "title": "NC 41-Cent Gas Tax Returns Tuesday After Temporary Suspension",
    "url": "https://wataugaonline.com/nc-gas-tax-returns-december-1-2026-3",
    "date": "2026-11-30"
-  },
-  {
-   "title": "US Gas Prices Are Falling - but These States Face a Spike",
-   "url": "https://www.newsweek.com/us-gas-prices-are-falling-but-these-states-face-a-spike-12775780",
-   "date": "2026-11-28"
   },
   {
    "title": "Fuel prices fall as Georgia gas tax suspension nears end",
@@ -24,15 +23,15 @@
    "date": "2026-11-29"
   },
   {
-   "title": "Indiana gas prices continue to fall, state taxes resume Dec 5",
-   "url": "https://www.giant.fm/fulton-county/news/local-news/indiana-gas-prices-continue-to-fall-state-taxes-resume-dec-5/",
+   "title": "Oil falls and marks first monthly loss since June on Middle East exports (Reuters)",
+   "url": "https://finance.yahoo.com/markets/commodities/articles/oil-heads-first-monthly-loss-041909534.html",
    "date": "2026-11-30"
   },
   {
-   "title": "Oil prices set for first monthly decline since June as rifts emerge at OPEC+ meeting",
-   "url": "https://www.cnbc.com/2026/11/30/oil-prices-brent-wti-opec-iran-war.html",
-   "date": "2026-11-30"
+   "title": "Indiana's gas taxes poised to resume Saturday",
+   "url": "https://indianacapitalchronicle.com/2026/12/01/indianas-gas-tax-expected-to-resume-saturday/",
+   "date": "2026-12-01"
   }
  ],
- "made_utc": "2026-11-30T13:44:45+00:00"
+ "made_utc": "2026-12-01T13:44:42+00:00"
 }
