@@ -3,33 +3,33 @@
 "opening_sent": "2026-12-02",
 "lifts": {
 "brighton": {
-"Crest 6": "open",
-"Explorer": "open",
+"Crest 6": "closed",
+"Explorer": "closed",
 "Great Western Express": "closed",
-"Majestic": "open",
+"Majestic": "closed",
 "Milly Express": "closed",
 "Snake Creek": "closed"
 },
 "solitude": {
-"Link": "open",
-"Moonbeam Express": "open",
+"Link": "sched",
+"Moonbeam Express": "sched",
 "Soli Parks Tow": "closed",
-"Eagle Express": "open",
+"Eagle Express": "sched",
 "Powderhorn II": "closed",
-"Apex Express": "open",
+"Apex Express": "sched",
 "Sunrise": "closed",
 "Summit Express": "closed",
 "Honeycomb Return": "closed"
 },
 "snowbird": {
-"Aerial Tram": "open",
+"Aerial Tram": "sched",
 "Peruvian": "closed",
 "Chickadee": "open",
-"Little Cloud": "open",
+"Little Cloud": "sched",
 "Mineral Basin": "closed",
 "Baldy": "closed",
 "Gad 2": "closed",
-"Gadzoom": "open",
+"Gadzoom": "sched",
 "Mid-Gad": "closed",
 "Wilbere": "open",
 "Baby Thunder": "closed"
