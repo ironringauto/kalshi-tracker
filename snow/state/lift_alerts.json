@@ -1,1 +1,51 @@
-{}
+{
+"date": "2026-12-02",
+"opening_sent": null,
+"lifts": {
+"brighton": {
+"Crest 6": "sched",
+"Explorer": "sched",
+"Great Western Express": "closed",
+"Majestic": "sched",
+"Milly Express": "closed",
+"Snake Creek": "closed"
+},
+"solitude": {
+"Link": "sched",
+"Moonbeam Express": "sched",
+"Soli Parks Tow": "closed",
+"Eagle Express": "sched",
+"Powderhorn II": "closed",
+"Apex Express": "sched",
+"Sunrise": "closed",
+"Summit Express": "closed",
+"Honeycomb Return": "closed"
+},
+"snowbird": {
+"Aerial Tram": "sched",
+"Peruvian": "closed",
+"Chickadee": "sched",
+"Little Cloud": "sched",
+"Mineral Basin": "closed",
+"Baldy": "closed",
+"Gad 2": "closed",
+"Gadzoom": "sched",
+"Mid-Gad": "closed",
+"Wilbere": "sched",
+"Baby Thunder": "closed"
+},
+"snowbasin": {
+"Allen Peak Tram": "closed",
+"Needles Gondola": "open",
+"Strawberry Gondola": "closed",
+"DeMoisy Express": "closed",
+"John Paul Express": "closed",
+"Littlecat Express": "open",
+"Middle Bowl Express": "open",
+"Wildcat Express": "closed",
+"Becker": "closed",
+"Porcupine": "closed",
+"Wildcat Handle Tow": "closed"
+}
+}
+}
