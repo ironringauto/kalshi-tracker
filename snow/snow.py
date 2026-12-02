@@ -379,8 +379,16 @@ def wsum(rows, s, e, key):
     return sum(xs), len(xs)
 
 
+def load_weights():
+    try:
+        return json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "weights.json")))
+    except Exception:
+        return {}
+
+
 def analyze(members, tzs, snotel, now_utc):
     resorts = []
+    W = (load_weights().get("factors") or {})
     for p in RESORTS:
         rid, mem = p[0], members[p[0]]
         if not mem:
@@ -397,6 +405,9 @@ def analyze(members, tzs, snotel, now_utc):
             for name, rows in mem.items():
                 o, n1 = wsum(rows, ovn_s, am, "snow")
                 dd, n2 = wsum(rows, am, day_e, "snow")
+                # learned per-region correction for each model (verify.py, half strength); NWS left as issued
+                fac = W.get(p[2], {}).get("ECMWF" if name.startswith("MET Norway") else name, 1.0)
+                o, dd = o * fac, dd * fac
                 if n1 >= 15:
                     ovn[name] = o
                     if n2 >= 6:
@@ -610,9 +621,92 @@ def render_card(r, scale):
             f'<span class="chev" aria-hidden="true"></span></div></div>'
             f'<div class="next">Tomorrow <b>{nxt["ovn"]:.0f}"</b> · next 5 days ~{r["total5"]:.0f}" · {best_txt}{lvl_txt}</div>'
             f'<div class="qs" data-q="{r["id"]}"></div></summary><div class="cb">'
-            f'<div class="cbl">{render_report(r)}</div><div class="cbr">{render_wx_alerts(r)}'
+            f'<div class="cbl">{render_report(r)}</div><div class="cbr">{render_others(r)}{render_wx_alerts(r)}'
             f'<div class="bars" style="grid-template-columns:repeat({len(r["days"])},1fr)">{"".join(bars)}</div>'
             f'{render_hourly(r)}{render_live(r)}{render_trip(r)}</div></div></details>')
+
+
+def render_others(r):
+    """Next 5 days from us and other forecasters, side by side."""
+    o = r.get("outside") or {}
+    dates = [d["date"] for d in r["days"][:5]]
+    items = [("Ours", r["total5"], None)]
+    os_ = o.get("opensnow")
+    if os_ and os_.get("d1_5") is not None:
+        items.append(("OpenSnow", float(os_["d1_5"]), f'{os_.get("d1_5_lo")}–{os_.get("d1_5_hi")}"' if os_.get("d1_5_lo") is not None else None))
+    sf = o.get("snowfc")
+    if sf and any(d in sf for d in dates):
+        items.append(("Snow-Forecast", round(sum(sf.get(d, 0) for d in dates), 1), None))
+    nws = [d.get("nws_ovn") for d in r["days"][:5] if d.get("nws_ovn") is not None]
+    if len(nws) >= 4:
+        items.append(("NWS (overnights)", round(sum(nws), 1), None))
+    if len(items) < 2:
+        return ""
+    vals = [v for _, v, _ in items if v is not None]
+    hi, lo = max(vals), min(vals)
+    flag = ""
+    if hi >= 6 and (lo < 0.5 or hi / max(lo, 0.5) >= 2):
+        flag = '<span class="odis">Forecasters disagree a lot</span>'
+    elif hi >= 4:
+        flag = '<span class="oagr">Forecasters roughly agree</span>'
+    parts = " · ".join(f'{n} <b>{v:.0f}"</b>' + (f' <span class="mut">({rng})</span>' if rng else "") for n, v, rng in items)
+    return f'<div class="others"><div class="oh">Next 5 days, side by side {flag}</div><div>{parts}</div></div>'
+
+
+def render_accuracy(data):
+    w = data.get("weights") or {}
+    reg = w.get("by_region_d1") or {}
+    if not reg:
+        return ""
+    names = ["Blend (median)", "ECMWF", "GFS/HRRR", "ICON", "GEM", "NBM"]
+    head = "".join(f"<th>{'Model median' if n.startswith('Blend') else n}</th>" for n in names)
+    rows = ""
+    for rg in ("UT", "WY", "CO", "CA"):
+        cells = ""
+        for n in names:
+            sc = reg.get(f"{rg} {n} d1")
+            if not sc or sc.get("bias") is None:
+                cells += "<td>–</td>"; continue
+            b = sc["bias"]
+            cls = "ok" if 0.85 <= b <= 1.15 else "lo" if b < 0.85 else "hi"
+            cells += f'<td class="{cls}">{round(b * 100)}%<small>±{sc["mae"]:.2f}"</small></td>'
+        rows += f"<tr><th>{REGION_NAMES[rg]}</th>{cells}</tr>"
+    fac = w.get("factors") or {}
+    fixes = []
+    for rg, ms in fac.items():
+        for m, f in ms.items():
+            if abs(f - 1) >= 0.08:
+                fixes.append(f"{m} {'+' if f > 1 else '−'}{abs(round((f - 1) * 100))}% in {REGION_NAMES[rg].split(' /')[0]}")
+    sc = data.get("scorecard") or {}
+    def srow(tbl):
+        out = ""
+        for src, v in sorted((tbl or {}).items(), key=lambda kv: (kv[1] or {}).get("avg_miss_in", 99)):
+            if not v:
+                continue
+            nm = {"ours": "Our tracker", "nws": "NWS", "snowforecast": "Snow-Forecast", "opensnow": "OpenSnow"}.get(src, src)
+            out += (f"<tr><th>{nm}</th><td>{v['n']}</td><td>{v['avg_miss_in']}\"</td>"
+                    f"<td>{'' if v['total_ratio'] is None else str(round(v['total_ratio'] * 100)) + '%'}</td>"
+                    f"<td>{'' if v['storm_ratio'] is None else str(round(v['storm_ratio'] * 100)) + '% (' + str(v['storm_days']) + ')'}</td></tr>")
+        return out
+    nd, fd = srow(sc.get("next_day")), srow(sc.get("five_day"))
+    if nd or fd:
+        outside = ('<h4>Us vs other forecasters (measured snow, last 30 days)</h4><table class="acc">'
+                   '<tr><th></th><th>Forecasts</th><th>Avg miss</th><th>Total vs actual</th><th>Storm days</th></tr>'
+                   + (f'<tr><td colspan="5" class="sub2">Next-day snowfall</td></tr>{nd}' if nd else "")
+                   + (f'<tr><td colspan="5" class="sub2">5-day totals</td></tr>{fd}' if fd else "") + "</table>")
+    else:
+        outside = ('<p class="mut">Logging OpenSnow, Snow-Forecast, NWS and our own forecasts every evening since Dec 2, 2026. '
+                   'Once those days have passed, each one is scored against measured snow (NOAA observers at Alta and Silver Lake '
+                   'Brighton, SNOTEL elsewhere) and the head-to-head table appears here.</p>')
+    win = w.get("window") or ["", ""]
+    return (f'<details class="accd"><summary><h2>How accurate is this? <span class="mut">tap to see</span></h2></summary>'
+            f'<p>Each weather model\'s forecast for the next day, checked against what SNOTEL snow sensors measured, {win[0]} to {win[1]}. '
+            f'100% means it called the right total; under 100% it ran light, over 100% heavy. Small number = average daily miss in inches of water.</p>'
+            f'<table class="acc"><tr><th></th>{head}</tr>{rows}</table>'
+            f'<p class="mut">Corrections now built into the forecast (half strength, relearned every Sunday): {esc(", ".join(fixes)) or "none"}. '
+            f'November check against hand-measured snowfall at Alta and Silver Lake Brighton: our inches totaled 84" vs 85" measured; '
+            f'storm days ran about 12% light before this correction. A flat 10:1 snow ratio would have said 125".</p>'
+            f'{outside}</details>')
 
 
 def render_report(r):
@@ -767,6 +861,8 @@ def render_trip(r):
 
 
 def render(data, tzs=None):
+    for r in data["resorts"]:
+        r["outside"] = (data.get("outside") or {}).get(r["id"])
     secs = []
     for reg in ("UT", "WY", "CO", "CA"):
         rs = [r for r in data["resorts"] if r["region"] == reg]
@@ -806,7 +902,7 @@ def render(data, tzs=None):
     return (TEMPLATE.replace("{{stamp}}", stamp).replace("{{call}}", esc(data["call"]))
             .replace("{{alerts}}", alerts).replace("{{provo}}", provo)
             .replace("{{mdata}}", json.dumps(mdata, separators=(",", ":")).replace("</", "<\\/"))
-            .replace("{{sections}}", "".join(secs)).replace("{{models}}", esc(", ".join(data["sources_ok"])))
+            .replace("{{sections}}", "".join(secs)).replace("{{accuracy}}", render_accuracy(data)).replace("{{models}}", esc(", ".join(data["sources_ok"])))
             .replace("{{warn}}", warn).replace("{{health}}", render_health(data.get("live_health")))
             .replace("{{leafletcss}}", LEAFLET_CSS))
 
@@ -877,6 +973,14 @@ def main():
         live_asof = None
         live_health = {"status": "broken", "problems": [{"source": "live.py", "feeds": "all cams and roads", "level": "broken", "detail": str(e)[:200]}]}
     lifts_health = build_lifts(out)
+    here = os.path.dirname(os.path.abspath(__file__))
+    outside_data, outside_health, scorecard = {}, {}, None
+    try:
+        sys.path.insert(0, here)
+        import outside as outside_mod
+        outside_data, outside_health = outside_mod.fetch_all(log)
+    except Exception as e:
+        log(f"Outside forecasts: {e}")
     srcs = sorted({n for r in resorts for n in r["sources"]})
     radar_meta = None
     try:
@@ -902,7 +1006,19 @@ def main():
     data = {"generated": now.isoformat(), "call": call, "alerts": alerts, "weekly_outlook": sunday,
             "provo": provo_outlook(members, now), "resorts": resorts, "afd_slc": afd,
             "sources_ok": srcs, "nws_ok": sum(1 for r in resorts if "NWS" in r["sources"]),
-            "snotel_ok": len(snotel), "warnings": LOG, "radar": radar_meta, "tzs": tzs, "live_asof": live_asof, "live_health": live_health, "lifts_health": lifts_health}
+            "snotel_ok": len(snotel), "warnings": LOG, "radar": radar_meta, "tzs": tzs, "live_asof": live_asof, "live_health": live_health, "lifts_health": lifts_health,
+            "outside": outside_data, "outside_health": outside_health, "weights": load_weights()}
+    logp = os.path.join(here, "verify", "forecast_log.csv")
+    if "--log-forecasts" in sys.argv:
+        try:
+            outside_mod.log_outside(data, outside_data, logp)
+        except Exception as e:
+            log(f"Forecast log: {e}")
+    try:
+        import verify
+        data["scorecard"] = verify.scorecard(logp)
+    except Exception as e:
+        log(f"Scorecard: {e}")
     json.dump(data, open(os.path.join(out, "data.json"), "w"), indent=1, default=str)
     open(os.path.join(out, "index.html"), "w").write(render(data))
     print(json.dumps({"call": call, "alerts": alerts, "weekly_outlook": sunday, "sources_ok": srcs,
@@ -1001,6 +1117,19 @@ details.card>summary .next{margin-bottom:0}
 .chev::before{content:"";width:7px;height:7px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-2px) rotate(45deg)}
 details.card[open] .chev{transform:rotate(180deg)}
 details.card:not([open]):hover{border-color:var(--s2)}
+.others{background:var(--line);border-radius:9px;padding:8px 10px;font-size:12.5px;margin:0 0 10px;line-height:1.5}
+.others .oh{font-size:11.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.03em;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.odis{background:#fde8d8;color:#8a3b00;border-radius:10px;padding:1px 8px;text-transform:none;letter-spacing:0}
+.oagr{background:#e3f6ea;color:#14532d;border-radius:10px;padding:1px 8px;text-transform:none;letter-spacing:0}
+.accd{margin-top:16px}.accd>summary{list-style:none;cursor:pointer}.accd>summary::-webkit-details-marker{display:none}
+.accd h2 .mut{font-size:12px;font-weight:500}
+table.acc{border-collapse:collapse;width:100%;font-size:12.5px;margin:8px 0}
+table.acc th,table.acc td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:center}
+table.acc th:first-child{text-align:left}
+table.acc td small{display:block;color:var(--mut);font-size:10.5px}
+table.acc td.ok{color:#15803d;font-weight:700}table.acc td.lo{color:#b45309;font-weight:700}table.acc td.hi{color:#b91c1c;font-weight:700}
+table.acc .sub2{text-align:left;font-weight:700;color:var(--mut);font-size:11.5px}
+.accd h4{margin:12px 0 4px}
 .qs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:7px;font-size:12px;color:var(--mut)}
 .qs:empty{display:none}
 .qs .mpill{margin:0}
@@ -1152,6 +1281,8 @@ details.trip[open]>summary::before{content:"▾ "}
 
 <div class="key"><b>What the score means:</b> the number in each card's corner rates that resort's best powder morning in the window, 0 to 10. It is mostly overnight snow before first chair (about 3" = 3.5, 6" = 6, 10" = 7.6, 15" = 9), minus points when the forecasts disagree, gusts top 35 mph (lift holds), temps run above freezing (heavy snow), or it lands on a Utah weekend (crowds). 6+ is a go day, 3.5 to 6 is good, under 3.5 is a refresh. Tap a resort to open its full report (lifts, trail map, cams, roads, hourly); tap again to fold it. Tap a region name to hide or show it.</div>
 {{sections}}
+
+{{accuracy}}
 
 <h2>Forecaster's read (NWS Salt Lake City)</h2>
 <div class="read"><!--FORECASTER_READ--></div>
