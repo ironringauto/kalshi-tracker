@@ -369,3 +369,67 @@ if __name__ == "__main__":
     for rid, e in r["resorts"].items():
         print(f'{rid:11} lifts {e["lifts_open"]:>2}/{e["lifts_total"]:<3} runs {e["runs_open"]:>3}/{e["runs_total"]:<4} {e.get("map_match","")}  upd {e["updated"]}')
     print({k: v for k, v in health.items() if v != "ok"})
+
+
+# ---------- alerts for the resorts Ryan rides (on change only) ----------
+WATCH = ["brighton", "solitude", "snowbird", "snowbasin"]
+NAMES = {"brighton": "Brighton", "solitude": "Solitude", "snowbird": "Snowbird", "snowbasin": "Snowbasin"}
+
+
+def lift_alerts(cur, state_path, now=None):
+    """cur: lifts.json dict. Compares watched resorts' lift statuses with the last saved state.
+    Returns (push_text or None, new_state). Pushes when, during 8:30 AM-3:45 PM Mountain:
+      - a lift goes from open to on hold / closed, or a scheduled lift is still not running after 9:15 (delayed);
+      - a held lift reopens;
+      - the first check after 9:00 each day: a one-line opening report per resort."""
+    from zoneinfo import ZoneInfo
+    now = now or datetime.now(ZoneInfo("America/Denver"))
+    try:
+        prev = json.load(open(state_path))
+    except Exception:
+        prev = {}
+    today = now.date().isoformat()
+    hhmm = now.hour * 60 + now.minute
+    live = 8 * 60 + 30 <= hhmm <= 15 * 60 + 45
+    lines, new = [], {"date": today, "opening_sent": prev.get("opening_sent") if prev.get("date") == today else None, "lifts": {}}
+    for rid in WATCH:
+        e = (cur.get("resorts") or {}).get(rid)
+        if not e:
+            continue
+        st = {l["n"]: l["s"] for l in e.get("lifts", [])}
+        new["lifts"][rid] = st
+        old = (prev.get("lifts") or {}).get(rid, {}) if prev.get("date") == today else {}
+        if not live:
+            continue
+        went_down = [n for n, s in st.items() if old.get(n) == "open" and s in ("hold", "closed")]
+        delayed = [n for n, s in st.items() if s in ("sched", "hold") and hhmm >= 9 * 60 + 15 and old.get(n) not in ("sched", "hold", None)]
+        late = [n for n, s in st.items() if s == "sched" and hhmm >= 9 * 60 + 15 and old.get(n) == "sched" and not prev.get("late_" + rid + n)]
+        back = [n for n, s in st.items() if s == "open" and old and hhmm >= 9 * 60 + 15 and old.get(n) in ("hold", "closed", "sched")]
+        bits = []
+        if went_down:
+            bits.append("on hold: " + ", ".join(went_down))
+        if late:
+            bits.append("not running yet: " + ", ".join(late))
+            for n in late:
+                new["late_" + rid + n] = True
+        if back:
+            bits.append("now open: " + ", ".join(back))
+        for k, v in prev.items():
+            if k.startswith("late_" + rid) and prev.get("date") == today:
+                new.setdefault(k, v)
+        if bits:
+            lines.append(f"{NAMES[rid]}: " + "; ".join(bits))
+    opening = None
+    if live and hhmm >= 9 * 60 and not new["opening_sent"] and any(new["lifts"].values()):
+        parts = []
+        for rid in WATCH:
+            e = (cur.get("resorts") or {}).get(rid)
+            if not e or not e.get("lifts"):
+                continue
+            hold = [l["n"] for l in e["lifts"] if l["s"] == "hold"]
+            parts.append(f"{NAMES[rid]} {e['lifts_open']}/{e['lifts_total']} lifts, {e['runs_open']} runs" + (f" ({', '.join(hold[:2])} on hold)" if hold else ""))
+        if any(((cur.get("resorts") or {}).get(r) or {}).get("lifts_open") for r in WATCH):
+            opening = "Lifts at 9: " + " · ".join(parts)
+        new["opening_sent"] = today
+    text = "\n".join(([opening] if opening else []) + lines) or None
+    return text, new

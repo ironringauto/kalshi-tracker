@@ -839,7 +839,20 @@ def main():
     os.makedirs(out, exist_ok=True)
     if "--lifts-only" in sys.argv:
         h = build_lifts(out)
-        print(json.dumps({"lifts_health": h, "warnings": LOG}, indent=1))
+        res = {"lifts_health": h, "warnings": LOG}
+        if "--alert-state" in sys.argv:
+            sp = sys.argv[sys.argv.index("--alert-state") + 1]
+            try:
+                sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+                import lifts as lifts_mod
+                cur = json.load(open(os.path.join(out, "lifts.json")))
+                push, state = lifts_mod.lift_alerts(cur, sp)
+                os.makedirs(os.path.dirname(os.path.abspath(sp)), exist_ok=True)
+                json.dump(state, open(sp, "w"), indent=0)
+                res["push"] = push
+            except Exception as e:
+                res["push"] = None; res["alert_error"] = str(e)
+        print(json.dumps(res, indent=1))
         return
     now = datetime.now(UTC)
     members, tzs, snotel, afd = gather()
