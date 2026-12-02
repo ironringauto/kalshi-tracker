@@ -1,37 +1,49 @@
 {
- "date": "2026-12-01",
+ "date": "2026-12-02",
  "national_risk": "med",
- "national_reason": "GA (33.3c) and NC (41c) gas-tax suspensions ended overnight Dec 1; pass-through could add ~1-2c to national avg, partly offset by broad declines elsewhere. RBOB +3.9c 1d/+6.7c 5d; Brent ~$95, WTI $82.40 (Nov 30), off ~19-21% in Nov.",
+ "national_reason": "Wholesale turned up: RBOB +5.6c 1d / +14.6c 3d to $2.59 (Dec 2) and WTI ~$87.5 / Brent ~$96 after renewed Strait of Hormuz shipping attacks (WTI ~+6% from $82.40 Nov 30). Retail ($3.49 AAA Dec 1) has fat margins so the fall may stall rather than reverse; NC/GA tax pass-through continuing.",
  "states": {
-  "GA": "33.3c/gal state gas tax returns Dec 1 as suspension ends; De Haan expects prices to rise this week (GasBuddy via WTYE, Dec 1; WRDW, Nov 29)",
-  "NC": "41c/gal gas tax returns 12:01am Dec 1 after suspension; GasBuddy expects rise this week (GasBuddy via WTYE, Dec 1; WataugaOnline, Nov 30)"
+  "IN": "Gas tax suspension ends Fri Dec 4 11:59pm; ~45-65c/gal jump expected from Sat Dec 5, early station hikes possible Thu-Fri (WISH-TV/GasBuddy, Dec 1)",
+  "CA": "Chevron El Segundo (276k b/d, largest West Coast refinery) flaring after LA quake swarm; De Haan says ~a week to fix, Chevron says still supplying (Rigzone, Dec 1)",
+  "NC": "41c/gal gas tax returned Dec 1; GasBuddy expects rise this week (GasBuddy via WTYE, Dec 1)",
+  "GA": "33.3c/gal gas tax returned Dec 1; De Haan expects prices to rise this week (GasBuddy via WTYE, Dec 1)"
  },
  "sources": [
+  {
+   "title": "Oil Prices Extend Rally as Strait of Hormuz Shipping Attacks Push WTI Above $87 and Brent Above $96 (EnergyNow)",
+   "url": "https://energynow.com/2026/12/oil-prices-extend-rally-as-strait-of-hormuz-shipping-attacks-push-wti-above-87-and-brent-above-96/",
+   "date": "2026-12-02"
+  },
+  {
+   "title": "Oil Prices Today: Brent Climbs to $96.13, WTI Hits $87.48 (Arbiterz)",
+   "url": "https://arbiterz.com/oil-prices-today-brent-climbs-to-96-13-wti-hits-87-48",
+   "date": "2026-12-02"
+  },
+  {
+   "title": "NYMEX RBOB futures RB=F close 2.5902, chg1 +0.0564, chg3 +0.1463 (repo data.json wholesale)",
+   "url": "https://finance.yahoo.com/quote/RB=F",
+   "date": "2026-12-02"
+  },
+  {
+   "title": "Gas tax suspension expiring; prices expected to rise more than 60 cents per gallon (WISH-TV)",
+   "url": "https://www.wishtv.com/news/politics/gas-tax-suspension-expiring-prices-expected-to-rise-more-than-60-cents-per-gallon/",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "LA Earthquakes Trigger Chevron Refinery Safety System (Rigzone)",
+   "url": "https://www.rigzone.com/news/la_earthquakes_trigger_chevron_refinery_safety_system-01-dec-2026-185205-article/",
+   "date": "2026-12-01"
+  },
   {
    "title": "Gas Prices Continue to Fall (GasBuddy weekly)",
    "url": "https://www.wtyefm.com/2026/12/01/gas-prices-continue-to-fall-11/",
    "date": "2026-12-01"
   },
   {
-   "title": "NC 41-Cent Gas Tax Returns Tuesday After Temporary Suspension",
-   "url": "https://wataugaonline.com/nc-gas-tax-returns-december-1-2026-3",
-   "date": "2026-11-30"
-  },
-  {
-   "title": "Fuel prices fall as Georgia gas tax suspension nears end",
-   "url": "https://www.wrdw.com/2026/11/29/fuel-prices-fall-georgia-gas-tax-suspension-nears-end/",
-   "date": "2026-11-29"
-  },
-  {
-   "title": "Oil falls and marks first monthly loss since June on Middle East exports (Reuters)",
-   "url": "https://finance.yahoo.com/markets/commodities/articles/oil-heads-first-monthly-loss-041909534.html",
-   "date": "2026-11-30"
-  },
-  {
-   "title": "Indiana's gas taxes poised to resume Saturday",
-   "url": "https://indianacapitalchronicle.com/2026/12/01/indianas-gas-tax-expected-to-resume-saturday/",
+   "title": "US Gasoline Drops Below $3.50 Gallon as Pump-Price Relief Builds (Bloomberg)",
+   "url": "https://bloomberg.com/news/articles/2026-12-01/us-gasoline-drops-below-3-50-gallon-as-pump-price-relief-builds",
    "date": "2026-12-01"
   }
  ],
- "made_utc": "2026-12-01T13:44:42+00:00"
+ "made_utc": "2026-12-02T13:44:40+00:00"
 }
