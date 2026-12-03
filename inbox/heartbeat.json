@@ -1,22 +1,22 @@
 {
-  "News Desk": {
-    "time_utc": "2026-12-03T11:13:43+00:00",
-    "logged": 0,
-    "note": "No catalog market settles within 3 days (earliest Dec 6 games ~3.2d out); 12c+/3-day rule left nothing eligible"
-  },
-  "News Pulse": {
-    "time_utc": "2026-12-03T13:39:04+00:00",
-    "logged": 0,
-    "note": "BTC quantum-warning crash and Huang Senate hearing are hours old; no matching catalog market; nothing new"
-  },
-  "Gas Risk Scan": {
-    "time_utc": "2026-12-02T13:44:45+00:00",
-    "logged": 4,
-    "note": "national med: RBOB +14.6c/3d, WTI ~$87 on Hormuz attacks; IN tax ends Dec 4, CA El Segundo flaring, NC/GA tax back"
-  },
-  "Research Picks": {
-    "time_utc": "2026-12-02T22:53:13+00:00",
-    "logged": 1,
-    "note": "St. Louis ML vs PIT (Hofer vs Silovs goalie gap); thin Wed slate, NBA/CBB passed"
-  }
+ "News Desk": {
+  "time_utc": "2026-12-03T11:13:43+00:00",
+  "logged": 0,
+  "note": "No catalog market settles within 3 days (earliest Dec 6 games ~3.2d out); 12c+/3-day rule left nothing eligible"
+ },
+ "News Pulse": {
+  "time_utc": "2026-12-03T13:39:04+00:00",
+  "logged": 0,
+  "note": "BTC quantum-warning crash and Huang Senate hearing are hours old; no matching catalog market; nothing new"
+ },
+ "Gas Risk Scan": {
+  "time_utc": "2026-12-03T13:44:45+00:00",
+  "logged": 4,
+  "note": "national med: RBOB +10c/3d, crude ~$87 on Hormuz attacks; IN tax return, CA El Segundo, NC/GA tax"
+ },
+ "Research Picks": {
+  "time_utc": "2026-12-02T22:53:13+00:00",
+  "logged": 1,
+  "note": "St. Louis ML vs PIT (Hofer vs Silovs goalie gap); thin Wed slate, NBA/CBB passed"
+ }
 }
