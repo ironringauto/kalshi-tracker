@@ -1871,9 +1871,11 @@ function left(r){var cap=C.pass[r];if(cap==null)return null;return Math.max(0,ca
 function fresh(r,k){var d=C.fc[r].days;if(!d[k])return 0;return (d[k].ovn||0)+(k>0&&d[k-1]?(d[k-1].day||0):0)}
 function live(r){return LJ&&LJ.resorts&&LJ.resorts[r]}
 function up(r){var e=live(r);return e&&e.elev}
-function upFrac(r){var u=up(r);if(!u||!u.upper_total)return 0.6;return u.upper_open/u.upper_total}
+function upFrac(r){var u=up(r),e=live(r);if(!u||!u.upper_total)return 0.6;
+  /* after hours every lift reads closed, so judge by how much terrain the resort has open instead */
+  if(!e||e.lifts_open===0)return e&&e.runs_total?Math.min(1,1.5*e.runs_open/e.runs_total):0.6;return u.upper_open/u.upper_total}
 /* powder you can reach: fresh snow, counted fully when the upper mountain is open (where the most snow falls) */
-function pv(r,k){var e=live(r);if(e&&e.lifts_open===0)return 0;return fresh(r,k)*(0.35+0.65*upFrac(r))}
+function pv(r,k){return fresh(r,k)*(0.35+0.65*upFrac(r))}
 function tier(x){return x>=8?["Deep powder","deep"]:x>=4?["Fresh powder","fresh"]:x>=1.5?["A little fresh","lite"]:["Groomer day","groom"]}
 function ranked(k){return ids().slice().sort(function(a,b){return pv(b,k)-pv(a,k)})}
 /* spend a limited day when that resort has the most reachable powder, at least 4" fresh, and clearly beats Solitude.
@@ -1881,7 +1883,10 @@ function ranked(k){return ids().slice().sort(function(a,b){return pv(b,k)-pv(a,k
 function worth(r,k){if(C.pass[r]==null||!left(r))return false;var f=fresh(r,k);if(f<4)return false;
   if(pv(r,k)<pv("solitude",k)+1)return false;return true}
 function laterBetter(r,k){if(fresh(r,k)>=8)return -1;for(var j=0;j<3;j++){if(j!==k&&j>k&&C.fc[r].days[j]&&worth(r,j)&&pv(r,j)>=pv(r,k)+1.5)return j}return -1}
-function decide(k){var R=ranked(k);for(var i=0;i<R.length;i++){var r=R[i];if(r==="solitude")return "solitude";if(worth(r,k)&&laterBetter(r,k)<0)return r}return "solitude"}
+function decide(k,prev){var R=ranked(k);for(var i=0;i<R.length;i++){var r=R[i];if(r==="solitude")return "solitude";
+    /* no back-to-back limited days unless it is a deep (8"+) day */
+    if(r===prev&&fresh(r,k)<8)continue;if(worth(r,k)&&laterBetter(r,k)<0)return r}return "solitude"}
+function plan(){var out=[],d=C.fc[ids()[0]].days;for(var k=0;k<3;k++)out.push(d[k]?decide(k,out[k-1]):null);return out}
 function needRes(r,t){var p=C.parking[r];if(!p||p.none||!t)return false;if(t<p.from||t>p.to)return false;if((p.skip||[]).indexOf(t)>=0)return false;
   var w=new Date(t+"T12:00:00").getDay();if(p.dow.indexOf(w)>=0)return true;return (p.hol||[]).some(function(h){return t>=h[0]&&t<=h[1]})}
 function drive(r){var cy=LJ&&LJ.canyon;if(!cy)return null;var c=r==="snowbird"?"lcc":"bcc",e=((cy.routes||{})[c]||{}).etas||{};return e[r]||null}
@@ -1907,12 +1912,12 @@ function why(k,pick){var d=C.fc[pick].days[k]||{},R=ranked(k),top=R[0],o,fr=fres
   if(pick==="solitude"){o='<b class="pick1">'+esc(d.label)+': Solitude</b> — '+f1(fr)+'" fresh ('+tier(fr)[0].toLowerCase()+'), unlimited on your pass. ';
     if(top!=="solitude"){var j=laterBetter(top,k);o+=esc(nm(top))+' has the most powder ('+f1(fresh(top,k))+'"), but '+(left(top)===0?'you are out of '+esc(nm(top))+' days.':j>=0?'it looks better on '+esc(C.fc[top].days[j].label)+', so save the day.':fresh(top,k)<4?'it is not a real powder day yet, so save the day.':'not by enough over Solitude to spend a day.')}
     else o+='Most reachable powder today.';}
-  else{o='<b class="pick1">'+esc(d.label)+': '+esc(nm(pick))+'</b> — '+f1(fr)+'" fresh, '+tier(fr)[0].toLowerCase()+', with '+(up(pick)?up(pick).upper_open+' of '+up(pick).upper_total+' upper-mountain lifts open':'')+'. Uses 1 of '+left(pick)+' '+esc(nm(pick))+' days left.';
-    var nxt=k+1<3&&C.fc[pick].days[k+1]?decide(k+1):null;if(nxt===pick)o+=' Big storm: worth back-to-back days.'}
+  else{o='<b class="pick1">'+esc(d.label)+': '+esc(nm(pick))+'</b> — '+f1(fr)+'" fresh, '+tier(fr)[0].toLowerCase()+', with '+(live(pick)&&live(pick).lifts_open===0?live(pick).runs_open+' of '+live(pick).runs_total+' runs open today':up(pick)?up(pick).upper_open+' of '+up(pick).upper_total+' upper-mountain lifts open':'')+'. Uses 1 of '+left(pick)+' '+esc(nm(pick))+' days left.';
+    var pl=plan();if((pl[k+1]===pick||pl[k-1]===pick)&&fresh(pick,k)>=8)o+=' Big storm: worth back-to-back days.'}
   if(needRes(pick,d.date))o+=' <b>Parking reservation needed</b> — see below.';
   if(LJ&&k>0)o+=' <span class="mut">Lifts shown are open now; more upper terrain often opens after a storm.</span>';
   return o}
-function render(){var I=ids(),days=C.fc[I[0]].days,picks=[0,1,2].map(function(k){return days[k]?decide(k):null});
+function render(){var I=ids(),days=C.fc[I[0]].days,picks=plan();
   var h='<div class="ch3"><h3>Where to ride</h3><span class="mut">'+(LJ?'lifts updated <span class="ago" data-t="'+esc(LJ.as_of)+'"></span>':'forecast only')+'</span></div>';
   h+='<div class="ctabs">'+[0,1,2].filter(function(k){return days[k]}).map(function(k){var m=ranked(k)[0];return '<button data-k="'+k+'" class="'+(k===cur?"on":"")+'">'+esc(days[k].label)+'<small>'+esc(nm(picks[k]))+' · '+f1(fresh(m,k))+'" max</small></button>'}).join("")+'</div>';
   var k=cur,pick=picks[k],R=ranked(k);
