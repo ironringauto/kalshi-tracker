@@ -1,33 +1,38 @@
 {
- "date": "2026-12-02",
+ "date": "2026-12-03",
  "national_risk": "med",
- "national_reason": "Wholesale turned up: RBOB +5.6c 1d / +14.6c 3d to $2.59 (Dec 2) and WTI ~$87.5 / Brent ~$96 after renewed Strait of Hormuz shipping attacks (WTI ~+6% from $82.40 Nov 30). Retail ($3.49 AAA Dec 1) has fat margins so the fall may stall rather than reverse; NC/GA tax pass-through continuing.",
+ "national_reason": "RBOB still +10.3c over 3 sessions to $2.54 (despite -3.8c Dec 2) and crude elevated (WTI ~$86.6 / Brent ~$94.7 Dec 3) on Strait of Hormuz tanker attacks; retail falling streak may stall, but crude slipped slightly today.",
  "states": {
-  "IN": "Gas tax suspension ends Fri Dec 4 11:59pm; ~45-65c/gal jump expected from Sat Dec 5, early station hikes possible Thu-Fri (WISH-TV/GasBuddy, Dec 1)",
-  "CA": "Chevron El Segundo (276k b/d, largest West Coast refinery) flaring after LA quake swarm; De Haan says ~a week to fix, Chevron says still supplying (Rigzone, Dec 1)",
-  "NC": "41c/gal gas tax returned Dec 1; GasBuddy expects rise this week (GasBuddy via WTYE, Dec 1)",
+  "IN": "Gas tax suspension ends Fri Dec 4 night; De Haan expects ~65c/gal jump to $3.49-3.59, stations passing through by Sat, early hikes possible Fri (WNDU/GasBuddy, Dec 2)",
+  "CA": "Chevron El Segundo FCC (73k b/d) and hydrocracker (45k b/d) shut after Nov 28 quake per WoodMac, no restart date; plant supplies ~1/5 of SoCal fuel (Longbridge/Wallstreetcn, Nov 30; Rigzone, Dec 1)",
+  "NC": "41c/gal gas tax returned Dec 1; GasBuddy expects pass-through rise this week (GasBuddy via WTYE, Dec 1)",
   "GA": "33.3c/gal gas tax returned Dec 1; De Haan expects prices to rise this week (GasBuddy via WTYE, Dec 1)"
  },
  "sources": [
   {
-   "title": "Oil Prices Extend Rally as Strait of Hormuz Shipping Attacks Push WTI Above $87 and Brent Above $96 (EnergyNow)",
-   "url": "https://energynow.com/2026/12/oil-prices-extend-rally-as-strait-of-hormuz-shipping-attacks-push-wti-above-87-and-brent-above-96/",
-   "date": "2026-12-02"
+   "title": "Oil Prices Slip to $86.60 and $94.72 Amidst Strait of Hormuz Tensions (FinScans)",
+   "url": "https://finscans.com/news/2026/12/03/oil-prices-slip-to-8660-and-9472-amidst-strait-of-hormuz",
+   "date": "2026-12-03"
   },
   {
-   "title": "Oil Prices Today: Brent Climbs to $96.13, WTI Hits $87.48 (Arbiterz)",
-   "url": "https://arbiterz.com/oil-prices-today-brent-climbs-to-96-13-wti-hits-87-48",
-   "date": "2026-12-02"
-  },
-  {
-   "title": "NYMEX RBOB futures RB=F close 2.5902, chg1 +0.0564, chg3 +0.1463 (repo data.json wholesale)",
+   "title": "NYMEX RBOB futures RB=F close 2.5368, chg1 -0.0381, chg3 +0.1026 (repo data.json wholesale)",
    "url": "https://finance.yahoo.com/quote/RB=F",
+   "date": "2026-12-03"
+  },
+  {
+   "title": "Oil Prices Extend Rally as Strait of Hormuz Shipping Attacks Push WTI Above $87 and Brent Above $96 (EnergyNow)",
+   "url": "https://energynow.ca/2026/12/oil-prices-extend-rally-as-strait-of-hormuz-shipping-attacks-push-wti-above-87-and-brent-above-96/",
    "date": "2026-12-02"
   },
   {
-   "title": "Gas tax suspension expiring; prices expected to rise more than 60 cents per gallon (WISH-TV)",
-   "url": "https://www.wishtv.com/news/politics/gas-tax-suspension-expiring-prices-expected-to-rise-more-than-60-cents-per-gallon/",
-   "date": "2026-12-01"
+   "title": "Indiana gas prices could jump as temporary tax suspension ends (WNDU)",
+   "url": "https://www.wndu.com/2026/12/02/indiana-gas-prices-could-jump-temporary-tax-suspension-ends/",
+   "date": "2026-12-02"
+  },
+  {
+   "title": "California Earthquake Disrupts Refining Production! Chevron Shuts Down Two Core Units (Longbridge)",
+   "url": "https://longbridge.com/en/news/307263524",
+   "date": "2026-11-30"
   },
   {
    "title": "LA Earthquakes Trigger Chevron Refinery Safety System (Rigzone)",
@@ -35,15 +40,10 @@
    "date": "2026-12-01"
   },
   {
-   "title": "Gas Prices Continue to Fall (GasBuddy weekly)",
+   "title": "Gas Prices Continue to Fall (GasBuddy weekly via WTYE)",
    "url": "https://www.wtyefm.com/2026/12/01/gas-prices-continue-to-fall-11/",
-   "date": "2026-12-01"
-  },
-  {
-   "title": "US Gasoline Drops Below $3.50 Gallon as Pump-Price Relief Builds (Bloomberg)",
-   "url": "https://bloomberg.com/news/articles/2026-12-01/us-gasoline-drops-below-3-50-gallon-as-pump-price-relief-builds",
    "date": "2026-12-01"
   }
  ],
- "made_utc": "2026-12-02T13:44:40+00:00"
+ "made_utc": "2026-12-03T13:44:42+00:00"
 }
