@@ -322,11 +322,34 @@ def summarize(d):
     return out
 
 
-# Lifts that open the big terrain at each resort (shown in the "Where to ride" comparison)
-KEY_LIFTS = {"snowbird": ["Aerial Tram", "Mineral Basin", "Peruvian", "Gad 2", "Little Cloud", "Baldy"],
-             "brighton": ["Great Western Express", "Milly Express", "Crest 6", "Snake Creek"],
-             "solitude": ["Summit Express", "Powderhorn II", "Honeycomb Return", "Eagle Express", "Apex Express"],
-             "snowbasin": ["Allen Peak Tram", "Strawberry Gondola", "John Paul Express", "Needles Gondola", "DeMoisy Express"]}
+# Lift bottom/top elevation in feet (USGS 3DEP at each end of the OpenSkiMap lift line, checked Dec 3, 2026).
+# Lifts topping out in the top third of a resort's vertical count as "upper mountain".
+LIFT_ELEV = {
+    "snowbird": {"Aerial Tram": [8093, 10966], "Mineral Basin": [9529, 10942], "Little Cloud": [9525, 10819], "Baldy": [9581, 10526],
+                 "Peruvian": [8112, 10522], "Gad 2": [8734, 9973], "Gadzoom": [7885, 9706], "Mid-Gad": [7892, 9205],
+                 "Wilbere": [7903, 8654], "Baby Thunder": [7760, 8389], "Chickadee": [8097, 8243]},
+    "brighton": {"Great Western Express": [8765, 10449], "Snake Creek": [9174, 10140], "Crest 6": [8783, 9968],
+                 "Milly Express": [8747, 9854], "Majestic": [8791, 9483], "Explorer": [8771, 8893]},
+    "solitude": {"Summit Express": [8677, 10010], "Powderhorn II": [8666, 9778], "Eagle Express": [7996, 9322],
+                 "Honeycomb Return": [8491, 9137], "Apex Express": [8206, 9049], "Sunrise": [8217, 9027],
+                 "Moonbeam Express": [8102, 8756], "Link": [8103, 8249]},
+    "snowbasin": {"Allen Peak Tram": [8832, 9366], "Strawberry Gondola": [6744, 9218], "John Paul Express": [6399, 8826],
+                  "Middle Bowl Express": [7563, 8729], "Needles Gondola": [6400, 8709], "Porcupine": [7204, 8707],
+                  "DeMoisy Express": [6739, 8474], "Wildcat Express": [6530, 7926], "Becker": [6534, 7813], "Littlecat Express": [6398, 6573]},
+}
+
+
+def elev_info(rid, lifts):
+    """Upper-mountain lifts (top in the top third of the vertical) with status, plus base/top/upper line."""
+    E = LIFT_ELEV.get(rid)
+    if not E:
+        return None
+    base, top = min(v[0] for v in E.values()), max(v[1] for v in E.values())
+    line = round(base + 0.65 * (top - base), -1)
+    st = {l["n"]: l["s"] for l in lifts}
+    up = sorted([[n, st[n], v[1]] for n, v in E.items() if n in st and v[1] >= line], key=lambda x: -x[2])
+    return {"base": base, "top": top, "upper_ft": line, "upper": up,
+            "upper_open": sum(1 for x in up if x[1] == "open"), "upper_total": len(up)}
 
 
 RESORT_X = {"snowbird": "Snowbird", "brighton": "BrightonResort", "solitude": "SolitudeMtn", "snowbasin": "SnowbasinResort",
@@ -377,9 +400,9 @@ def build_status_file(out_dir, data, log=print):
         e["x"] = xp.get(rid) or []
         e["x_handle"] = RESORT_X.get(rid)
         e["maplink"] = MAPLINK.get(rid)
-        if rid in KEY_LIFTS:
-            st = {l["n"]: l["s"] for l in d["lifts"]}
-            e["key_lifts"] = [[n, st[n]] for n in KEY_LIFTS[rid] if n in st]
+        ei = elev_info(rid, d["lifts"])
+        if ei:
+            e["elev"] = ei
         res["resorts"][rid] = e
     os.makedirs(out_dir, exist_ok=True)
     json.dump(res, open(os.path.join(out_dir, "lifts.json"), "w"), separators=(",", ":"))

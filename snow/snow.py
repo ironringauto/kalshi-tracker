@@ -672,7 +672,7 @@ def render_pick_shell(rs):
     keep = [r for r in rs if r["id"] in PASS_DAYS]
     if not keep:
         return ""
-    fc = {r["id"]: {"name": r["name"], "days": [{k: d.get(k) for k in ("date", "label", "dow", "ovn", "day", "score", "conf", "ovn_lo", "ovn_hi")}
+    fc = {r["id"]: {"name": r["name"], "days": [{k: d.get(k) for k in ("date", "label", "dow", "ovn", "day", "score", "conf", "ovn_lo", "ovn_hi", "snow_level_ft")}
                                               for d in r["days"][:3]]} for r in keep}
     cfg = {"fc": fc, "pass": PASS_DAYS, "passnote": PASS_NOTE, "parking": PARKING, "season_end": "2027-04-12",
            "order": ["solitude", "brighton", "snowbird", "snowbasin"]}
@@ -1196,6 +1196,10 @@ details.card:not([open]):hover{border-color:var(--s2)}
 .pch{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px}.pch b{font-size:15px}
 .ppill{font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;white-space:nowrap}
 .ppill.go{background:#e3f6ea;color:#14532d}.ppill.save{background:#fff4d6;color:#7a5200}.ppill.unl{background:#e0ecff;color:#1e3a8a}.ppill.no{background:var(--line);color:var(--mut)}
+.pmost{font-size:10.5px;font-weight:700;background:#1d4ed8;color:#fff;border-radius:8px;padding:1px 6px;vertical-align:2px}
+.ptier{font-size:11px;font-weight:700;border-radius:8px;padding:1px 7px;vertical-align:4px}
+.ptier.deep{background:#1d4ed8;color:#fff}.ptier.fresh{background:#dbeafe;color:#1e3a8a}.ptier.lite{background:var(--line);color:var(--ink)}.ptier.groom{background:var(--line);color:var(--mut)}
+.pup{margin-top:4px}
 .pfresh .big{font-size:22px;font-weight:800}
 .pst{color:var(--ink)}.pst b{font-weight:800}
 .pkeys{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
@@ -1817,58 +1821,63 @@ var C={};try{C=JSON.parse(box.getAttribute("data-cfg")||"{}")}catch(e){box.style
 function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function hm(m){m=Math.round(m);var h=Math.floor(m/60),r=m%60;return h?h+"h "+(r<10?"0":"")+r+"m":r+" min"}
 function f1(x){return (Math.round(x*10)/10).toFixed(1).replace(/\.0$/,"")}
+function ft(x){return Math.round(x).toLocaleString()+"'"}
 var KEY="ikonUsed";function used(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return {}}}
 function setUsed(u){try{localStorage.setItem(KEY,JSON.stringify(u))}catch(e){}}
-var BAR={snowbird:8,brighton:7,snowbasin:8},GATE={snowbird:/Tram|Mineral|Gad 2|Peruvian/,snowbasin:/Strawberry|John Paul|Allen Peak|DeMoisy/};
 var LJ=null,cur=0;
 function ids(){return C.order.filter(function(r){return C.fc[r]})}
 function nm(r){return C.fc[r].name}
 function left(r){var cap=C.pass[r];if(cap==null)return null;return Math.max(0,cap-(used()[r]||0))}
 function fresh(r,k){var d=C.fc[r].days;if(!d[k])return 0;return (d[k].ovn||0)+(k>0&&d[k-1]?(d[k-1].day||0):0)}
-function dateOf(k){var d=C.fc[ids()[0]].days[k];return d&&d.date}
-function wkend(k){var t=dateOf(k);if(!t)return false;var w=new Date(t+"T12:00:00").getDay();return w===0||w===6}
 function live(r){return LJ&&LJ.resorts&&LJ.resorts[r]}
-function thinSol(){var e=live("solitude");return !!(e&&e.runs_total&&e.runs_open/e.runs_total<0.25)}
-function bar(r){var b=BAR[r];if(b==null)return null;if(thinSol()&&r!=="snowbasin")b-=(r==="snowbird"?1:2);
-  var l=left(r),wl=Math.max(1,(Date.parse(C.season_end+"T12:00:00")-Date.now())/6048e5),pace=l/wl;
-  if(pace>=1)b-=4;else if(pace>=0.6)b-=2;return Math.max(3,b)}
-function gate(r){var e=live(r);if(!e)return true;var re=GATE[r];if(!re)return e.lifts_open>0;
-  var big=(e.key_lifts||[]).some(function(x){return x[1]==="open"&&re.test(x[0])});return big||e.runs_open/e.runs_total>=0.4}
-function passes(r,k){var l=left(r);return l!=null&&l>0&&fresh(r,k)>=bar(r)&&gate(r)}
-function val(r,k){return fresh(r,k)-(wkend(k)?1:0)}
-function bestK(r){var b=-1;for(var k=0;k<3;k++){if(passes(r,k)&&(b<0||val(r,k)>val(r,b)))b=k}return b}
-function decide(k){var lim=ids().filter(function(r){return C.pass[r]!=null&&bestK(r)===k});
-  lim.sort(function(a,b){return fresh(b,k)-fresh(a,k)});return lim.length?lim[0]:"solitude"}
+function up(r){var e=live(r);return e&&e.elev}
+function upFrac(r){var u=up(r);if(!u||!u.upper_total)return 0.6;return u.upper_open/u.upper_total}
+/* powder you can reach: fresh snow, counted fully when the upper mountain is open (where the most snow falls) */
+function pv(r,k){var e=live(r);if(e&&e.lifts_open===0)return 0;return fresh(r,k)*(0.35+0.65*upFrac(r))}
+function tier(x){return x>=8?["Deep powder","deep"]:x>=4?["Fresh powder","fresh"]:x>=1.5?["A little fresh","lite"]:["Groomer day","groom"]}
+function ranked(k){return ids().slice().sort(function(a,b){return pv(b,k)-pv(a,k)})}
+/* spend a limited day when that resort has the most reachable powder, at least 4" fresh, and clearly beats Solitude.
+   If a later morning in the next 3 is clearly better there, wait, unless today is already deep (big storms can go back to back). */
+function worth(r,k){if(C.pass[r]==null||!left(r))return false;var f=fresh(r,k);if(f<4)return false;
+  if(pv(r,k)<pv("solitude",k)+1)return false;return true}
+function laterBetter(r,k){if(fresh(r,k)>=8)return -1;for(var j=0;j<3;j++){if(j!==k&&j>k&&C.fc[r].days[j]&&worth(r,j)&&pv(r,j)>=pv(r,k)+1.5)return j}return -1}
+function decide(k){var R=ranked(k);for(var i=0;i<R.length;i++){var r=R[i];if(r==="solitude")return "solitude";if(worth(r,k)&&laterBetter(r,k)<0)return r}return "solitude"}
 function needRes(r,t){var p=C.parking[r];if(!p||p.none||!t)return false;if(t<p.from||t>p.to)return false;if((p.skip||[]).indexOf(t)>=0)return false;
   var w=new Date(t+"T12:00:00").getDay();if(p.dow.indexOf(w)>=0)return true;return (p.hol||[]).some(function(h){return t>=h[0]&&t<=h[1]})}
 function drive(r){var cy=LJ&&LJ.canyon;if(!cy)return null;var c=r==="snowbird"?"lcc":"bcc",e=((cy.routes||{})[c]||{}).etas||{};return e[r]||null}
-function pill(r,k,pick){var l=left(r);if(C.pass[r]==null)return '<span class="ppill unl">Unlimited on Ikon</span>';
+function pill(r,k,pick){var l=left(r);if(pick===r)return C.pass[r]==null?'<span class="ppill go">Go here</span>':'<span class="ppill go">Worth a day</span>';
+  if(C.pass[r]==null)return '<span class="ppill unl">Unlimited on Ikon</span>';
   if(l===0)return '<span class="ppill no">No days left</span>';
-  if(pick===r)return '<span class="ppill go">Worth a day</span>';
-  var b=bestK(r);if(b>=0&&b!==k)return '<span class="ppill save">Better on '+esc(C.fc[r].days[b].dow||C.fc[r].days[b].label)+'</span>';
-  return '<span class="ppill save">Save it</span>'}
-function card(r,k,pick){var d=C.fc[r].days[k]||{},e=live(r),fr=fresh(r,k),o='<div class="pc'+(pick===r?" top":"")+'"><div class="pch"><b>'+esc(nm(r))+'</b>'+pill(r,k,pick)+'</div>';
-  o+='<div class="pfresh"><span class="big">'+f1(fr)+'"</span> fresh by first chair'+(k>0?' <span class="mut">('+f1(d.ovn||0)+'" overnight + '+f1((C.fc[r].days[k-1]||{}).day||0)+'" the day before)</span>':' <span class="mut">(range '+f1(d.ovn_lo||0)+'–'+f1(d.ovn_hi||0)+'")</span>')+' · score '+esc(d.score)+'</div>';
-  if(e){o+='<div class="pst">Lifts <b>'+e.lifts_open+'/'+e.lifts_total+'</b> · Runs <b>'+e.runs_open+'/'+e.runs_total+'</b>'+(e.ungroomed_open!=null?' · Ungroomed <b>'+e.ungroomed_open+'</b>':'')+' · Black+ <b>'+(e.adv_open||0)+'/'+(e.adv_total||0)+'</b></div>';
-    if(e.key_lifts&&e.key_lifts.length)o+='<div class="pkeys">'+e.key_lifts.map(function(x){return '<span class="'+(x[1]==="open"?"o":x[1]==="hold"?"h":"")+'">'+esc(x[0])+'</span>'}).join("")+'</div>'}
+  var j=laterBetter(r,k);if(worth(r,k)&&j>=0)return '<span class="ppill save">Better on '+esc(C.fc[r].days[j].dow||C.fc[r].days[j].label)+'</span>';
+  return '<span class="ppill save">Save the day</span>'}
+function slvl(r,k){var d=C.fc[r].days[k]||{},u=up(r),lv=d.snow_level_ft;if(!lv||fresh(r,k)<0.5||!u)return "";
+  if(lv<=u.base)return 'Snow level ~'+ft(lv)+': snow top to bottom.';if(lv>=u.top)return 'Snow level ~'+ft(lv)+': above the summit, so mostly rain or mix.';
+  return 'Snow level ~'+ft(lv)+': rain or wet snow below that, best snow up high.'}
+function card(r,k,pick,rank){var d=C.fc[r].days[k]||{},e=live(r),u=up(r),fr=fresh(r,k),t=tier(fr),o='<div class="pc'+(pick===r?" top":"")+'"><div class="pch"><b>'+esc(nm(r))+(rank===0?' <span class="pmost">most powder</span>':'')+'</b>'+pill(r,k,pick)+'</div>';
+  o+='<div class="pfresh"><span class="big">'+f1(fr)+'"</span> <span class="ptier '+t[1]+'">'+t[0]+'</span><br><span class="mut">'+(k>0?f1(d.ovn||0)+'" overnight + '+f1((C.fc[r].days[k-1]||{}).day||0)+'" the day before':'overnight, range '+f1(d.ovn_lo||0)+'–'+f1(d.ovn_hi||0)+'"')+' · score '+esc(d.score)+'</span></div>';
+  if(u){o+='<div class="pup"><b>Upper mountain</b> (lifts topping out above '+ft(u.upper_ft)+'): <b>'+u.upper_open+'/'+u.upper_total+' open</b></div><div class="pkeys">'+u.upper.map(function(x){return '<span class="'+(x[1]==="open"?"o":x[1]==="hold"?"h":"")+'">'+esc(x[0])+' '+ft(x[2])+'</span>'}).join("")+'</div>'}
+  var sl=slvl(r,k);if(sl)o+='<div class="pmeta">'+esc(sl)+'</div>';
+  if(e)o+='<div class="pst">Lifts <b>'+e.lifts_open+'/'+e.lifts_total+'</b> · Runs <b>'+e.runs_open+'/'+e.runs_total+'</b>'+(e.ungroomed_open!=null?' · Ungroomed <b>'+e.ungroomed_open+'</b>':'')+' · Black+ <b>'+(e.adv_open||0)+'/'+(e.adv_total||0)+'</b></div>';
   else o+='<div class="pst mut">Lift status not loaded</div>';
   var dv=drive(r),l=left(r),cap=C.pass[r],res=needRes(r,d.date);
   o+='<div class="pmeta">'+(dv&&dv.now?'Drive now <b>'+hm(dv.now)+'</b> · ':'')+'Parking '+(C.parking[r]&&C.parking[r].none?'<b>no reservation</b>':res?'<b>reserve before '+esc(C.parking[r].before)+'</b>':'<b>free, no reservation</b>')
-   +' · Ikon '+(cap==null?'<b>unlimited</b>':'<b>'+l+'/'+cap+'</b> days left'+(C.passnote[r]?' ('+esc(C.passnote[r])+')':''))+(BAR[r]?' · your bar <b>'+bar(r)+'"</b>':'')+'</div>';
+   +' · Ikon '+(cap==null?'<b>unlimited</b>':'<b>'+l+'/'+cap+'</b> days left'+(C.passnote[r]?' ('+esc(C.passnote[r])+')':''))+'</div>';
   return o+'</div>'}
-function why(k,pick){var d=C.fc[pick].days[k]||{},o;
-  if(pick==="solitude"){var nb=ids().filter(function(r){return C.pass[r]!=null}).map(function(r){var b=bestK(r);
-      return esc(nm(r))+' '+f1(fresh(r,k))+'"'+(left(r)===0?' (no days left)':b>=0&&b!==k?' (better '+esc(C.fc[r].days[b].dow)+')':fresh(r,k)<bar(r)?' (under your '+bar(r)+'" bar)':!gate(r)?' (big lifts closed)':'')}).join(" · ");
-    o='<b class="pick1">'+esc(d.label)+': Solitude</b> — unlimited on your pass, so save the limited days. '+(thinSol()?'Solitude is still thin (few runs open), so check the cards. ':'')+'<span class="mut">'+nb+'</span>'}
-  else o='<b class="pick1">'+esc(d.label)+': '+esc(nm(pick))+'</b> — '+f1(fresh(pick,k))+'" fresh, over your '+bar(pick)+'" bar'+(thinSol()&&pick==="brighton"?' (lowered because Solitude is barely open)':'')+', and the best '+esc(nm(pick))+' morning in the next 3 days. Uses 1 of '+left(pick)+' days left.';
+function why(k,pick){var d=C.fc[pick].days[k]||{},R=ranked(k),top=R[0],o,fr=fresh(pick,k);
+  if(pick==="solitude"){o='<b class="pick1">'+esc(d.label)+': Solitude</b> — '+f1(fr)+'" fresh ('+tier(fr)[0].toLowerCase()+'), unlimited on your pass. ';
+    if(top!=="solitude"){var j=laterBetter(top,k);o+=esc(nm(top))+' has the most powder ('+f1(fresh(top,k))+'"), but '+(left(top)===0?'you are out of '+esc(nm(top))+' days.':j>=0?'it looks better on '+esc(C.fc[top].days[j].label)+', so save the day.':fresh(top,k)<4?'it is not a real powder day yet, so save the day.':'not by enough over Solitude to spend a day.')}
+    else o+='Most reachable powder today.';}
+  else{o='<b class="pick1">'+esc(d.label)+': '+esc(nm(pick))+'</b> — '+f1(fr)+'" fresh, '+tier(fr)[0].toLowerCase()+', with '+(up(pick)?up(pick).upper_open+' of '+up(pick).upper_total+' upper-mountain lifts open':'')+'. Uses 1 of '+left(pick)+' '+esc(nm(pick))+' days left.';
+    var nxt=k+1<3&&C.fc[pick].days[k+1]?decide(k+1):null;if(nxt===pick)o+=' Big storm: worth back-to-back days.'}
   if(needRes(pick,d.date))o+=' <b>Parking reservation needed</b> — see below.';
+  if(LJ&&k>0)o+=' <span class="mut">Lifts shown are open now; more upper terrain often opens after a storm.</span>';
   return o}
 function render(){var I=ids(),days=C.fc[I[0]].days,picks=[0,1,2].map(function(k){return days[k]?decide(k):null});
   var h='<div class="ch3"><h3>Where to ride</h3><span class="mut">'+(LJ?'lifts updated <span class="ago" data-t="'+esc(LJ.as_of)+'"></span>':'forecast only')+'</span></div>';
-  h+='<div class="ctabs">'+[0,1,2].filter(function(k){return days[k]}).map(function(k){return '<button data-k="'+k+'" class="'+(k===cur?"on":"")+'">'+esc(days[k].label)+'<small>'+esc(nm(picks[k]))+'</small></button>'}).join("")+'</div>';
-  var k=cur,pick=picks[k];
-  h+='<div class="pverd">'+why(k,pick)+'</div><div class="pgrid">'+I.map(function(r){return card(r,k,pick)}).join("")+'</div>';
-  var t=dateOf(k);h+='<div class="cgrp">Parking for '+esc(days[k].label)+'</div><div class="ppark">'+I.map(function(r){var p=C.parking[r];if(!p)return "";var res=needRes(r,t);
+  h+='<div class="ctabs">'+[0,1,2].filter(function(k){return days[k]}).map(function(k){var m=ranked(k)[0];return '<button data-k="'+k+'" class="'+(k===cur?"on":"")+'">'+esc(days[k].label)+'<small>'+esc(nm(picks[k]))+' · '+f1(fresh(m,k))+'" max</small></button>'}).join("")+'</div>';
+  var k=cur,pick=picks[k],R=ranked(k);
+  h+='<div class="pverd">'+why(k,pick)+'</div><div class="pgrid">'+R.map(function(r,i){return card(r,k,pick,i)}).join("")+'</div>';
+  var t=(C.fc[I[0]].days[k]||{}).date;h+='<div class="cgrp">Parking for '+esc(days[k].label)+'</div><div class="ppark">'+I.map(function(r){var p=C.parking[r];if(!p)return "";var res=needRes(r,t);
     var body=p.none?'<span class="ok">No reservation needed.</span> '+esc(p.cost)+'. '+(p.release?esc(p.release)+'. ':'')+(p.free?'<span class="mut">'+esc(p.free)+'.</span> ':'')
       :res?'<span class="req">Reservation required before '+esc(p.before)+'.</span> '+esc(p.cost)+'. '+esc(p.release)+'. '+esc(p.cancel)+'. '
       :'<span class="ok">No reservation needed this day, free.</span> <span class="mut">'+esc(p.free)+'. Reservation days: '+esc(p.cost)+'.</span> ';
@@ -1876,7 +1885,7 @@ function render(){var I=ids(),days=C.fc[I[0]].days,picks=[0,1,2].map(function(k)
   var u=used();h+='<details class="pset"><summary>Ikon days used (tap after you ride)</summary>'+I.filter(function(r){return C.pass[r]!=null}).map(function(r){
     return '<div class="prow"><span class="pn">'+esc(nm(r))+'</span><button data-r="'+r+'" data-d="-1">−</button><b>'+(u[r]||0)+'</b><button data-r="'+r+'" data-d="1">+</button><span class="mut">of '+C.pass[r]+(C.passnote[r]?' · '+esc(C.passnote[r]):'')+'</span></div>'}).join("")
     +'<div class="mut">Saved on this device only. Solitude is unlimited on the full Ikon Pass.</div></details>';
-  h+='<div class="cnote">How it picks: Solitude is the default because it is unlimited on your pass. A limited resort gets the day only when its fresh snow by first chair (overnight plus the day before) clears your bar (Snowbird 8", Brighton 7", Snowbasin 8"), and only on its best morning in the next 3 days (weekends count 1" less for crowds), so it will not burn back-to-back days. Brighton\'s and Snowbird\'s bars drop when Solitude is barely open, and late in the season when you still have days to use. Snowbird also needs the Tram, Mineral Basin, Gad 2 or Peruvian open, and Snowbasin needs Strawberry, John Paul, Allen Peak or DeMoisy (or 40% of runs open). Snow is from tonight\'s forecast; lifts, runs and drive are live from this morning, and more terrain often opens after a storm.</div>';
+  h+='<div class="cnote">How it picks: resorts are ranked by powder you can reach, which is fresh snow by first chair (overnight plus the day before) counted fully when the upper mountain is open, since that is where the most snow falls. Solitude is the default because it is unlimited. Brighton, Snowbird or Snowbasin gets the day when it has the most reachable powder, at least 4" fresh, and clearly more than Solitude. If a later morning in the next 3 looks clearly better there it says wait, unless the day is already 8"+, so a big storm can go back to back. Upper mountain = lifts topping out in the top third of the resort\'s vertical (USGS elevations). Snow is from the latest forecast run; lifts, runs and drive are live.</div>';
   box.innerHTML=h;
   var ev=document.createEvent("Event");ev.initEvent("liftsready",true,true);document.dispatchEvent(ev)}
 box.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
