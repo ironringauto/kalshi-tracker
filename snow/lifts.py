@@ -52,7 +52,8 @@ def powdr(host):  # Snowbird, Copper, Eldora
     T = jget(f"https://api.{host}/api/v1/dor/drupal/trails")
     lifts = [{"n": l["name"], "s": norm_status(l.get("status")), "t": l.get("type") or ""}
              for l in L if l.get("season") in ("winter", "all", None) and l.get("include", True) is not False]
-    runs = [{"n": t["name"], "s": norm_status(t.get("status")), "d": t.get("difficulty") or ""}
+    runs = [{"n": t["name"], "s": norm_status(t.get("status")), "d": t.get("difficulty") or "",
+             "g": t.get("groom_status") == "groomed", "p": t.get("type") == "terrain_park_trail"}
             for t in T if t.get("type") in ("alpine_trail", "terrain_park_trail") and t.get("include", True)]
     up = max([l.get("updated") or 0 for l in L] + [t.get("updated") or 0 for t in T])
     return lifts, runs, datetime.fromtimestamp(up, timezone.utc).isoformat() if up else None
@@ -65,9 +66,10 @@ def mtnpowder(rid):  # Alterra: Solitude, Winter Park, A-Basin, Steamboat, Palis
         for l in a.get("Lifts") or []:
             lifts.append({"n": l["Name"], "s": norm_status(l.get("StatusEnglish") or l.get("Status")), "t": l.get("LiftType") or ""})
         for t in a.get("Trails") or []:
-            if t.get("Nordic") == "Yes":
+            if t.get("Nordic") == "Yes" or (t.get("Difficulty") or "") in ("Snowshoe", "Uphill Access") or a.get("Name") == "Uphill Travel":
                 continue
-            runs.append({"n": t["Name"], "s": norm_status(t.get("StatusEnglish") or t.get("Status")), "d": t.get("Difficulty") or ""})
+            runs.append({"n": t["Name"], "s": norm_status(t.get("StatusEnglish") or t.get("Status")), "d": t.get("Difficulty") or "",
+                         "g": t.get("Grooming") == "Yes", "p": (t.get("TerrainParkOnRun") == "Yes")})
     up = None
     try:
         up = datetime.strptime(d["LastUpdate"], "%Y-%m-%dT%H:%M:%S%z").isoformat()
@@ -80,7 +82,8 @@ def boyne(code):  # Brighton
     base = "https://apim-marketing-001.azure-api.net/FeedService/v1/Feed/Facilities/Areas/{}/All?resortName=" + code
     L = jget(base.format("Lifts")); T = jget(base.format("Trails"))
     lifts = [{"n": l["name"], "s": norm_status(l.get("status")), "t": l.get("type") or ""} for l in L]
-    runs = [{"n": t["name"], "s": norm_status(t.get("status")), "d": t.get("difficulty") or ""} for t in T if not t.get("uphill")]
+    runs = [{"n": t["name"], "s": norm_status(t.get("status")), "d": t.get("difficulty") or "", "g": bool(t.get("groomed")),
+             "p": "park" in " ".join(t.get("featureIcons") or []).lower()} for t in T if not t.get("uphill")]
     return lifts, runs, None
 
 
@@ -127,8 +130,9 @@ def snowbasin():
         if len(tds) >= 2:
             ic = [c for c in (tds[0].select_one(".mc__icon") or {}).get("class", []) if c.startswith("mc__icon-")]
             srs = tds[1].select_one(".sr-only")
-            runs.append({"n": _t(tds[0]), "s": norm_status(_t(srs).replace("Trail ", "")) if srs else "closed",
-                         "d": ic[0].replace("mc__icon-", "") if ic else ""})
+            dd = ic[0].replace("mc__icon-", "") if ic else ""
+            runs.append({"n": _t(tds[0]), "s": norm_status(_t(srs).replace("Trail ", "")) if srs else "closed", "d": dd,
+                         "g": bool(tr.select_one(".mc__icon-groomed")), "p": dd == "terrain-park"})
     return lifts, runs, None
 
 
@@ -302,10 +306,27 @@ def match(names, feats):
     return res
 
 
+ADV = re.compile(r"(most|extreme|black|double|difficult|expert)", re.I)  # "more_difficult" (Snowbird blue) does not match
+
+
 def summarize(d):
     c = lambda xs, s: sum(1 for x in xs if x["s"] == s)
-    return {"lifts_open": c(d["lifts"], "open"), "lifts_hold": c(d["lifts"], "hold"), "lifts_sched": c(d["lifts"], "sched"), "lifts_total": len(d["lifts"]),
-            "runs_open": c(d["runs"], "open"), "runs_total": len(d["runs"])}
+    runs = d["runs"]
+    op = [r for r in runs if r["s"] == "open"]
+    out = {"lifts_open": c(d["lifts"], "open"), "lifts_hold": c(d["lifts"], "hold"), "lifts_sched": c(d["lifts"], "sched"), "lifts_total": len(d["lifts"]),
+           "runs_open": len(op), "runs_total": len(runs),
+           "adv_open": sum(1 for r in op if ADV.match(r.get("d") or "")), "adv_total": sum(1 for r in runs if ADV.match(r.get("d") or ""))}
+    if any("g" in r for r in runs):  # grooming known: ungroomed = natural snow, not a park
+        out["ungroomed_open"] = sum(1 for r in op if not r.get("g") and not r.get("p"))
+        out["groomed_open"] = sum(1 for r in op if r.get("g"))
+    return out
+
+
+# Lifts that open the big terrain at each resort (shown in the "Where to ride" comparison)
+KEY_LIFTS = {"snowbird": ["Aerial Tram", "Mineral Basin", "Peruvian", "Gad 2", "Little Cloud", "Baldy"],
+             "brighton": ["Great Western Express", "Milly Express", "Crest 6", "Snake Creek"],
+             "solitude": ["Summit Express", "Powderhorn II", "Honeycomb Return", "Eagle Express", "Apex Express"],
+             "snowbasin": ["Allen Peak Tram", "Strawberry Gondola", "John Paul Express", "Needles Gondola", "DeMoisy Express"]}
 
 
 RESORT_X = {"snowbird": "Snowbird", "brighton": "BrightonResort", "solitude": "SolitudeMtn", "snowbasin": "SnowbasinResort",
@@ -356,6 +377,9 @@ def build_status_file(out_dir, data, log=print):
         e["x"] = xp.get(rid) or []
         e["x_handle"] = RESORT_X.get(rid)
         e["maplink"] = MAPLINK.get(rid)
+        if rid in KEY_LIFTS:
+            st = {l["n"]: l["s"] for l in d["lifts"]}
+            e["key_lifts"] = [[n, st[n]] for n in KEY_LIFTS[rid] if n in st]
         res["resorts"][rid] = e
     os.makedirs(out_dir, exist_ok=True)
     json.dump(res, open(os.path.join(out_dir, "lifts.json"), "w"), separators=(",", ":"))
