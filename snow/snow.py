@@ -626,6 +626,22 @@ def render_card(r, scale):
             f'{render_hourly(r)}{render_live(r)}{render_trip(r)}</div></div></details>')
 
 
+def render_canyon_shell(rs):
+    """Container for the canyon drive panel (filled from lifts.json by the page script) plus a
+    forecast-based outlook for tomorrow's 7 AM drive, from tonight's snow forecast."""
+    by = {r["id"]: r for r in rs}
+    fc = {}
+    for c, ids in (("bcc", ["solitude", "brighton"]), ("lcc", ["snowbird"])):
+        rr = [by[i] for i in ids if i in by]
+        if not rr:
+            continue
+        d0 = [r["days"][0] for r in rr]
+        ovn = max(d["ovn"] for d in d0)
+        lvl = min((d.get("snow_level_ft") or 99999) for d in d0)
+        fc[c] = {"label": d0[0]["label"], "ovn": round(ovn, 1), "snow_level": lvl if lvl < 99999 else None}
+    return f'<section class="cyn" id="canyon" data-fc="{esc(json.dumps(fc))}"><div class="mut">Loading canyon drive…</div></section>'
+
+
 def render_others(r):
     """Next 5 days from us and other forecasters, side by side."""
     o = r.get("outside") or {}
@@ -872,9 +888,10 @@ def render(data, tzs=None):
             rs.sort(key=lambda r: -r["total5"])
         scale = max([12] + [d["ovn"] for r in rs for d in r["days"]])
         top = max(rs, key=lambda r: r["total5"])
+        cyn = render_canyon_shell(rs) if reg == "UT" else ""
         secs.append(f'<details class="reg" id="reg-{reg}" open><summary><span class="rt">{REGION_NAMES[reg]}</span>'
                     f'<span class="rs">{len(rs)} resorts · most snow next 5 days: {esc(top["name"])} ~{top["total5"]:.0f}"</span></summary>'
-                    f'<div class="chartbox"><div class="ct">Projected snow piling up, inches by each morning (overnight + daytime)</div>{render_chart(rs)}</div>'
+                    f'{cyn}<div class="chartbox"><div class="ct">Projected snow piling up, inches by each morning (overnight + daytime)</div>{render_chart(rs)}</div>'
                     f'<div class="grid">{"".join(render_card(r, scale) for r in rs)}</div></details>')
     opts = "".join(f'<optgroup label="{REGION_NAMES[reg]}">' + "".join(
         f'<option value="{r["id"]}">{esc(r["name"])}</option>' for r in sorted([r for r in data["resorts"] if r["region"] == reg], key=lambda r: r["name"]))
@@ -920,6 +937,19 @@ def build_lifts(out):
     except Exception as e:
         log(f"Lift status: {e}")
         health = {"all": f"{type(e).__name__}: {e}"}
+    try:
+        import canyon as canyon_mod
+        cy = canyon_mod.build(out, log=log)
+        lp = os.path.join(out, "lifts.json")
+        lj = json.load(open(lp)) if os.path.exists(lp) else {"resorts": {}}
+        lj["canyon"] = cy
+        json.dump(lj, open(lp, "w"), separators=(",", ":"))
+        bad = {k: v for k, v in cy.get("health", {}).items() if v != "ok" and k != "cams"}
+        if bad:
+            health.update({f"canyon {k}": v for k, v in bad.items()})
+    except Exception as e:
+        log(f"Canyon drive: {e}")
+        health["canyon"] = f"{type(e).__name__}: {e}"
     try:
         td = os.path.join(out, "trailmaps"); os.makedirs(td, exist_ok=True)
         for f in os.listdir(os.path.join(here, "trailmaps")):
@@ -1117,6 +1147,27 @@ details.card>summary .next{margin-bottom:0}
 .chev::before{content:"";width:7px;height:7px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-2px) rotate(45deg)}
 details.card[open] .chev{transform:rotate(180deg)}
 details.card:not([open]):hover{border-color:var(--s2)}
+.cyn{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin:8px 0 12px}
+.cyn h3{margin:0;font-size:16px}.cyn .ch3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ctabs{display:flex;gap:6px;margin:9px 0 10px}
+.ctabs button{flex:1;font:inherit;font-size:13.5px;font-weight:700;padding:8px 6px;border-radius:9px;border:1px solid var(--line);background:var(--bg,#f6f8fa);color:var(--ink);cursor:pointer;line-height:1.2}
+.ctabs button small{display:block;font-weight:500;font-size:11px;color:var(--mut)}
+.ctabs button.on{background:var(--s2);border-color:var(--s2);color:#fff}.ctabs button.on small{color:#e6eefc}
+.cstat{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+.cpill{font-size:12px;font-weight:700;padding:3px 9px;border-radius:12px;background:#e3f6ea;color:#14532d}
+.cpill.warn{background:#fff4d6;color:#7a5200}.cpill.bad{background:#fde2e2;color:#991b1b}.cpill.info{background:var(--line);color:var(--ink);font-weight:600}
+.ceta{display:grid;gap:7px;margin-bottom:10px}
+.cer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--line);border-radius:9px;padding:8px 10px}
+.cer .cn{font-weight:700;min-width:78px}.cer .cnow{font-size:20px;font-weight:800}.cer .cnorm{font-size:12px;color:var(--mut)}
+.cer .cwhy{font-size:11.5px;color:var(--mut);flex-basis:100%}
+.cer a{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--s2);text-decoration:none}
+.cfc{font-size:12.5px;border-left:3px solid #f5b301;padding:4px 0 4px 9px;margin-bottom:10px}
+.cupd{font-size:12.5px;border-left:3px solid #1d9bf0;padding:2px 0 2px 9px;margin-bottom:10px;white-space:pre-line}
+.cupd .mut{font-size:11.5px}
+.cyn .cams .cam{flex-basis:62%}
+@media (min-width:980px){.cyn .cams .cam{flex:0 0 24%}}
+.cgrp{font-size:11.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.03em;margin:4px 0}
+.cnote{font-size:11.5px;color:var(--mut);margin-top:6px}
 .others{background:var(--line);border-radius:9px;padding:8px 10px;font-size:12.5px;margin:0 0 10px;line-height:1.5}
 .others .oh{font-size:11.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.03em;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .odis{background:#fde8d8;color:#8a3b00;border-radius:10px;padding:1px 8px;text-transform:none;letter-spacing:0}
@@ -1650,6 +1701,51 @@ if(xa)xa.addEventListener("click",function(){document.querySelectorAll("details.
 if(ca)ca.addEventListener("click",function(){document.querySelectorAll("details.card").forEach(function(d){d.open=false});save()});
 window.addEventListener("hashchange",function(){var h=location.hash.slice(1);if(h&&!/^reg-/.test(h))go(h)});
 if(location.hash&&!/^#reg-/.test(location.hash))go(location.hash.slice(1),false);
+})();
+</script>
+<script>
+(function(){
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function hm(m){m=Math.round(m);var h=Math.floor(m/60),r=m%60;return h?h+"h "+(r<10?"0":"")+r+"m":r+" min"}
+function leaveBy(min){var d=new Date();d.setHours(9,0,0,0);d=new Date(d.getTime()-(min+15)*60000);return d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})}
+var SL={valley:{dry:1,wet:1.08,slush:1.25,snow:1.35,ice:1.5},canyon:{dry:1,wet:1.1,slush:1.35,snow:1.5,ice:1.7}};
+var NAMES={bcc:"Big Cottonwood",lcc:"Little Cottonwood"},SUB={bcc:"Solitude · Brighton",lcc:"Snowbird"};
+function render(box,cy){
+  var fc={};try{fc=JSON.parse(box.getAttribute("data-fc")||"{}")}catch(e){}
+  var cur=box._tab||"bcc";
+  var h='<div class="ch3"><h3>Canyon drive from '+esc(cy.home)+'</h3><span class="mut">updated <span class="ago" data-t="'+esc(cy.as_of)+'"></span></span></div>'
+   +'<div class="ctabs">'+["bcc","lcc"].map(function(c){var r=cy.routes[c]||{},e=r.etas||{},k=Object.keys(e)[0],v=k&&e[k];
+      return '<button data-c="'+c+'" class="'+(c===cur?"on":"")+'">'+NAMES[c]+'<small>'+SUB[c]+(r.closed?' · CLOSED':(v&&v.now?' · '+hm(v.now):''))+'</small></button>'}).join("")+'</div><div class="cbody"></div>';
+  box.innerHTML=h;
+  function body(c){
+    var r=cy.routes[c]||{},o="";
+    o+='<div class="cstat">'+(r.closed?'<span class="cpill bad">Canyon closed</span>':'<span class="cpill">Canyon open</span>')
+      +(r.traction?'<span class="cpill warn">Traction law / chains</span>':'')
+      +(r.segments||[]).map(function(s){var bad=s.cls==="snow"||s.cls==="ice"||s.cls==="slush";return '<span class="cpill '+(bad?"warn":"info")+'" title="UDOT road report, '+esc(s.updated)+'">'+esc(s.name.replace(/^SR-\d+ /,"").replace("Big Cottonwood Canyon ","").replace("Mouth of Little Cottonwood to SR-190","Wasatch Blvd to mouth").replace("Upper Little Cottonwood Canyon","Upper canyon").replace("I-15 Point of the Mountain","I-15 Point of the Mtn"))+': '+esc(s.cond||"?")+'</span>'}).join("")+'</div>';
+    o+='<div class="ceta">'+Object.keys(r.etas||{}).map(function(k){var e=r.etas[k];
+      return '<div class="cer"><span class="cn">'+esc(e.name)+'</span>'+(e.now?'<span class="cnow">'+hm(e.now)+'</span><span class="cnorm">now · normal '+hm(e.normal)+'</span>':'<span class="cnow">Closed</span>')
+        +'<a href="'+esc(e.maps)+'" target="_blank" rel="noopener">Live traffic ↗</a>'
+        +'<span class="cwhy">'+(e.why&&e.why.length?esc(e.why.join(" · "))+' · ':'Dry roads · ')+(e.now?'leave by '+leaveBy(e.now)+' for a 9:00 first chair (15 min to park)':'')+'</span></div>'}).join("")+'</div>';
+    var f=fc[c];
+    if(f){var k=Object.keys(r.etas||{}),vals=k.map(function(x){return r.etas[x]}),snowy=f.ovn>=2,heavy=f.ovn>=6,valleySnow=f.snow_level&&f.snow_level<5200;
+      var cm=heavy?SL.canyon.snow*1.1:snowy?SL.canyon.snow:f.ovn>=0.5?SL.canyon.slush:1,vm=valleySnow&&f.ovn>=1?SL.valley.snow:f.ovn>=0.5?SL.valley.wet:1;
+      var est=vals.map(function(v){var base=v.normal,share=c==="lcc"?0.24:0.34;return esc(v.name)+' ~'+hm(base*(1-share)*vm+base*share*cm+(snowy?5:0))}).join(" · ");
+      o+='<div class="cfc"><b>'+esc(f.label)+' 7 AM drive (from the forecast):</b> '+(f.ovn>=0.5?f.ovn+'" of snow overnight, snow level ~'+(f.snow_level||"?")+' ft — '+(snowy?'expect a snow-covered canyon road and traction law; ':'wet to slushy canyon road; ')+(valleySnow?'snow on valley roads too. ':'valleys mostly wet. '):'dry night, normal drive. ')+est+(snowy?' · Powder mornings back up fast: leave early.':'')+'</div>'}
+    var lat=r.latest;
+    if(lat)o+='<div class="cupd"><span class="mut">Latest from UDOT Cottonwood · <span class="ago" data-t="'+esc(lat.t||"")+'">'+esc(lat.when||"")+'</span></span><br>'+esc(lat.text)+'</div>';
+    (cy.incidents||[]).forEach(function(i){o+='<div class="cupd" style="border-color:#ef4444"><span class="mut">UDOT incident · '+esc(i.road||"")+'</span><br>'+esc(i.text)+'</div>'});
+    function strip(grp,title){var cs=(cy.cams||{})[grp]||[];if(!cs.length)return"";return '<div class="cgrp">'+title+'</div><div class="cams">'+cs.map(function(x,i){
+      return '<figure class="cam"><img src="'+esc(x.src)+'?v='+encodeURIComponent(cy.as_of)+'" alt="'+esc(x.label)+'" loading="lazy" data-cap="'+(i+1)+'. '+esc(x.label)+'"><figcaption>'+(i+1)+'. '+esc(x.label)+' <a href="'+esc(x.link)+'" target="_blank" rel="noopener">live ↗</a></figcaption></figure>'}).join("")+'</div>'}
+    o+=strip("valley","On the way · I-15 and I-215 (swipe →)")+strip(c,NAMES[c]+" from the bottom up (swipe →)");
+    o+='<div class="cnote">Drive time = OpenStreetMap baseline for normal dry roads, slowed by UDOT\'s current road report for each stretch (snowy canyon road ×1.5, icy ×1.7, wet ×1.1) plus 5 min for traction-law checks. It cannot see traffic jams or the red snake; tap Live traffic for Google Maps. Photos are stamped with the time they were taken.</div>';
+    box.querySelector(".cbody").innerHTML=o;
+    var ev=document.createEvent("Event");ev.initEvent("liftsready",true,true);document.dispatchEvent(ev);
+  }
+  body(cur);
+  box.querySelector(".ctabs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;box._tab=b.getAttribute("data-c");
+    box.querySelectorAll(".ctabs button").forEach(function(x){x.classList.toggle("on",x===b)});body(box._tab)});
+}
+fetch("lifts.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){var box=document.getElementById("canyon");if(box&&j.canyon)render(box,j.canyon);else if(box)box.style.display="none"}).catch(function(){var b=document.getElementById("canyon");if(b)b.style.display="none"});
 })();
 </script>
 <script>
