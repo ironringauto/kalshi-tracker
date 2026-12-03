@@ -958,7 +958,8 @@ def render(data, tzs=None):
             .replace("{{mdata}}", json.dumps(mdata, separators=(",", ":")).replace("</", "<\\/"))
             .replace("{{sections}}", "".join(secs)).replace("{{accuracy}}", render_accuracy(data)).replace("{{models}}", esc(", ".join(data["sources_ok"])))
             .replace("{{warn}}", warn).replace("{{health}}", render_health(data.get("live_health")))
-            .replace("{{leafletcss}}", LEAFLET_CSS))
+            .replace("{{leafletcss}}", LEAFLET_CSS)
+            .replace("{{map3d}}", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "map3d.js")).read().replace("</", "<\\/")))
 
 
 def build_lifts(out):
@@ -1340,6 +1341,27 @@ table.hr td.gw{color:#e0602a;font-weight:700}
 .rx{margin-top:7px;border-left:3px solid #1d9bf0;padding:2px 0 2px 9px}
 .rx .rxh{font-size:11.5px;color:var(--mut)}.rx .rxh a{color:#1d9bf0;font-weight:700;text-decoration:none}
 .rx .rxt{font-size:12.5px;line-height:1.4;white-space:pre-line;margin:1px 0 5px}
+.tmpoi{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 3px;border-radius:5px;color:#fff;font:700 11px/1 -apple-system,sans-serif;border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4);transform:translate(-50%,-50%)}
+.m3d{position:fixed;inset:0;z-index:10000;background:var(--card);display:flex;flex-direction:column}
+.m3bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line)}
+.m3bar .m3t{font-size:15px;margin-right:4px}.m3x{margin-left:auto}
+.m3bar button{font:inherit;font-size:12.5px;padding:5px 9px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.m3bar .tmseg{display:inline-flex}.m3bar .tmseg button{border-radius:0;margin-left:-1px}.m3bar .tmseg button:first-child{border-radius:7px 0 0 7px}.m3bar .tmseg button:last-child{border-radius:0 7px 7px 0}
+.m3bar .tmseg button.on{background:var(--s2);border-color:var(--s2);color:#fff}
+.m3c{position:relative;flex:1;overflow:hidden;background:#cfe0f0}.m3c canvas{display:block}
+.m3msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;color:#334}
+.m3labs{position:absolute;inset:0;pointer-events:none}
+.m3l{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:600 11.5px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:1px 5px;border-radius:5px;background:rgba(255,255,255,.88);color:#111;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.m3l{pointer-events:auto;cursor:pointer}.m3l.lift{background:#111;color:#fff;font-weight:700;font-size:12px}.m3l.lift small{opacity:.8;font-weight:600}.m3l.lift.cl{background:#fff;color:#374151;border:1px dashed #6b7280}
+.m3l .m3dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#22c55e;margin-right:4px;vertical-align:1px}
+.m3l.run.dg{color:#137a33}.m3l.run.db{color:#1550b3}.m3l.run.dp{color:#b85a00}.m3l.run.c{opacity:.7}
+.m3l.poi{display:inline-flex;align-items:center;gap:4px;padding-left:2px}
+.m3ic{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;border-radius:4px;color:#fff;font-size:10.5px;font-weight:800}
+.m3info{position:absolute;left:10px;right:10px;bottom:10px;max-width:420px;background:var(--card);color:var(--ink);border-radius:10px;padding:10px 34px 10px 12px;font-size:13px;line-height:1.5;box-shadow:0 4px 18px rgba(0,0,0,.3)}
+.m3info .m3st{font-weight:700}.m3ix{position:absolute;top:6px;right:6px;border:0;background:none;font-size:16px;cursor:pointer;color:var(--mut)}
+.m3leg{display:flex;flex-wrap:wrap;gap:4px 12px;padding:6px 10px;font-size:11.5px;color:var(--mut);border-top:1px solid var(--line)}
+.m3leg b{display:inline-block;width:14px;height:5px;border-radius:2px;margin-right:4px;vertical-align:2px}
+@media (max-width:700px){.m3leg .m3hint{display:none}.m3bar{flex-wrap:nowrap;overflow-x:auto;gap:4px;padding:6px;-webkit-overflow-scrolling:touch}.m3bar>*{flex:none}.m3bar button{padding:5px 8px;font-size:12px}.m3bar .m3t{font-size:14px}.m3x{position:sticky;right:0}}
 .tmwrap{margin-top:7px}
 .tmbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;align-items:center}
 .tmseg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
@@ -1667,11 +1689,23 @@ function list(el){
 }
 function dcat(d){d=(d||"").toLowerCase();if(/park/.test(d))return"p";if(/expert|extreme|freeride|double|dbl/.test(d))return"kk";if(/black|advanced|difficult/.test(d)&&!/more/.test(d))return"k";if(/intermed|blue|more/.test(d))return"b";if(/novice|easy|begin|green/.test(d))return"g";return"u"}
 var DC={g:"#1f9d45",b:"#1d63d6",k:"#111111",kk:"#111111",p:"#ee7a00",u:"#6b7785"},DN={g:"Beginner",b:"Intermediate",k:"Advanced",kk:"Expert",p:"Terrain park",u:"Run"},DS={g:"●",b:"■",k:"◆",kk:"◆◆",p:"▲",u:""};
+function lkey(x){return (x||"").toLowerCase().replace(/[^a-z0-9]+/g," ").replace(/\b(express|lift|chair|chairlift|quad|triple|double|six|pack|high|speed|detachable|the)\b/g," ").replace(/\s+/g," ").trim()}
+function liftSpec(f,e){var t="",nm=f.n||"",k=lkey(nm);((e&&e.lifts)||[]).some(function(l){var lk=lkey(l.n);if(k&&lk&&(lk===k||lk.indexOf(k+" ")===0||k.indexOf(lk+" ")===0)){t=String(l.t||"");return true}});
+  var s=(t+" | "+nm).toLowerCase(),seats=null,kind="Chairlift",tt=t.toLowerCase();
+  if(/tram|aerial/.test(s))kind="Tram";else if(/gondola|cabriolet|funitel/.test(s))kind="Gondola";else if(/\btow\b|surface|t-bar|platter|carpet|sled|handle/.test(s))kind="Surface lift";
+  if(/double/.test(tt))seats=2;else if(/triple/.test(tt))seats=3;else if(/quad/.test(tt))seats=4;else if(/six|6 chair|^6$/.test(tt))seats=6;else if(/eight|8 chair|^8$/.test(tt))seats=8;else if(/^\d$/.test(tt.trim()))seats=+tt.trim();
+  if(!seats&&f.o&&/^\d+$/.test(f.o))seats=+f.o;
+  if(!seats){var nl=nm.toLowerCase();seats=/\bquad\b/.test(nl)?4:/\btriple\b/.test(nl)?3:/\bdouble\b/.test(nl)?2:/\bsix\b|6-pack/.test(nl)?6:null}
+  var fast=/express|detachable|high-speed|telemix/.test(s)||f.det==="yes",word={2:"double",3:"triple",4:"quad",6:"6-pack",8:"8-pack"};
+  var label=kind==="Chairlift"?(seats?seats+"-seat ":"")+(fast?"high-speed (detachable) chair":"fixed-grip chair"):kind==="Surface lift"?"Surface lift (tow or carpet)":kind+(seats?", carries "+seats+" per cabin":"");
+  var short=kind==="Chairlift"?(seats?(word[seats]||seats+"-seat"):"chair"):kind==="Surface lift"?"surface":(seats?seats+"-person ":"")+kind.toLowerCase();
+  return{kind:kind,seats:seats,fast:fast,label:label,short:short,cap:f.cap,dur:f.dur}}
+window.liftSpec=liftSpec;window.TMH={DC:DC,DN:DN,DS:DS,COL:COL,WORD:WORD,dcat:dcat};
 function tmap(wrap,rid,e){
   wrap.innerHTML='<div class="tmbar"><span class="tmseg" data-k="base"><button class="on" data-v="hill">Terrain</button><button data-v="sat">Satellite</button></span>'
    +'<span class="tmseg" data-k="col"><button class="on" data-v="diff">Trail colors</button><button data-v="stat">Open / closed</button></span>'
    +'<span class="tmseg" data-k="show"><button class="on" data-v="all">All runs</button><button data-v="open">Open only</button></span>'
-   +'<button class="tmfs">⤢ Full screen</button></div><div class="tmap"></div><div class="tmleg"></div>';
+   +'<button class="tm3d">⛰ 3D view</button><button class="tmfs">⤢ Full screen</button></div><div class="tmap"></div><div class="tmleg"></div>';
   var div=wrap.querySelector(".tmap"),leg=wrap.querySelector(".tmleg"),st={base:"hill",col:"diff",show:"all"},m=L.map(div,{attributionControl:false,zoomSnap:0.25,scrollWheelZoom:false,renderer:L.canvas({tolerance:9})});
   m.on("click",function(){m.scrollWheelZoom.enable()});m.on("mouseout",function(){m.scrollWheelZoom.disable()});
   var G,bnd,bases={},lines=L.layerGroup().addTo(m),labs=L.layerGroup().addTo(m),items=[];
@@ -1690,7 +1724,8 @@ function tmap(wrap,rid,e){
         else{col=DC[cat];w=open?3.4:2.2;op=open?1:(c==="u"?0.6:0.38);casing=open;dash=open?(cat==="kk"?"8 3":null):"5 5"}
       }else{
         col=c==="u"?"#aab4bf":COL[c];w=lift?2.8:(open?3.4:2.2);op=open?1:0.75;casing=open||lift;dash=lift?"7 4":null}
-      var tip='<b>'+esc(f.n||(lift?"Unnamed lift":"Unnamed run"))+'</b><br>'+(lift?"Lift":(DS[cat]?DS[cat]+" ":"")+DN[cat])+' · <span style="color:'+(c==="u"?"#667":COL[c])+';font-weight:700">'+WORD[c]+'</span>';
+      var sp=lift?liftSpec(f,e):null,tip='<b>'+esc(f.n||(lift?"Unnamed lift":"Unnamed run"))+'</b><br>'+(lift?esc(sp.label):(DS[cat]?DS[cat]+" ":"")+DN[cat])+' · <span style="color:'+(c==="u"?"#667":COL[c])+';font-weight:700">'+WORD[c]+'</span>'
+        +(lift&&f.z?'<br>'+Math.round(f.z[0]*3.28084).toLocaleString()+"' → "+Math.round(f.z[1]*3.28084).toLocaleString()+"' ("+Math.round((f.z[1]-f.z[0])*3.28084).toLocaleString()+" ft vertical)":"");
       f.g.forEach(function(seg){var ll=seg.map(function(p){return[p[1],p[0]]});
         if(casing)L.polyline(ll,{color:"#fff",weight:w+3,opacity:st.base==="sat"?0.75:0.95,interactive:false,lineCap:"round"}).addTo(lines);
         L.polyline(ll,{color:col,weight:w,opacity:op,dashArray:dash,lineCap:"round"}).bindPopup(tip).addTo(lines);
@@ -1699,6 +1734,10 @@ function tmap(wrap,rid,e){
       if(f.n)items.push({n:f.n,lift:lift,c:c,open:open,cat:cat,g:f.g});
     })}
     add("run",G.runs,e.map.runs);add("lift",G.lifts,e.map.lifts);
+    var PIC={parking:["P","#2563eb","Parking"],lodge:["⌂","#7c3aed","Lodge"],food:["🍴","#c2410c","Food"],lodging:["🛏","#0f766e","Lodging"],bus:["🚌","#0369a1","Bus stop"],shop:["⛷","#475569","Shop / rentals"],tickets:["🎟","#475569","Tickets"],patrol:["✚","#dc2626","Ski patrol"]};
+    (G.pois||[]).forEach(function(p){var k=PIC[p.k];if(!k)return;var ll=[p.c[1],p.c[0]],tip='<b>'+esc(p.n||k[2])+'</b><br>'+k[2]+(p.k==="parking"&&p.area?' · about '+(p.area/4047).toFixed(p.area>8094?1:2)+' acres'+(p.cap?' · '+esc(p.cap)+' spaces':' · roughly '+Math.round(p.area/28/10)*10+' cars (estimate)'):'');
+      if(p.poly)L.polygon(p.poly.map(function(q){return[q[1],q[0]]}),{color:"#1d4ed8",weight:1.5,fillColor:"#2563eb",fillOpacity:0.3}).bindPopup(tip).addTo(lines);
+      L.marker(ll,{icon:L.divIcon({className:"",iconSize:null,html:'<span class="tmpoi" style="background:'+k[1]+'">'+k[0]+'</span>'})}).bindPopup(tip).addTo(lines)});
     // one label per name, at the middle of its longest piece
     var by={};items.forEach(function(it){var k=(it.lift?"L|":"R|")+it.n;(by[k]=by[k]||{it:it,segs:[]}).segs=by[k].segs.concat(it.g)});
     items=Object.keys(by).map(function(k){var o=by[k],best=null,bl=-1,tot=0;o.segs.forEach(function(sg){var l=0;for(var j=1;j<sg.length;j++)l+=Math.hypot(sg[j][0]-sg[j-1][0],sg[j][1]-sg[j-1][1]);tot+=l;if(l>bl){bl=l;best=sg}});
@@ -1729,6 +1768,7 @@ function tmap(wrap,rid,e){
     m.on("zoomend moveend",labels);
   }).catch(function(){div.innerHTML='<div style="padding:14px">Trail map unavailable</div>'});
   wrap.querySelector(".tmbar").addEventListener("click",function(ev){
+    if(ev.target.closest(".tm3d")){var cd=wrap.closest("details.card"),h3=cd&&cd.querySelector("h3");if(window.open3D&&G)window.open3D(rid,G,e,h3?h3.textContent.trim():rid);return}
     if(ev.target.closest(".tmfs")){wrap.classList.toggle("full");ev.target.closest(".tmfs").textContent=wrap.classList.contains("full")?"✕ Close":"⤢ Full screen";setTimeout(fit,30);return}
     var bt=ev.target.closest(".tmseg button");if(!bt)return;var sg=bt.parentNode,k=sg.getAttribute("data-k");
     sg.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===bt)});st[k]=bt.getAttribute("data-v");
@@ -1896,6 +1936,7 @@ render();
 fetch("lifts.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){LJ=j;render()}).catch(function(){});
 })();
 </script>
+<script>{{map3d}}</script>
 <script>
 (function(){var lb=document.getElementById("lb"),li=lb.querySelector("img"),lc=lb.querySelector("div");
 document.addEventListener("click",function(e){var t=e.target;if(t.tagName==="IMG"&&t.hasAttribute("data-cap")){li.src=t.src;lc.textContent=t.getAttribute("data-cap");lb.classList.add("on")}else if(lb.classList.contains("on")&&lb.contains(t)){lb.classList.remove("on")}});
