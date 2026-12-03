@@ -1,12 +1,12 @@
 {
-"date": "2026-12-02",
-"opening_sent": "2026-12-02",
+"date": "2026-12-03",
+"opening_sent": null,
 "lifts": {
 "brighton": {
-"Crest 6": "closed",
-"Explorer": "closed",
+"Crest 6": "sched",
+"Explorer": "sched",
 "Great Western Express": "closed",
-"Majestic": "closed",
+"Majestic": "sched",
 "Milly Express": "closed",
 "Snake Creek": "closed"
 },
@@ -24,14 +24,14 @@
 "snowbird": {
 "Aerial Tram": "sched",
 "Peruvian": "closed",
-"Chickadee": "open",
+"Chickadee": "sched",
 "Little Cloud": "sched",
 "Mineral Basin": "closed",
 "Baldy": "closed",
 "Gad 2": "closed",
 "Gadzoom": "sched",
 "Mid-Gad": "closed",
-"Wilbere": "open",
+"Wilbere": "sched",
 "Baby Thunder": "closed"
 },
 "snowbasin": {
