@@ -30,8 +30,8 @@ window.open3D=function(rid,G,e,title){
   document.addEventListener("keydown",onKey);
   ov.querySelector(".m3x").addEventListener("click",close);
   function legend(){var h=H(),DC=h.DC||{},COL=h.COL||{};
-    leg.innerHTML=(st.col==="diff"?'<span><b style="background:'+DC.g+'"></b>Beginner</span><span><b style="background:'+DC.b+'"></b>Intermediate</span><span><b style="background:#111"></b>Advanced / expert</span><span><b style="background:'+DC.p+'"></b>Park</span><span>Faded = closed</span>'
-      :'<span><b style="background:'+COL.o+'"></b>Open</span><span><b style="background:'+COL.h+'"></b>On hold</span><span><b style="background:'+COL.c+'"></b>Closed</span>')
+    leg.innerHTML=(st.col==="diff"?'<span><b style="background:'+DC.g+'"></b>Beginner</span><span><b style="background:'+DC.b+'"></b>Intermediate</span><span><b style="background:#111"></b>Advanced / expert</span><span><b style="background:'+DC.p+'"></b>Park</span><span>Faded = closed</span><span><b style="background:'+(h.LIFTC||"#e11d48")+';height:4px;outline:2px solid #111"></b>Open lift</span><span><b style="background:'+(h.LIFTX||"#f6a5b4")+';outline:2px solid #111"></b>Closed lift</span>'
+      :'<span><b style="background:'+COL.o+'"></b>Open</span><span><b style="background:'+COL.h+'"></b>On hold</span><span><b style="background:'+COL.c+'"></b>Closed</span><span>Lifts = raised cables with towers and black labels</span>')
       +'<span><b style="background:#2563eb;opacity:.5"></b>Parking</span><span class="m3hint">Drag to turn · pinch or scroll to zoom · two fingers or right-drag to move · tap anything for details</span><span class="m3src">Elevation USGS 3DEP · map data © OpenStreetMap · imagery USGS</span>'}
   legend();
   Promise.all([loadThree(),decode(G.dem.file)]).then(function(r){if(!alive)return;msg.remove();R=build(r[0],r[1])}).catch(function(err){msg.textContent="3D map could not load ("+(err&&err.message||err)+"). Your browser may not support WebGL."});
@@ -79,7 +79,7 @@ window.open3D=function(rid,G,e,title){
       feats=feats.filter(function(x){return x.kind!=="run"});Object.keys(byName).forEach(function(k){var o=byName[k];o.at=mid(o.best);o.at.y+=4;
         var hs=[];o.pts.forEach(function(p){p.forEach(function(q){hs.push(q.y)})});o.drop=Math.max.apply(null,hs)-Math.min.apply(null,hs);feats.push(o)})}
     // lifts
-    function liftCol(c,open){return st.col==="diff"?(open?"#111111":"#6b7785"):(c==="u"?"#aab4bf":COL[c])}
+    function liftCol(c,open){return st.col==="diff"?(open?(H().LIFTC||"#e11d48"):(H().LIFTX||"#f6a5b4")):(c==="u"?"#aab4bf":COL[c])}
     function drawLifts(){groups.lifts.clear();feats=feats.filter(function(x){return x.kind!=="lift"});
       G.lifts.forEach(function(f,i){var c=codesL.charAt(i)||"u",open=c==="o"||c==="h",col=liftCol(c,open),pts=[];f.g.forEach(function(s){s.forEach(function(p){pts.push(p)})});if(pts.length<2)return;
         var a=P(pts[0][0],pts[0][1]),z=P(pts[pts.length-1][0],pts[pts.length-1][1]);if(a.y>z.y){var t=a;a=z;z=t}
@@ -87,7 +87,7 @@ window.open3D=function(rid,G,e,title){
         for(var k=0;k<=n;k++){var p=a.clone().lerp(z,k/n);p.y+=12;cable.push(p)}
         // keep the cable above the ground
         cable.forEach(function(p){var lon=p.x/kx+lon0,lat=-p.z/ky+lat0,gy=hAt(lon,lat)-zmin;if(p.y<gy+7)p.y=gy+7});
-        var path=new T.CatmullRomCurve3(cable,false,"catmullrom",0.05),tube=new T.TubeGeometry(path,Math.max(8,n*2),open?3.2:2.4,5,false);
+        var path=new T.CatmullRomCurve3(cable,false,"catmullrom",0.05),tube=new T.TubeGeometry(path,Math.max(8,n*2),open?6:5,6,false);
         var mat=new T.MeshLambertMaterial({color:col,emissive:new T.Color(col).multiplyScalar(0.35)});groups.lifts.add(new T.Mesh(tube,mat));
         var tmat=new T.MeshLambertMaterial({color:0x4b5563});var step=Math.max(1,Math.round(140/(len/n)));
         for(var k=step;k<n;k+=step){var p=cable[k],lon=p.x/kx+lon0,lat=-p.z/ky+lat0,gy=hAt(lon,lat)-zmin,hgt=Math.max(6,p.y-gy);var tw=new T.Mesh(new T.CylinderGeometry(1.4,1.8,hgt,6),tmat);tw.position.set(p.x,gy+hgt/2,p.z);groups.lifts.add(tw)}
@@ -125,7 +125,7 @@ window.open3D=function(rid,G,e,title){
     function seatsOf(f){return window.liftSpec?window.liftSpec(f,e):null}
     function labels(){var w=box.clientWidth,hh=box.clientHeight,placed=[],out=[],v=new T.Vector3(),cand=[];
       if(st.lab!=="none")feats.forEach(function(x,fi){var pri,txt,cls;
-        if(x.kind==="lift"){var sp=seatsOf(x.f);txt=(x.open?'<i class="m3dot"></i>':'')+esc(x.f.n||"Lift")+(sp&&sp.short?' <small>'+esc(sp.short)+'</small>':'');cls="m3l lift"+(x.open?" op":" cl");pri=5e6}
+        if(x.kind==="lift"){var sp=seatsOf(x.f);txt='🚡 '+(x.open?'<i class="m3dot"></i>':'')+esc(x.f.n||"Lift")+(sp&&sp.short?' <small>'+esc(sp.short)+'</small>':'');cls="m3l lift"+(x.open?" op":" cl");pri=5e6}
         else if(x.kind==="poi"){var k=PI[x.p.k]||PI.building;if(st.lab==="key"&&x.p.k!=="parking"&&x.p.k!=="lodge")return;if(x.p.k==="building"&&st.lab!=="all")return;
           txt='<span class="m3ic" style="background:'+k[1]+'">'+k[0]+'</span>'+(x.p.n?esc(x.p.n):(x.p.k==="parking"?"":esc(k[2])));cls="m3l poi";pri=(x.p.k==="parking"?3e6+(x.p.area||0):x.p.k==="lodge"?3.5e6:2e6)}
         else{if(st.lab!=="all")return;if(!x.f.n)return;var DS=H().DS||{};txt=(DS[x.cat]?DS[x.cat]+" ":"")+esc(x.f.n);cls="m3l run"+(x.open?"":" c")+" d"+x.cat;pri=1e6+Math.min(9e5,x.len)+(x.open?5e5:0)}
@@ -133,7 +133,7 @@ window.open3D=function(rid,G,e,title){
         var dist=cam.position.distanceTo(x.at);if(x.kind==="run"&&dist>span*1.6)return;if(x.kind==="poi"&&x.p.k!=="parking"&&x.p.k!=="lodge"&&dist>span*1.1)return;
         cand.push({x:sx,y:sy,txt:txt,cls:cls,fi:fi,pri:pri-dist*20,len:(x.f&&x.f.n||x.p&&x.p.n||"P").length})});
       cand.sort(function(a,b){return b.pri-a.pri});
-      var html="";for(var i=0;i<cand.length&&placed.length<90;i++){var c=cand[i],bw=c.len*6.6+(c.cls.indexOf("poi")>=0?26:14),bh=17,r={x0:c.x-bw/2,x1:c.x+bw/2,y0:c.y-bh/2,y1:c.y+bh/2},hit=false;
+      var html="";for(var i=0;i<cand.length&&placed.length<90;i++){var c=cand[i],bw=c.len*6.6+(c.cls.indexOf("poi")>=0?26:c.cls.indexOf("lift")>=0?60:14),bh=17,r={x0:c.x-bw/2,x1:c.x+bw/2,y0:c.y-bh/2,y1:c.y+bh/2},hit=false;
         for(var j=0;j<placed.length;j++){var q=placed[j];if(r.x0<q.x1&&r.x1>q.x0&&r.y0<q.y1&&r.y1>q.y0){hit=true;break}}if(hit)continue;placed.push(r);
         html+='<span data-fi="'+c.fi+'" class="'+c.cls+'" style="left:'+Math.round(c.x)+'px;top:'+Math.round(c.y)+'px">'+c.txt+'</span>'}
       labsDiv.innerHTML=html}

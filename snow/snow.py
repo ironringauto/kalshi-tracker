@@ -1362,7 +1362,7 @@ table.hr td.gw{color:#e0602a;font-weight:700}
 .m3msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;color:#334}
 .m3labs{position:absolute;inset:0;pointer-events:none}
 .m3l{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:600 11.5px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:1px 5px;border-radius:5px;background:rgba(255,255,255,.88);color:#111;box-shadow:0 1px 2px rgba(0,0,0,.25)}
-.m3l{pointer-events:auto;cursor:pointer}.m3l.lift{background:#111;color:#fff;font-weight:700;font-size:12px}.m3l.lift small{opacity:.8;font-weight:600}.m3l.lift.cl{background:#fff;color:#374151;border:1px dashed #6b7280}
+.m3l{pointer-events:auto;cursor:pointer}.m3l.lift{background:#111;color:#fff;font-weight:700;font-size:12px}.m3l.lift small{opacity:.8;font-weight:600}.m3l.lift.cl{background:#fff;color:#9f1239;border:1.5px dashed #e11d48}
 .m3l .m3dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#22c55e;margin-right:4px;vertical-align:1px}
 .m3l.run.dg{color:#137a33}.m3l.run.db{color:#1550b3}.m3l.run.dp{color:#b85a00}.m3l.run.c{opacity:.7}
 .m3l.poi{display:inline-flex;align-items:center;gap:4px;padding-left:2px}
@@ -1383,7 +1383,10 @@ table.hr td.gw{color:#e0602a;font-weight:700}
 .tmleg b{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:4px;box-shadow:0 0 0 1px rgba(160,170,180,.6)}
 .tmleg .fade{opacity:.4}
 .tml{white-space:nowrap;font:600 11px/1.1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1d2733;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px #fff;pointer-events:none;transform:translate(-50%,-50%);display:inline-block}
-.tml.lift{font-weight:700;font-size:11px;color:#6b7785}.tml.lift.op{font-weight:800;font-size:11.5px;color:#111}
+.tml.lift{font-weight:700;font-size:11px;color:#9f1239;background:#fff;border:1.5px dashed #e11d48;border-radius:5px;padding:1px 5px;text-shadow:none}.tml.lift.op{font-weight:800;font-size:11.5px;color:#fff;background:#111;border:1px solid #111}
+.tml.lift i.lic{font-style:normal;margin-right:3px}
+.tmsta{display:block;width:9px;height:9px;background:#111;border:2px solid #111;outline:1.5px solid #fff;transform:translate(-50%,-50%)}
+.tmlift{display:inline-block;width:22px;height:6px;margin-right:4px;vertical-align:middle;border:2px solid #111;border-radius:1px;background-image:radial-gradient(circle,#fff 1.4px,transparent 1.6px)!important;background-size:7px 6px!important;background-repeat:repeat-x}
 .tml.c{color:#6b7785;font-weight:500}.tml i{font-style:normal;margin-right:2px}
 .tmwrap.full{position:fixed;inset:0;z-index:9999;background:var(--card);padding:10px;margin:0;display:flex;flex-direction:column}
 .tmwrap.full .tmap{flex:1;height:auto!important}
@@ -1715,7 +1718,7 @@ function list(el){
   return h;
 }
 function dcat(d){d=(d||"").toLowerCase();if(/park/.test(d))return"p";if(/expert|extreme|freeride|double|dbl/.test(d))return"kk";if(/black|advanced|difficult/.test(d)&&!/more/.test(d))return"k";if(/intermed|blue|more/.test(d))return"b";if(/novice|easy|begin|green/.test(d))return"g";return"u"}
-var DC={g:"#1f9d45",b:"#1d63d6",k:"#111111",kk:"#111111",p:"#ee7a00",u:"#6b7785"},DN={g:"Beginner",b:"Intermediate",k:"Advanced",kk:"Expert",p:"Terrain park",u:"Run"},DS={g:"●",b:"■",k:"◆",kk:"◆◆",p:"▲",u:""};
+var LIFTC="#e11d48",LIFTX="#f6a5b4",DC={g:"#1f9d45",b:"#1d63d6",k:"#111111",kk:"#111111",p:"#ee7a00",u:"#6b7785"},DN={g:"Beginner",b:"Intermediate",k:"Advanced",kk:"Expert",p:"Terrain park",u:"Run"},DS={g:"●",b:"■",k:"◆",kk:"◆◆",p:"▲",u:""};
 function lkey(x){return (x||"").toLowerCase().replace(/[^a-z0-9]+/g," ").replace(/\b(express|lift|chair|chairlift|quad|triple|double|six|pack|high|speed|detachable|the)\b/g," ").replace(/\s+/g," ").trim()}
 function liftSpec(f,e){var t="",nm=f.n||"",k=lkey(nm);((e&&e.lifts)||[]).some(function(l){var lk=lkey(l.n);if(k&&lk&&(lk===k||lk.indexOf(k+" ")===0||k.indexOf(lk+" ")===0)){t=String(l.t||"");return true}});
   var s=(t+" | "+nm).toLowerCase(),seats=null,kind="Chairlift",tt=t.toLowerCase();
@@ -1727,7 +1730,7 @@ function liftSpec(f,e){var t="",nm=f.n||"",k=lkey(nm);((e&&e.lifts)||[]).some(fu
   var label=kind==="Chairlift"?(seats?seats+"-seat ":"")+(fast?"high-speed (detachable) chair":"fixed-grip chair"):kind==="Surface lift"?"Surface lift (tow or carpet)":kind+(seats?", carries "+seats+" per cabin":"");
   var short=kind==="Chairlift"?(seats?(word[seats]||seats+"-seat"):"chair"):kind==="Surface lift"?"surface":(seats?seats+"-person ":"")+kind.toLowerCase();
   return{kind:kind,seats:seats,fast:fast,label:label,short:short,cap:f.cap,dur:f.dur}}
-window.liftSpec=liftSpec;window.TMH={DC:DC,DN:DN,DS:DS,COL:COL,WORD:WORD,dcat:dcat};
+window.liftSpec=liftSpec;window.TMH={DC:DC,DN:DN,DS:DS,COL:COL,WORD:WORD,dcat:dcat,LIFTC:LIFTC,LIFTX:LIFTX};
 function tmap(wrap,rid,e){
   wrap.innerHTML='<div class="tmbar"><span class="tmseg" data-k="base"><button class="on" data-v="hill">Terrain</button><button data-v="sat">Satellite</button></span>'
    +'<span class="tmseg" data-k="col"><button class="on" data-v="diff">Trail colors</button><button data-v="stat">Open / closed</button></span>'
@@ -1737,8 +1740,8 @@ function tmap(wrap,rid,e){
   m.on("click",function(){m.scrollWheelZoom.enable()});m.on("mouseout",function(){m.scrollWheelZoom.disable()});
   var G,bnd,bases={},lines=L.layerGroup().addTo(m),labs=L.layerGroup().addTo(m),items=[];
   function legend(){var h=st.col==="diff"
-      ?'<span><b style="background:'+DC.g+'"></b>● Beginner</span><span><b style="background:'+DC.b+'"></b>■ Intermediate</span><span><b style="background:#111"></b>◆ Advanced · ◆◆ Expert</span><span><b style="background:'+DC.p+'"></b>Park</span><span><b class="fade" style="background:#555"></b>Faded = closed</span><span><b style="background:#111"></b><span style="color:#16a34a">●</span> Open lift</span><span><b class="fade" style="background:#555"></b>Closed lift (grey, dashed)</span>'
-      :'<span><b style="background:'+COL.o+'"></b>Open</span><span><b style="background:'+COL.h+'"></b>On hold</span><span><b style="background:'+COL.s+'"></b>Scheduled</span><span><b style="background:'+COL.c+'"></b>Closed</span><span><b style="background:#aab4bf"></b>No status</span>';
+      ?'<span><b style="background:'+DC.g+'"></b>● Beginner</span><span><b style="background:'+DC.b+'"></b>■ Intermediate</span><span><b style="background:#111"></b>◆ Advanced · ◆◆ Expert</span><span><b style="background:'+DC.p+'"></b>Park</span><span><b class="fade" style="background:#555"></b>Faded = closed</span><span><i class="tmlift" style="background:'+LIFTC+'"></i>Open lift</span><span><i class="tmlift" style="background:'+LIFTX+'"></i>Closed lift</span>'
+      :'<span><b style="background:'+COL.o+'"></b>Open</span><span><b style="background:'+COL.h+'"></b>On hold</span><span><b style="background:'+COL.s+'"></b>Scheduled</span><span><b style="background:'+COL.c+'"></b>Closed</span><span><b style="background:#aab4bf"></b>No status</span><span><i class="tmlift" style="background:#555"></i>Lifts: cable with white tower dots, square stations</span>';
     leg.innerHTML=h+'<span>Tap a line for details · runs © OpenStreetMap · imagery USGS</span>'}
   function draw(){
     lines.clearLayers();items=[];var only=st.show==="open";
@@ -1747,16 +1750,19 @@ function tmap(wrap,rid,e){
       if(only&&!open&&!lift)return;
       var col,w,op,dash=null,casing=false;
       if(st.col==="diff"){
-        if(lift){col=open?"#111":"#7d8996";w=open?2.8:2.2;op=1;casing=open;dash=open?null:"6 4"}
+        if(lift){col=open?LIFTC:LIFTX;w=open?3:2.4;op=1;casing=false;dash=null}
         else{col=DC[cat];w=open?3.4:2.2;op=open?1:(c==="u"?0.6:0.38);casing=open;dash=open?(cat==="kk"?"8 3":null):"5 5"}
       }else{
-        col=c==="u"?"#aab4bf":COL[c];w=lift?2.8:(open?3.4:2.2);op=open?1:0.75;casing=open||lift;dash=lift?"7 4":null}
+        col=c==="u"?"#aab4bf":COL[c];w=lift?3:(open?3.4:2.2);op=open?1:0.75;casing=!lift&&open;dash=null}
       var sp=lift?liftSpec(f,e):null,tip='<b>'+esc(f.n||(lift?"Unnamed lift":"Unnamed run"))+'</b><br>'+(lift?esc(sp.label):(DS[cat]?DS[cat]+" ":"")+DN[cat])+' · <span style="color:'+(c==="u"?"#667":COL[c])+';font-weight:700">'+WORD[c]+'</span>'
         +(lift&&f.z?'<br>'+Math.round(f.z[0]*3.28084).toLocaleString()+"' → "+Math.round(f.z[1]*3.28084).toLocaleString()+"' ("+Math.round((f.z[1]-f.z[0])*3.28084).toLocaleString()+" ft vertical)":"");
       f.g.forEach(function(seg){var ll=seg.map(function(p){return[p[1],p[0]]});
         if(casing)L.polyline(ll,{color:"#fff",weight:w+3,opacity:st.base==="sat"?0.75:0.95,interactive:false,lineCap:"round"}).addTo(lines);
-        L.polyline(ll,{color:col,weight:w,opacity:op,dashArray:dash,lineCap:"round"}).bindPopup(tip).addTo(lines);
-        if(lift){[ll[0],ll[ll.length-1]].forEach(function(p){L.circleMarker(p,{radius:3,color:"#fff",weight:1.5,fillColor:col,fillOpacity:1,interactive:false}).addTo(lines)})}
+        if(lift){L.polyline(ll,{color:"#111",weight:w+4,opacity:0.9,interactive:false,lineCap:"butt"}).addTo(lines);
+          L.polyline(ll,{color:col,weight:w,opacity:1,lineCap:"butt"}).bindPopup(tip).addTo(lines);
+          L.polyline(ll,{color:"#fff",weight:w+1,opacity:0.95,dashArray:"0.1 11",lineCap:"round",interactive:false}).addTo(lines);
+          [ll[0],ll[ll.length-1]].forEach(function(p){L.marker(p,{interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:null,html:'<span class="tmsta" style="background:'+col+'"></span>'})}).addTo(lines)})}
+        else L.polyline(ll,{color:col,weight:w,opacity:op,dashArray:dash,lineCap:"round"}).bindPopup(tip).addTo(lines);
       });
       if(f.n)items.push({n:f.n,lift:lift,c:c,open:open,cat:cat,g:f.g});
     })}
@@ -1782,7 +1788,7 @@ function tmap(wrap,rid,e){
       for(var j=0;j<placed.length;j++){var q=placed[j];if(r.x0<q.x1&&r.x1>q.x0&&r.y0<q.y1&&r.y1>q.y0){hit=true;break}}
       if(hit)continue;placed.push(r);
       var cls="tml"+(it.lift?" lift"+(it.open?" op":""):(!it.open&&st.col==="diff"?" c":"")),color=(!it.lift&&st.col==="diff"&&it.open)?' style="color:'+(it.cat==="g"?"#137a33":it.cat==="b"?"#1550b3":it.cat==="p"?"#b85a00":"#111")+'"':"";
-      L.marker(it.ll,{interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:null,html:'<span class="'+cls+'"'+color+'>'+(it.lift&&it.open?'<i style="color:#16a34a">●</i>':"")+esc(txt)+'</span>'})}).addTo(labs);
+      L.marker(it.ll,{interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:null,html:'<span class="'+cls+'"'+color+'>'+(it.lift?'<i class="lic">🚡</i>':"")+(it.lift&&it.open?'<i style="color:#16a34a">●</i>':"")+esc(txt)+'</span>'})}).addTo(labs);
     }
   }
   function setBase(){Object.keys(bases).forEach(function(k){if(k===st.base)bases[k].addTo(m);else m.removeLayer(bases[k])});div.style.background=st.base==="sat"?"#24303c":"#f1f4f8"}
