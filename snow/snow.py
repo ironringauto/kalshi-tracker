@@ -988,6 +988,12 @@ def build_lifts(out):
     except Exception as e:
         log(f"Canyon drive: {e}")
         health["canyon"] = f"{type(e).__name__}: {e}"
+    try:  # today's lift log, saved by the 30-minute lift checks (read only here)
+        stp = os.path.join(here, "state", "lift_alerts.json")
+        if os.path.exists(stp):
+            lifts_mod.attach_day(os.path.join(out, "lifts.json"), json.load(open(stp)).get("day"))
+    except Exception as e:
+        log(f"Lift day log: {e}")
     try:
         td = os.path.join(out, "trailmaps"); os.makedirs(td, exist_ok=True)
         for f in os.listdir(os.path.join(here, "trailmaps")):
@@ -1013,6 +1019,7 @@ def main():
                 push, state = lifts_mod.lift_alerts(cur, sp)
                 os.makedirs(os.path.dirname(os.path.abspath(sp)), exist_ok=True)
                 json.dump(state, open(sp, "w"), indent=0)
+                lifts_mod.attach_day(os.path.join(out, "lifts.json"), state.get("day"))
                 res["push"] = push
             except Exception as e:
                 res["push"] = None; res["alert_error"] = str(e)
@@ -1320,6 +1327,9 @@ table.hr td.gw{color:#e0602a;font-weight:700}
 #lb img{max-width:100%;max-height:82vh;border-radius:8px}
 #lb div{color:#fff;font-size:14px;margin-top:8px;text-align:center}
 .hc{font-size:12px;color:var(--mut)}.hc.bad{color:var(--warn)}
+.dlog{margin:8px 0 2px;padding:7px 9px;border-radius:8px;background:var(--card);border:1px dashed var(--line);font-size:12.5px}
+.dlh{margin-bottom:4px}.dran{display:flex;flex-wrap:wrap;gap:4px}.dran .lch small{color:var(--mut);font-weight:500}
+.dev{margin-top:5px;line-height:1.5}.dev span{white-space:nowrap}
 .mstat{margin:4px 0 8px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}
 .mhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;margin-bottom:5px}
 .mpill{font-size:12px;font-weight:700;padding:2px 8px;border-radius:20px}
@@ -1660,13 +1670,14 @@ function card(el,e){
   var pill,cls;
   if(e.lifts_open>0){pill="Open";cls="op"}
   else if(e.lifts_hold>0){pill="Lifts on hold";cls="soon"}
-  else if(e.lifts_sched>0&&!(opens&&opens>today)){pill="Closed for the day";cls="cl"}
+  else if((e.lifts_sched>0||(e.day&&e.day.ran&&e.day.ran.length&&e.day.date===today))&&!(opens&&opens>today)){pill="Closed for the day";cls="cl"}
   else if(opens&&opens>today){var d=Math.round((Date.parse(opens)-Date.parse(today))/864e5);pill="Opens "+new Date(opens+"T12:00").toLocaleDateString([],{weekday:"short",month:"short",day:"numeric"})+(d===1?" (tomorrow)":d<8?" (in "+d+" days)":"");cls="soon"}
   else{pill="Closed today";cls="cl"}
   var when=e.updated&&Date.parse(e.updated)>Date.now()-36*36e5?'resort updated <span class="ago" data-t="'+esc(e.updated)+'">'+fmt(e.updated)+'</span>':'checked <span class="ago" data-t="'+esc(e.fetched)+'">'+fmt(e.fetched)+'</span>';
   var hold=(e.lifts_hold?'<div class="mhold">'+e.lifts_hold+' lift'+(e.lifts_hold>1?"s":"")+' on hold</div>':"")+(e.lifts_sched&&!e.lifts_open?'<div class="mut mx">'+e.lifts_sched+' lift'+(e.lifts_sched>1?"s":"")+' scheduled to run next</div>':"");
   var h='<div class="mhead"><span class="mpill '+cls+'">'+esc(pill)+'</span><span class="mut">Lifts and runs from the resort\'s own report · '+when+'</span></div>'
    +bar("Lifts",e.lifts_open,e.lifts_total,hold)+bar("Runs",e.runs_open,e.runs_total)
+   +(e._rid=rid,dayBlock(e))
    +(extra?'<div class="mut mx">'+esc(extra)+'</div>':"")
    +(e.x&&e.x.length?'<div class="rx">'+e.x.slice(0,2).map(function(p){return '<div class="rxh"><a href="https://x.com/'+esc(p.h)+'" target="_blank" rel="noopener">@'+esc(p.h)+'</a> on X · <span class="ago" data-t="'+esc(p.t)+'">'+fmt(p.t)+'</span></div><div class="rxt">'+esc(p.text)+'</div>'}).join("")+'</div>':"")
    +'<div class="mbtns">'+(e.map?'<button class="mbtn tmbtn">Trail map</button>':"")+'<button class="mbtn llbtn">Lift by lift</button><a href="'+esc(e.link)+'" target="_blank" rel="noopener">Lift report ↗</a>'+(e.maplink?'<a href="'+esc(e.maplink)+'" target="_blank" rel="noopener">Official trail map ↗</a>':"")+'</div>'
@@ -1676,10 +1687,25 @@ function card(el,e){
   if(e.map&&window.innerWidth>=980&&cardEl&&cardEl.open){var tb=el.querySelector(".tmbtn");if(tb)tb.click()}
   var q=document.querySelector('.qs[data-q="'+rid+'"]');
   if(q){var xs=e.x&&e.x.length?' · <span class="qx">@'+esc(e.x[0].h)+' posted <span class="ago" data-t="'+esc(e.x[0].t)+'"></span></span>':"";
-    q.innerHTML='<span class="mpill '+cls+'">'+esc(pill)+'</span><span><b>'+e.lifts_open+'</b>/'+e.lifts_total+' lifts · <b>'+e.runs_open+'</b>/'+e.runs_total+' runs</span>'+(e.lifts_sched&&!e.lifts_open?'<span>· '+e.lifts_sched+' scheduled next</span>':"")+xs}
+    q.innerHTML='<span class="mpill '+cls+'">'+esc(pill)+'</span><span><b>'+e.lifts_open+'</b>/'+e.lifts_total+' lifts · <b>'+e.runs_open+'</b>/'+e.runs_total+' runs</span>'+(e.lifts_sched&&!e.lifts_open?'<span>· '+e.lifts_sched+' scheduled next</span>':"")+(!e.lifts_open&&e.day&&e.day.ran&&e.day.ran.length&&dayLabel(e.day.date)==="Today"?'<span>· '+e.day.ran.length+' ran today</span>':"")+xs}
   var o=document.querySelector('#rjump option[value="'+rid+'"]');
   if(o){if(!o._n)o._n=o.textContent;o.textContent=o._n+(e.lifts_open>0?" · open "+e.lifts_open+"/"+e.lifts_total+" lifts":" · "+pill.toLowerCase())}
 }
+function hm(m){var h=Math.floor(m/60),mm=m%60,ap=h>=12?"PM":"AM";h=h%12||12;return h+":"+(mm<10?"0":"")+mm+" "+ap}
+function dayLabel(d){var t=new Date(),iso=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
+  if(d===iso)return "Today";var y=new Date(t.getTime()-864e5),yi=y.getFullYear()+"-"+String(y.getMonth()+1).padStart(2,"0")+"-"+String(y.getDate()).padStart(2,"0");
+  return d===yi?"Yesterday":new Date(d+"T12:00").toLocaleDateString([],{weekday:"long"})}
+var EVW={open:"opened",hold:"went on hold",closed:"closed",sched:"closed for the day"};
+function dayBlock(e){var d=e.day;if(!d||!d.ran)return "";var lab=dayLabel(d.date),liveNow=e.lifts_open>0||e.lifts_hold>0,old=lab!=="Today"&&lab!=="Yesterday";if(old)return "";
+  var h='<div class="dlog"><div class="dlh"><b>'+(liveNow?"Lifts so far today":lab+": "+d.ran.length+" of "+e.lifts_total+" lifts ran")+'</b><span class="mut"> · from our checks every 30 min, '+hm(d.first)+'–'+hm(d.last)+'</span></div>';
+  if(d.ran.length)h+='<div class="dran">'+d.ran.map(function(r){return '<span class="lch open"><i></i>'+esc(r[0])+' <small>'+hm(r[1])+(r[2]>r[1]?'–'+hm(r[2]):'')+'</small></span>'}).join("")+'</div>';
+  else h+='<div class="mut">No lifts seen open'+(liveNow?' yet':'')+'.</div>';
+  if(d.not&&d.not.length&&!liveNow)h+='<div class="mut mx">Did not run: '+d.not.map(esc).join(", ")+'</div>';
+  var ev=(d.ev||[]).filter(function(x){if(x[0]<=d.first)return false;if(x[3]==="hold"||(x[3]==="closed"&&x[0]<15*60))return true;return x[3]==="open"&&(x[2]==="hold"||x[0]>9*60+30)});
+  if(ev.length)h+='<div class="dev"><b>Changes</b> '+ev.slice(-6).map(function(x){return '<span>'+hm(x[0])+' '+esc(x[1])+' '+(EVW[x[3]]||x[3])+(x[2]==="hold"&&x[3]==="open"?" again":"")+'</span>'}).join(" · ")+'</div>';
+  if(!liveNow&&d.ran.length)h+='<div class="mut mx">'+(lab==="Today"?"Tomorrow":"Today")+': expect about the same lifts, weather permitting. The 9 AM check confirms them'+(WATCHED.indexOf(e._rid)>=0?' and pushes you a report':'')+'.</div>';
+  return h+'</div>'}
+var WATCHED=["brighton","solitude","snowbird","snowbasin"];
 function list(el){
   var e=el._e,o=e.runs.filter(function(r){return r.s==="open"}),h='<h5>Lifts</h5>';
   var ord={open:0,hold:1,sched:2,closed:3};

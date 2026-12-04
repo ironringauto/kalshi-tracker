@@ -47,5 +47,340 @@
 "Porcupine": "closed",
 "Wildcat Handle Tow": "closed"
 }
+},
+"day": {
+"date": "2026-12-03",
+"checks": [
+433,
+493,
+523,
+553,
+583,
+613,
+643,
+673,
+703,
+733,
+763,
+793,
+823,
+853,
+883,
+913,
+943,
+973
+],
+"r": {
+"brighton": {
+"L": {
+"Crest 6": {
+"s": "closed",
+"f": 553,
+"l": 943
+},
+"Explorer": {
+"s": "closed",
+"f": 553,
+"l": 943
+},
+"Great Western Express": {
+"s": "closed"
+},
+"Majestic": {
+"s": "closed",
+"f": 553,
+"l": 943
+},
+"Milly Express": {
+"s": "closed"
+},
+"Snake Creek": {
+"s": "closed",
+"f": 673,
+"l": 943
+}
+},
+"ev": [
+[
+553,
+"Crest 6",
+"sched",
+"open"
+],
+[
+553,
+"Explorer",
+"sched",
+"open"
+],
+[
+553,
+"Majestic",
+"sched",
+"open"
+],
+[
+673,
+"Snake Creek",
+"closed",
+"open"
+],
+[
+973,
+"Crest 6",
+"open",
+"closed"
+],
+[
+973,
+"Explorer",
+"open",
+"closed"
+],
+[
+973,
+"Majestic",
+"open",
+"closed"
+],
+[
+973,
+"Snake Creek",
+"open",
+"closed"
+]
+]
+},
+"solitude": {
+"L": {
+"Link": {
+"s": "sched",
+"f": 553,
+"l": 943
+},
+"Moonbeam Express": {
+"s": "sched",
+"f": 553,
+"l": 943
+},
+"Soli Parks Tow": {
+"s": "closed"
+},
+"Eagle Express": {
+"s": "sched",
+"f": 553,
+"l": 943
+},
+"Powderhorn II": {
+"s": "closed"
+},
+"Apex Express": {
+"s": "sched",
+"f": 553,
+"l": 943
+},
+"Sunrise": {
+"s": "closed"
+},
+"Summit Express": {
+"s": "closed"
+},
+"Honeycomb Return": {
+"s": "closed"
+}
+},
+"ev": [
+[
+553,
+"Link",
+"sched",
+"open"
+],
+[
+553,
+"Moonbeam Express",
+"sched",
+"open"
+],
+[
+553,
+"Eagle Express",
+"sched",
+"open"
+],
+[
+553,
+"Apex Express",
+"sched",
+"open"
+],
+[
+973,
+"Link",
+"open",
+"sched"
+],
+[
+973,
+"Moonbeam Express",
+"open",
+"sched"
+],
+[
+973,
+"Eagle Express",
+"open",
+"sched"
+],
+[
+973,
+"Apex Express",
+"open",
+"sched"
+]
+]
+},
+"snowbird": {
+"L": {
+"Aerial Tram": {
+"s": "sched",
+"f": 553,
+"l": 943
+},
+"Peruvian": {
+"s": "closed"
+},
+"Chickadee": {
+"s": "open",
+"f": 553,
+"l": 973
+},
+"Little Cloud": {
+"s": "sched",
+"f": 553,
+"l": 943
+},
+"Mineral Basin": {
+"s": "closed"
+},
+"Baldy": {
+"s": "closed"
+},
+"Gad 2": {
+"s": "closed"
+},
+"Gadzoom": {
+"s": "sched",
+"f": 553,
+"l": 943
+},
+"Mid-Gad": {
+"s": "closed"
+},
+"Wilbere": {
+"s": "open",
+"f": 553,
+"l": 973
+},
+"Baby Thunder": {
+"s": "closed"
+}
+},
+"ev": [
+[
+553,
+"Aerial Tram",
+"sched",
+"open"
+],
+[
+553,
+"Chickadee",
+"sched",
+"open"
+],
+[
+553,
+"Little Cloud",
+"sched",
+"open"
+],
+[
+553,
+"Gadzoom",
+"sched",
+"open"
+],
+[
+553,
+"Wilbere",
+"sched",
+"open"
+],
+[
+973,
+"Aerial Tram",
+"open",
+"sched"
+],
+[
+973,
+"Little Cloud",
+"open",
+"sched"
+],
+[
+973,
+"Gadzoom",
+"open",
+"sched"
+]
+]
+},
+"snowbasin": {
+"L": {
+"Allen Peak Tram": {
+"s": "closed"
+},
+"Needles Gondola": {
+"s": "open",
+"f": 433,
+"l": 973
+},
+"Strawberry Gondola": {
+"s": "closed"
+},
+"DeMoisy Express": {
+"s": "closed"
+},
+"John Paul Express": {
+"s": "closed"
+},
+"Littlecat Express": {
+"s": "open",
+"f": 433,
+"l": 973
+},
+"Middle Bowl Express": {
+"s": "open",
+"f": 433,
+"l": 973
+},
+"Wildcat Express": {
+"s": "closed"
+},
+"Becker": {
+"s": "closed"
+},
+"Porcupine": {
+"s": "closed"
+},
+"Wildcat Handle Tow": {
+"s": "closed"
+}
+},
+"ev": []
+}
+}
 }
 }

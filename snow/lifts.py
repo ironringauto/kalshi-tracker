@@ -478,5 +478,58 @@ def lift_alerts(cur, state_path, now=None):
         if any(((cur.get("resorts") or {}).get(r) or {}).get("lifts_open") for r in WATCH):
             opening = "Lifts at 9: " + " · ".join(parts)
         new["opening_sent"] = today
+    new["day"] = day_update(cur, prev.get("day"), now)
     text = "\n".join(([opening] if opening else []) + lines) or None
     return text, new
+
+
+# ---- Lift day log: which lifts ran today, when we first/last saw them open, and status changes ----
+DAY_START, DAY_END = 6 * 60, 17 * 60 + 30   # minutes after midnight, Mountain time
+
+
+def day_update(cur, prev, now):
+    """prev: the saved day log (or None). Returns the updated log for today's date.
+    Log: {"date", "checks": [minute,...], "r": {rid: {"L": {lift: {"s", "f", "l"}}, "ev": [[minute, lift, from, to], ...]}}}"""
+    today = now.date().isoformat()
+    m = now.hour * 60 + now.minute
+    day = prev if prev and prev.get("date") == today else {"date": today, "checks": [], "r": {}}
+    if not (DAY_START <= m <= DAY_END):
+        return day
+    if not day["checks"] or day["checks"][-1] != m:
+        day["checks"].append(m)
+    for rid, e in (cur.get("resorts") or {}).items():
+        if not e.get("lifts"):
+            continue
+        R = day["r"].setdefault(rid, {"L": {}, "ev": []})
+        for l in e["lifts"]:
+            n, st = l["n"], l["s"]
+            x = R["L"].setdefault(n, {"s": None})
+            if st == "open":
+                x.setdefault("f", m)
+                x["l"] = m
+            if x["s"] and x["s"] != st:
+                R["ev"].append([m, n, x["s"], st])
+            x["s"] = st
+        R["ev"] = R["ev"][-40:]
+    return day
+
+
+def day_summary(day, rid):
+    R = ((day or {}).get("r") or {}).get(rid)
+    if not R or not day.get("checks"):
+        return None
+    ran = sorted([[n, x["f"], x.get("l", x["f"])] for n, x in R["L"].items() if "f" in x], key=lambda r: r[1])
+    return {"date": day["date"], "first": day["checks"][0], "last": day["checks"][-1], "n": len(day["checks"]),
+            "ran": ran, "not": sorted(n for n, x in R["L"].items() if "f" not in x), "ev": R["ev"][-12:]}
+
+
+def attach_day(lifts_path, day):
+    """Add each resort's day summary to lifts.json (key "day")."""
+    if not day:
+        return
+    lj = json.load(open(lifts_path))
+    for rid, e in (lj.get("resorts") or {}).items():
+        sm = day_summary(day, rid)
+        if sm:
+            e["day"] = sm
+    json.dump(lj, open(lifts_path, "w"), separators=(",", ":"))
