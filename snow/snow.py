@@ -1696,8 +1696,9 @@ function dayLabel(d){var t=new Date(),iso=t.getFullYear()+"-"+String(t.getMonth(
   if(d===iso)return "Today";var y=new Date(t.getTime()-864e5),yi=y.getFullYear()+"-"+String(y.getMonth()+1).padStart(2,"0")+"-"+String(y.getDate()).padStart(2,"0");
   return d===yi?"Yesterday":new Date(d+"T12:00").toLocaleDateString([],{weekday:"long"})}
 var EVW={open:"opened",hold:"went on hold",closed:"closed",sched:"closed for the day"};
-function dayBlock(e){var d=e.day;if(!d||!d.ran)return "";var lab=dayLabel(d.date),liveNow=e.lifts_open>0||e.lifts_hold>0,old=lab!=="Today"&&lab!=="Yesterday";if(old)return "";
-  var h='<div class="dlog"><div class="dlh"><b>'+(liveNow?"Lifts so far today":lab+": "+d.ran.length+" of "+e.lifts_total+" lifts ran")+'</b><span class="mut"> · from our checks every 30 min, '+hm(d.first)+'–'+hm(d.last)+'</span></div>';
+function dayBlock(e){var d=e.day;if(!d||!d.ran)return "";var hm0=hm,o=d.tzo||0;hm=function(m){return hm0(m+o)};try{return dayBlock0(e,d)}finally{hm=hm0}}
+function dayBlock0(e,d){var lab=dayLabel(d.date),liveNow=e.lifts_open>0||e.lifts_hold>0,old=lab!=="Today"&&lab!=="Yesterday";if(old)return "";
+  var h='<div class="dlog"><div class="dlh"><b>'+(liveNow?"Lifts so far today":lab+": "+d.ran.length+" of "+e.lifts_total+" lifts ran")+'</b><span class="mut"> · from our checks every 30 min, '+hm(d.first)+'–'+hm(d.last)+(d.tz==="PT"?' Pacific time':'')+'</span></div>';
   if(d.ran.length)h+='<div class="dran">'+d.ran.map(function(r){return '<span class="lch open"><i></i>'+esc(r[0])+' <small>'+hm(r[1])+(r[2]>r[1]?'–'+hm(r[2]):'')+'</small></span>'}).join("")+'</div>';
   else h+='<div class="mut">No lifts seen open'+(liveNow?' yet':'')+'.</div>';
   if(d.not&&d.not.length&&!liveNow)h+='<div class="mut mx">Did not run: '+d.not.map(esc).join(", ")+'</div>';

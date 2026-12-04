@@ -485,6 +485,7 @@ def lift_alerts(cur, state_path, now=None):
 
 # ---- Lift day log: which lifts ran today, when we first/last saw them open, and status changes ----
 DAY_START, DAY_END = 6 * 60, 17 * 60 + 30   # minutes after midnight, Mountain time
+PACIFIC = {"mammoth", "palisades", "sierra", "sugarbowl"}   # shown in their own (Pacific) time
 
 
 def day_update(cur, prev, now):
@@ -520,6 +521,7 @@ def day_summary(day, rid):
         return None
     ran = sorted([[n, x["f"], x.get("l", x["f"])] for n, x in R["L"].items() if "f" in x], key=lambda r: r[1])
     return {"date": day["date"], "first": day["checks"][0], "last": day["checks"][-1], "n": len(day["checks"]),
+            "tzo": -60 if rid in PACIFIC else 0, "tz": "PT" if rid in PACIFIC else "MT",
             "ran": ran, "not": sorted(n for n, x in R["L"].items() if "f" not in x), "ev": R["ev"][-12:]}
 
 
