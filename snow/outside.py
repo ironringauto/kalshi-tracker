@@ -4,7 +4,7 @@ Snow-Forecast.com (per-day snowfall at the top of the mountain). Read-only, one 
 log_outside(data, path): appends one row per resort per source to a CSV log (with our own numbers alongside),
 so verify.py can score everyone against measured snowfall once the days have passed.
 """
-import csv, json, os, re, urllib.request
+import csv, json, os, re, time, urllib.error, urllib.request
 from datetime import datetime, timezone, date, timedelta
 
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36"
@@ -26,7 +26,16 @@ def http(u):
 
 def opensnow(slug):
     """Free public totals: {'d1_5': in, 'd1_5_lo', 'd1_5_hi', 'd6_10': in}."""
-    s = http(f"https://opensnow.com/location/{slug}")
+    # The bare /location/<slug> URL is now blocked by Cloudflare for this host; /snow-summary is what it
+    # redirected to, and Cloudflare blocks it intermittently, so retry a few times on 403.
+    for attempt in range(4):
+        try:
+            s = http(f"https://opensnow.com/location/{slug}/snow-summary")
+            break
+        except urllib.error.HTTPError as e:
+            if e.code != 403 or attempt == 3:
+                raise
+            time.sleep(3)
     m = re.search(r'<script[^>]*id="__NUXT_DATA__"[^>]*>(.*?)</script>', s, re.S)
     arr = json.loads(m.group(1))
     val = lambda i: arr[i] if isinstance(i, int) and 0 <= i < len(arr) else i
