@@ -1,22 +1,22 @@
 {
- "News Desk": {
-  "time_utc": "2026-12-05T11:13:17+00:00",
-  "logged": 0,
-  "note": "No ideas: no catalog market settles within 3 days (earliest close Dec 8 22:00 UTC); top news (Waltz press sec pick, Huang testimony, Hormuz jet) has no matching short-dated market"
- },
- "News Pulse": {
-  "time_utc": "2026-12-05T13:38:22+00:00",
-  "logged": 0,
-  "note": "US jet downed in Hormuz (BBC 12:28Z) but oil markets settle Dec 11, beyond 3-day rule and no quantifiable 12c edge; nothing else market-moving"
- },
- "Gas Risk Scan": {
-  "time_utc": "2026-12-05T13:44:16Z",
-  "logged": 0,
-  "note": "National low: RBOB/crude fell Fri, AAA avg sliding; Hormuz F-16 is weekend tail risk"
- },
- "Research Picks": {
-  "time_utc": "2026-12-04T22:52:16+00:00",
-  "logged": 0,
-  "note": "None: NHL goalies unconfirmed; NBA PHI/SAS starters day-to-day; UNM QB change and no model gap; Utah already picked"
- }
+  "News Desk": {
+    "time_utc": "2026-12-05T11:13:17+00:00",
+    "logged": 0,
+    "note": "No ideas: no catalog market settles within 3 days (earliest close Dec 8 22:00 UTC); top news (Waltz press sec pick, Huang testimony, Hormuz jet) has no matching short-dated market"
+  },
+  "News Pulse": {
+    "time_utc": "2026-12-05T14:38:07+00:00",
+    "logged": 0,
+    "note": "Nothing new: US jet downed near Hormuz (pilot rescued) is incremental; Brent/WTI settle Dec 11, beyond 3-day rule"
+  },
+  "Gas Risk Scan": {
+    "time_utc": "2026-12-05T13:44:16Z",
+    "logged": 0,
+    "note": "National low: RBOB/crude fell Fri, AAA avg sliding; Hormuz F-16 is weekend tail risk"
+  },
+  "Research Picks": {
+    "time_utc": "2026-12-04T22:52:16+00:00",
+    "logged": 0,
+    "note": "None: NHL goalies unconfirmed; NBA PHI/SAS starters day-to-day; UNM QB change and no model gap; Utah already picked"
+  }
 }
