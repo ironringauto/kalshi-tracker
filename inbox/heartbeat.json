@@ -1,22 +1,22 @@
 {
-  "News Desk": {
-    "time_utc": "2026-12-07T11:13:09+00:00",
-    "logged": 0,
-    "note": "0 ideas: Mon pre-market news thin; shutdown/funding/Hegseth unresolved (politics rule); oil/gold/CPI ladders priced by pros; no 12c+ gap settling within 3 days"
-  },
-  "News Pulse": {
-    "time_utc": "2026-12-07T13:38:39+00:00",
-    "logged": 0,
-    "note": "Tesla-SpaceX talks off already priced (merger mkt 2-5c, NO >0.93); no fresh shutdown news; nothing new"
-  },
-  "Gas Risk Scan": {
-    "time_utc": "2026-12-06T13:44:15+00:00",
-    "logged": 0,
-    "note": "National med: weekend Hormuz tanker explosions before futures reopen; wholesale still falling"
-  },
-  "Research Picks": {
-    "time_utc": "2026-12-06T22:53:32+00:00",
-    "logged": 0,
-    "note": "No picks: OTT-MTL goalies unconfirmed and model matches price; EDM/HOU favorites with no model gap"
-  }
+ "News Desk": {
+  "time_utc": "2026-12-07T11:13:09+00:00",
+  "logged": 0,
+  "note": "0 ideas: Mon pre-market news thin; shutdown/funding/Hegseth unresolved (politics rule); oil/gold/CPI ladders priced by pros; no 12c+ gap settling within 3 days"
+ },
+ "News Pulse": {
+  "time_utc": "2026-12-07T13:38:39+00:00",
+  "logged": 0,
+  "note": "Tesla-SpaceX talks off already priced (merger mkt 2-5c, NO >0.93); no fresh shutdown news; nothing new"
+ },
+ "Gas Risk Scan": {
+  "time_utc": "2026-12-07T13:44:57Z",
+  "logged": 1,
+  "note": "National med: Hormuz tanker attacks, crude +~2%; IN tax holiday ended Dec 5"
+ },
+ "Research Picks": {
+  "time_utc": "2026-12-06T22:53:32+00:00",
+  "logged": 0,
+  "note": "No picks: OTT-MTL goalies unconfirmed and model matches price; EDM/HOU favorites with no model gap"
+ }
 }
