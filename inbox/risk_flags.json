@@ -1,1 +1,31 @@
-{"date": "2026-12-06", "national_risk": "med", "national_reason": "Weekend Hormuz escalation before futures reopen Sun eve: IRGC claims 5 tankers exploded (Sat), Indian tanker hit off Fujairah, US F-16 down Fri. Offsets: RBOB -6.9c over 3 sessions to $2.46, crude falling on glut; similar incidents (Dec 2) moved Brent only +0.6%. Watch Sunday-night open.", "states": {}, "sources": [{"title": "Iran claims five oil tankers exploded in Strait of Hormuz (AP via Siasat)", "url": "https://www.siasat.com/iran-claims-five-oil-tankers-exploded-in-strait-of-hormuz-3594438/", "date": "2026-12-06"}, {"title": "Iran claims five tanker explosions in Hormuz as US probes F-16 crash (The Nation)", "url": "https://www.nationthailand.com/news/world/40074334", "date": "2026-12-06"}, {"title": "Oil Prices Fall Friday as U.S. Job Losses and Rising Inventories Fuel Oversupply Concerns (EnergyNow)", "url": "https://energynow.com/2026/12/oil-prices-fall-friday-as-u-s-job-losses-and-rising-inventories-fuel-oversupply-concerns-wti-closes-at-83-15-brent-at-91-63/", "date": "2026-12-04"}, {"title": "National Average Drops 5 Cents Since Thanksgiving Day (AAA)", "url": "https://newsroom.aaa.com/2026/12/national-average-drops-5-cents-since-thanksgiving-day/", "date": "2026-12-03"}], "made_utc": "2026-12-06T13:44:12Z"}
+{
+ "date": "2026-12-07",
+ "national_risk": "med",
+ "national_reason": "Hormuz tanker attacks lifted crude ~1.5-2% Monday (Brent ~$93, WTI ~$84.5); RBOB only +2.2c to $2.49 (below 6c threshold). GasBuddy still expects slightly lower pump prices; escalation is the upside risk.",
+ "states": {
+  "IN": "Gas-tax suspension ended Dec 5 (~50-60c/gal); prices already surging, AAA avg may still be catching up (GasBuddy/Chattanooga Pulse, Dec 7; Newsweek, Nov 28)"
+ },
+ "sources": [
+  {
+   "title": "Oil Prices Today: Brent at $92.9, WTI at $84.3 (HDFC Sky)",
+   "url": "https://hdfcsky.com/news/brent-crude-oil-price-today-december-7-2026-brent-rises-1-4percent-to-92-9-wti-at-84-3-supply-concerns-us-economic-outlook-in-focus",
+   "date": "2026-12-07"
+  },
+  {
+   "title": "Oil Prices Rebound Nearly 2% as Fresh Tanker Attacks Renew Middle East Supply Concerns (EnergyNow)",
+   "url": "https://energynow.com/2026/12/oil-prices-rebound-nearly-2-as-fresh-tanker-attacks-renew-middle-east-supply-concerns/",
+   "date": "2026-12-07"
+  },
+  {
+   "title": "Local Gas Prices Up Nearly Three Cents A Gallon Over The Past Week (GasBuddy via Chattanooga Pulse)",
+   "url": "https://www.chattanoogapulse.com/local-news/automotive/local-gas-prices-up-nearly-three-cents-a-gallon-over-the-pas/",
+   "date": "2026-12-07"
+  },
+  {
+   "title": "US Gas Prices Are Falling\u2014but These States Face a Spike (Newsweek)",
+   "url": "https://www.newsweek.com/us-gas-prices-are-falling-but-these-states-face-a-spike-12775780",
+   "date": "2026-11-28"
+  }
+ ],
+ "made_utc": "2026-12-07T13:44:54Z"
+}
