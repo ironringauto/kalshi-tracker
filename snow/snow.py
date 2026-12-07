@@ -550,18 +550,20 @@ def point_timeline(r, tzname):
 def render_chart(rs):
     """Cumulative projected snow by morning for one region, as inline SVG."""
     pal = ["#4f9be6", "#e8a33d", "#3fb68b", "#d9578f", "#9b7be0", "#7fb3c8"]
-    days = rs[0]["days"]
+    days = max((r["days"] for r in rs), key=len)
     n = len(days)
     W, H, L, R, T, B = 660, 230, 34, 150, 14, 34
+    idx = {(d["dow"], d["dnum"]): i for i, d in enumerate(days)}
     series = []
     for r in rs:
         cum, pts = 0.0, []
         for d in r["days"]:
             cum += d["ovn"]
-            pts.append(cum)
+            if (d["dow"], d["dnum"]) in idx:
+                pts.append((idx[(d["dow"], d["dnum"])], cum))
             cum += d["day"]
-        series.append((r, pts))
-    top = max([6] + [p for _, ps in series for p in ps])
+        series.append((r, pts or [(0, 0.0)]))
+    top = max([6] + [p for _, ps in series for _, p in ps])
     step = 2 if top <= 12 else 6 if top <= 36 else 12
     top = math.ceil(top / step) * step
     X = lambda i: L + (W - L - R) * (i / max(n - 1, 1))
@@ -581,10 +583,10 @@ def render_chart(rs):
     ends = []
     for k, (r, pts) in enumerate(series):
         c = pal[k % len(pal)]
-        path = " ".join(f'{"M" if i == 0 else "L"}{X(i):.1f},{Y(p):.1f}' for i, p in enumerate(pts))
+        path = " ".join(f'{"M" if k2 == 0 else "L"}{X(i):.1f},{Y(p):.1f}' for k2, (i, p) in enumerate(pts))
         o.append(f'<path d="{path}" class="ln" style="stroke:{c}"/>')
-        o.extend(f'<circle cx="{X(i):.1f}" cy="{Y(p):.1f}" r="2.6" style="fill:{c}"><title>{esc(r["name"])} by {days[i]["dow"]} {days[i]["dnum"]} 9 am: {p:.0f}"</title></circle>' for i, p in enumerate(pts))
-        ends.append([Y(pts[-1]), r["name"], pts[-1], c])
+        o.extend(f'<circle cx="{X(i):.1f}" cy="{Y(p):.1f}" r="2.6" style="fill:{c}"><title>{esc(r["name"])} by {days[i]["dow"]} {days[i]["dnum"]} 9 am: {p:.0f}"</title></circle>' for i, p in pts)
+        ends.append([Y(pts[-1][1]), r["name"], pts[-1][1], c])
     ends.sort()
     for i in range(1, len(ends)):
         ends[i][0] = max(ends[i][0], ends[i - 1][0] + 14)
