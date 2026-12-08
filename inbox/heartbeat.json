@@ -1,22 +1,22 @@
 {
- "News Desk": {
-  "time_utc": "2026-12-08T11:13:35+00:00",
-  "logged": 0,
-  "note": "No ideas: main story (Dec 11 funding deadline; House/Senate split) is unsettled politics in a heavily traded market; nothing else met 12c gap within 3 days"
- },
- "News Pulse": {
-  "time_utc": "2026-12-08T13:38:11+00:00",
-  "logged": 0,
-  "note": "AOC Senate run, AfD German state, shutdown contingency news; no catalog market mispriced by fresh news"
- },
- "Gas Risk Scan": {
-  "time_utc": "2026-12-08T13:44:44.819456+00:00",
-  "logged": 0,
-  "note": "national low: Brent slipped below $90 Tue, RBOB 3-day -5c, natl avg falling; IN/NC tax pass-through done"
- },
- "Research Picks": {
-  "time_utc": "2026-12-07T22:51:58+00:00",
-  "logged": 0,
-  "note": "No picks: TBL injuries/Vasilevskiy unconfirmed; NJD and WSH priced fair; DAL MNF sub-40c with no model gap"
- }
+  "News Desk": {
+    "time_utc": "2026-12-08T11:13:35+00:00",
+    "logged": 0,
+    "note": "No ideas: main story (Dec 11 funding deadline; House/Senate split) is unsettled politics in a heavily traded market; nothing else met 12c gap within 3 days"
+  },
+  "News Pulse": {
+    "time_utc": "2026-12-08T14:37:47+00:00",
+    "logged": 0,
+    "note": "Nothing new: AOC Senate run, Pentagon shutdown plan, AfD state win - none moves an unpriced catalog market; shutdown market is high-volume and already priced"
+  },
+  "Gas Risk Scan": {
+    "time_utc": "2026-12-08T13:44:44.819456+00:00",
+    "logged": 0,
+    "note": "national low: Brent slipped below $90 Tue, RBOB 3-day -5c, natl avg falling; IN/NC tax pass-through done"
+  },
+  "Research Picks": {
+    "time_utc": "2026-12-07T22:51:58+00:00",
+    "logged": 0,
+    "note": "No picks: TBL injuries/Vasilevskiy unconfirmed; NJD and WSH priced fair; DAL MNF sub-40c with no model gap"
+  }
 }
