@@ -1,22 +1,22 @@
 {
- "News Desk": {
-  "time_utc": "2026-12-09T11:18:41+00:00",
-  "logged": 0,
-  "note": "No catalog market settles within 3 days with a news-driven 12c+ gap; shutdown-funding market is politics with no settled fact and closes Dec 15"
- },
- "News Pulse": {
-  "time_utc": "2026-12-09T05:38:03+00:00",
-  "logged": 0,
-  "note": "Nothing new: AOC 2028 Senate run, Pelosi farewell, Ford recall have no catalog market"
- },
- "Gas Risk Scan": {
-  "time_utc": "2026-12-09T11:18:41+00:00",
-  "logged": 0,
-  "note": "National low: RBOB +3.6c over 3 sessions; no refinery outages or state tax changes due in next 2 days"
- },
- "Research Picks": {
-  "time_utc": "2026-12-08T22:53:14+00:00",
-  "logged": 1,
-  "note": "Ottawa ML (Ullmark vs Dostal goalie gap); skipped MIN/CAR: goalies unconfirmed and model at market"
- }
+  "News Desk": {
+    "time_utc": "2026-12-09T11:18:41+00:00",
+    "logged": 0,
+    "note": "No catalog market settles within 3 days with a news-driven 12c+ gap; shutdown-funding market is politics with no settled fact and closes Dec 15"
+  },
+  "News Pulse": {
+    "time_utc": "2026-12-09T14:37:53+00:00",
+    "logged": 0,
+    "note": "Overnight: Fed day, Houthi strike on Riyadh, Eisenkot-UTJ deal; Knesset Dec 10 market at 0.67 already priced and politics rule bars it"
+  },
+  "Gas Risk Scan": {
+    "time_utc": "2026-12-09T11:18:41+00:00",
+    "logged": 0,
+    "note": "National low: RBOB +3.6c over 3 sessions; no refinery outages or state tax changes due in next 2 days"
+  },
+  "Research Picks": {
+    "time_utc": "2026-12-08T22:53:14+00:00",
+    "logged": 1,
+    "note": "Ottawa ML (Ullmark vs Dostal goalie gap); skipped MIN/CAR: goalies unconfirmed and model at market"
+  }
 }
