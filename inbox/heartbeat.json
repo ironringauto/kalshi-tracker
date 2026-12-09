@@ -1,22 +1,22 @@
 {
-  "News Desk": {
-    "time_utc": "2026-12-08T20:13:00+00:00",
-    "logged": 0,
-    "note": "PM: 0 ideas; no catalog market settles within 3 days (earliest Dec 12) and shutdown-deadline market is politics with settling fact not yet happened"
-  },
-  "News Pulse": {
-    "time_utc": "2026-12-09T05:38:03+00:00",
-    "logged": 0,
-    "note": "Nothing new: AOC 2028 Senate run, Pelosi farewell, Ford recall have no catalog market"
-  },
-  "Gas Risk Scan": {
-    "time_utc": "2026-12-08T13:44:44.819456+00:00",
-    "logged": 0,
-    "note": "national low: Brent slipped below $90 Tue, RBOB 3-day -5c, natl avg falling; IN/NC tax pass-through done"
-  },
-  "Research Picks": {
-    "time_utc": "2026-12-08T22:53:14+00:00",
-    "logged": 1,
-    "note": "Ottawa ML (Ullmark vs Dostal goalie gap); skipped MIN/CAR: goalies unconfirmed and model at market"
-  }
+ "News Desk": {
+  "time_utc": "2026-12-09T11:18:41+00:00",
+  "logged": 0,
+  "note": "No catalog market settles within 3 days with a news-driven 12c+ gap; shutdown-funding market is politics with no settled fact and closes Dec 15"
+ },
+ "News Pulse": {
+  "time_utc": "2026-12-09T05:38:03+00:00",
+  "logged": 0,
+  "note": "Nothing new: AOC 2028 Senate run, Pelosi farewell, Ford recall have no catalog market"
+ },
+ "Gas Risk Scan": {
+  "time_utc": "2026-12-09T11:18:41+00:00",
+  "logged": 0,
+  "note": "National low: RBOB +3.6c over 3 sessions; no refinery outages or state tax changes due in next 2 days"
+ },
+ "Research Picks": {
+  "time_utc": "2026-12-08T22:53:14+00:00",
+  "logged": 1,
+  "note": "Ottawa ML (Ullmark vs Dostal goalie gap); skipped MIN/CAR: goalies unconfirmed and model at market"
+ }
 }
