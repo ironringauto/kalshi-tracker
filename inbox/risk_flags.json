@@ -1,24 +1,19 @@
 {
- "date": "2026-12-09",
+ "date": "2026-12-10",
  "national_risk": "low",
  "national_reason": "",
  "states": {},
  "sources": [
   {
-   "title": "NYMEX RBOB futures (data.json wholesale): 2.5005 $/gal, +1.3c 1-day, +3.6c 3-day, -7.4c 5-day",
+   "title": "NYMEX RBOB futures (data.json wholesale): 2.4774 $/gal, -1.2c 1-day, +3.9c 3-day, -3.5c 5-day",
    "url": "https://finance.yahoo.com/quote/RB=F/",
-   "date": "2026-12-09"
+   "date": "2026-12-10"
   },
   {
-   "title": "Major tax changes loom as fuel holidays expire: who will pay more (Newsweek); next state expiries Dec 31 (UT, IL) and Jan 2 (OH)",
-   "url": "https://newsweek.com/major-tax-changes-loom-fuel-holidays-expire-who-will-pay-more-12777993",
-   "date": "2026-11-30"
-  },
-  {
-   "title": "Houthi projectile hits Riyadh skyscraper (BBC World headline; no oil facility reported hit)",
-   "url": "https://www.bbc.com/news/world",
-   "date": "2026-12-09"
+   "title": "Gas prices set November record at $3.82 despite steady slide since October",
+   "url": "https://stockanalysis.com/news/us-gas-prices-record-november-2026/",
+   "date": "2026-12-01"
   }
  ],
- "made_utc": "2026-12-09T11:18:34+00:00"
+ "made_utc": "2026-12-10T11:13:16+00:00"
 }
