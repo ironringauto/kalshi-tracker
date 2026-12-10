@@ -1,22 +1,22 @@
 {
-  "News Desk": {
-    "time_utc": "2026-12-09T20:14:08+00:00",
-    "logged": 0,
-    "note": "PM: 0 ideas; Fed hike not in catalog; NVDA 10-Q (no filing on EDGAR at 3:20pm ET) ~11c gap below 12c bar"
-  },
-  "News Pulse": {
-    "time_utc": "2026-12-10T05:38:10+00:00",
-    "logged": 0,
-    "note": "Nothing new: House stock-trading ban, Fed hike reaction, chip earnings have no unmoved catalog market"
-  },
-  "Gas Risk Scan": {
-    "time_utc": "2026-12-09T11:18:41+00:00",
-    "logged": 0,
-    "note": "National low: RBOB +3.6c over 3 sessions; no refinery outages or state tax changes due in next 2 days"
-  },
-  "Research Picks": {
-    "time_utc": "2026-12-09T22:53:05+00:00",
-    "logged": 1,
-    "note": "Dallas ML (goalie gap vs Bobrovsky); no NBA tonight; DET/NJ and SJ/LA skipped"
-  }
+ "News Desk": {
+  "time_utc": "2026-12-10T11:13:18+00:00",
+  "logged": 0,
+  "note": "No catalog market met the 12c-gap and 3-day bar; near-term markets are heavily traded NFL and live tennis/cricket"
+ },
+ "News Pulse": {
+  "time_utc": "2026-12-10T05:38:10+00:00",
+  "logged": 0,
+  "note": "Nothing new: House stock-trading ban, Fed hike reaction, chip earnings have no unmoved catalog market"
+ },
+ "Gas Risk Scan": {
+  "time_utc": "2026-12-10T11:13:18+00:00",
+  "logged": 0,
+  "note": "National low; RBOB -1.2c 1-day and -3.5c 5-day, retail still sliding, no outage or tax trigger found"
+ },
+ "Research Picks": {
+  "time_utc": "2026-12-09T22:53:05+00:00",
+  "logged": 1,
+  "note": "Dallas ML (goalie gap vs Bobrovsky); no NBA tonight; DET/NJ and SJ/LA skipped"
+ }
 }
