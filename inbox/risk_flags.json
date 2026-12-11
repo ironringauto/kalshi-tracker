@@ -1,19 +1,24 @@
 {
- "date": "2026-12-10",
+ "date": "2026-12-11",
  "national_risk": "low",
  "national_reason": "",
  "states": {},
  "sources": [
   {
-   "title": "NYMEX RBOB futures (data.json wholesale): 2.4774 $/gal, -1.2c 1-day, +3.9c 3-day, -3.5c 5-day",
+   "title": "NYMEX RBOB futures (data.json wholesale): 2.4007 $/gal, -7.8c 1-day, -8.7c 3-day, -6.4c 5-day",
    "url": "https://finance.yahoo.com/quote/RB=F/",
-   "date": "2026-12-10"
+   "date": "2026-12-11"
   },
   {
-   "title": "Gas prices set November record at $3.82 despite steady slide since October",
-   "url": "https://stockanalysis.com/news/us-gas-prices-record-november-2026/",
-   "date": "2026-12-01"
+   "title": "Oil edges lower as US crude and fuel inventories rise (Reuters via NST)",
+   "url": "https://www.nst.com.my/amp/business/economy/2026/12/1595311/oil-edges-lower-us-crude-and-fuel-inventories-rise",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "Florida gas prices average $3.42 per gallon, AAA says",
+   "url": "https://www.mysuncoast.com/2026/12/07/florida-gas-prices-average-342-per-gallon-aaa-says/?outputType=amp",
+   "date": "2026-12-07"
   }
  ],
- "made_utc": "2026-12-10T11:13:16+00:00"
+ "made_utc": "2026-12-11T11:18:29+00:00"
 }
