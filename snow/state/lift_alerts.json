@@ -57,7 +57,8 @@
 553,
 585,
 614,
-645
+645,
+673
 ],
 "r": {
 "snowbird": {
@@ -65,7 +66,7 @@
 "Aerial Tram": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Peruvian": {
 "s": "closed"
@@ -73,12 +74,12 @@
 "Chickadee": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Little Cloud": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Mineral Basin": {
 "s": "hold"
@@ -92,7 +93,7 @@
 "Gadzoom": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Mid-Gad": {
 "s": "closed"
@@ -100,7 +101,7 @@
 "Wilbere": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Baby Thunder": {
 "s": "closed"
@@ -150,22 +151,22 @@
 "Crest 6": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Explorer": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Great Western Express": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Majestic": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Milly Express": {
 "s": "closed"
@@ -173,7 +174,7 @@
 "Snake Creek": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 }
 },
 "ev": [
@@ -214,12 +215,12 @@
 "Link": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Moonbeam Express": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Soli Parks Tow": {
 "s": "closed"
@@ -227,22 +228,22 @@
 "Eagle Express": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Powderhorn II": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Apex Express": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Sunrise": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Summit Express": {
 "s": "closed"
@@ -298,7 +299,7 @@
 "Needles Gondola": {
 "s": "open",
 "f": 433,
-"l": 645
+"l": 673
 },
 "Strawberry Gondola": {
 "s": "closed"
@@ -312,22 +313,22 @@
 "Littlecat Express": {
 "s": "open",
 "f": 433,
-"l": 645
+"l": 673
 },
 "Middle Bowl Express": {
 "s": "open",
 "f": 433,
-"l": 645
+"l": 673
 },
 "Wildcat Express": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Becker": {
 "s": "open",
 "f": 433,
-"l": 645
+"l": 673
 },
 "Porcupine": {
 "s": "closed"
@@ -335,7 +336,7 @@
 "Wildcat Handle Tow": {
 "s": "open",
 "f": 433,
-"l": 645
+"l": 673
 }
 },
 "ev": [
@@ -352,7 +353,7 @@
 "Teton Quad": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Eagle's Rest Quad": {
 "s": "closed"
@@ -363,17 +364,17 @@
 "Sweetwater Gondola": {
 "s": "open",
 "f": 525,
-"l": 645
+"l": 673
 },
 "Apres Vous Quad": {
 "s": "open",
 "f": 525,
-"l": 645
+"l": 673
 },
 "Teewinot Quad": {
 "s": "open",
 "f": 525,
-"l": 645
+"l": 673
 },
 "Union Pass Quad": {
 "s": "closed"
@@ -381,32 +382,32 @@
 "Marmot Double": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Casper Quad": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Sublette Quad": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Aerial Tram": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Bridger Gondola": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Thunder Quad": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 }
 },
 "ev": [
@@ -477,32 +478,32 @@
 "Blackfoot": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Colter": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Dreamcatcher": {
 "s": "open",
 "f": 585,
-"l": 645
+"l": 673
 },
 "Sacajawea": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Shoshone": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Huckleberry": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 }
 },
 "ev": [
@@ -549,37 +550,37 @@
 "Arrow": {
 "s": "open",
 "f": 494,
-"l": 645
+"l": 673
 },
 "Cabriolet": {
 "s": "open",
 "f": 494,
-"l": 645
+"l": 673
 },
 "Discovery": {
 "s": "open",
 "f": 494,
-"l": 645
+"l": 673
 },
 "Endeavour": {
 "s": "open",
 "f": 494,
-"l": 645
+"l": 673
 },
 "Explorer Express": {
 "s": "open",
 "f": 494,
-"l": 645
+"l": 673
 },
 "Gemini Express": {
 "s": "open",
 "f": 494,
-"l": 645
+"l": 673
 },
 "Gondola": {
 "s": "open",
 "f": 494,
-"l": 645
+"l": 673
 },
 "Hi-Lonesome Express": {
 "s": "closed"
@@ -590,17 +591,17 @@
 "Looking Glass": {
 "s": "open",
 "f": 645,
-"l": 645
+"l": 673
 },
 "Olympia Express": {
 "s": "open",
 "f": 645,
-"l": 645
+"l": 673
 },
 "Prospector Express": {
 "s": "open",
 "f": 494,
-"l": 645
+"l": 673
 },
 "Challenger": {
 "s": "closed"
@@ -704,7 +705,7 @@
 "Super Bee": {
 "s": "open",
 "f": 433,
-"l": 645
+"l": 673
 },
 "Mountain Chief": {
 "s": "closed"
@@ -733,17 +734,17 @@
 "Pitchfork": {
 "s": "open",
 "f": 433,
-"l": 645
+"l": 673
 },
 "Gem": {
 "s": "open",
 "f": 433,
-"l": 645
+"l": 673
 },
 "American Eagle": {
 "s": "open",
 "f": 433,
-"l": 645
+"l": 673
 },
 "Alpine": {
 "s": "closed"
@@ -751,12 +752,12 @@
 "Woodward Express": {
 "s": "open",
 "f": 433,
-"l": 645
+"l": 673
 },
 "Timberline Express": {
 "s": "open",
 "f": 433,
-"l": 645
+"l": 673
 },
 "Lumberjack": {
 "s": "closed"
@@ -764,17 +765,17 @@
 "Kokomo Express": {
 "s": "open",
 "f": 433,
-"l": 645
+"l": 673
 },
 "Excelerator": {
 "s": "open",
 "f": 433,
-"l": 645
+"l": 673
 },
 "American Flyer": {
 "s": "open",
 "f": 433,
-"l": 645
+"l": 673
 }
 },
 "ev": []
@@ -784,12 +785,12 @@
 "Black Mountain Express Lift": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Lenawee Express Lift": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Pallavicini Lift": {
 "s": "closed"
@@ -797,7 +798,7 @@
 "Molly Hogan Lift": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Beavers": {
 "s": "closed"
@@ -835,17 +836,17 @@
 "Steamboat Gondola": {
 "s": "open",
 "f": 525,
-"l": 645
+"l": 673
 },
 "Wild Blue Gondola Lower": {
 "s": "open",
 "f": 525,
-"l": 645
+"l": 673
 },
 "Wild Blue Gondola Upper": {
 "s": "open",
 "f": 525,
-"l": 645
+"l": 673
 },
 "Bar-UE": {
 "s": "closed"
@@ -862,7 +863,7 @@
 "Elkhead Express": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Four Points": {
 "s": "closed"
@@ -870,7 +871,7 @@
 "Greenhorn Ranch Express": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Mahogany Ridge Express": {
 "s": "closed"
@@ -884,7 +885,7 @@
 "South Peak": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Storm Peak Express": {
 "s": "closed"
@@ -892,12 +893,12 @@
 "Sundown Express": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Sunshine Express": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Thunderhead Express": {
 "s": "closed"
@@ -959,12 +960,12 @@
 "Caribou": {
 "s": "open",
 "f": 433,
-"l": 645
+"l": 673
 },
 "Little Hawk": {
 "s": "open",
 "f": 433,
-"l": 645
+"l": 673
 },
 "Sundance": {
 "s": "closed"
@@ -972,12 +973,12 @@
 "Corona": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Alpenglow": {
 "s": "open",
 "f": 433,
-"l": 645
+"l": 673
 },
 "Indian Peaks": {
 "s": "closed"
@@ -985,12 +986,12 @@
 "Race": {
 "s": "open",
 "f": 433,
-"l": 645
+"l": 673
 },
 "EZ": {
 "s": "open",
 "f": 433,
-"l": 645
+"l": 673
 }
 },
 "ev": [
@@ -1010,7 +1011,7 @@
 "Big Burn": {
 "s": "open",
 "f": 494,
-"l": 645
+"l": 673
 },
 "Cirque T-Bar": {
 "s": "closed"
@@ -1030,12 +1031,12 @@
 "Sky Cab Gondola": {
 "s": "open",
 "f": 433,
-"l": 645
+"l": 673
 },
 "Village Express": {
 "s": "open",
 "f": 433,
-"l": 645
+"l": 673
 },
 "Assay Hill": {
 "s": "closed"
@@ -1046,12 +1047,12 @@
 "Elk Camp Gondola": {
 "s": "open",
 "f": 433,
-"l": 645
+"l": 673
 },
 "Meadows Chairlift": {
 "s": "open",
 "f": 433,
-"l": 645
+"l": 673
 },
 "High Alpine": {
 "s": "closed"
@@ -1092,7 +1093,7 @@
 "Siberia Express": {
 "s": "open",
 "f": 614,
-"l": 645
+"l": 673
 },
 "Wa She Shu": {
 "s": "closed"
@@ -1100,7 +1101,7 @@
 "Big Blue Express": {
 "s": "open",
 "f": 614,
-"l": 645
+"l": 673
 },
 "Emigrant": {
 "s": "closed"
@@ -1108,27 +1109,27 @@
 "Funitel": {
 "s": "open",
 "f": 614,
-"l": 645
+"l": 673
 },
 "Gold Coast Express": {
 "s": "open",
 "f": 614,
-"l": 645
+"l": 673
 },
 "Aerial Tram": {
 "s": "open",
 "f": 614,
-"l": 645
+"l": 673
 },
 "Bailey's Beach": {
 "s": "open",
 "f": 614,
-"l": 645
+"l": 673
 },
 "Belmont": {
 "s": "open",
 "f": 614,
-"l": 645
+"l": 673
 },
 "Broken Arrow": {
 "s": "closed"
@@ -1136,7 +1137,7 @@
 "Mountain Meadow": {
 "s": "open",
 "f": 614,
-"l": 645
+"l": 673
 },
 "Silverado": {
 "s": "closed"
@@ -1144,12 +1145,12 @@
 "Granite Chief": {
 "s": "open",
 "f": 614,
-"l": 645
+"l": 673
 },
 "Shirley Lake Express": {
 "s": "open",
 "f": 614,
-"l": 645
+"l": 673
 },
 "Solitude": {
 "s": "closed"
@@ -1169,7 +1170,7 @@
 "Base to Base Gondola to Alpine": {
 "s": "open",
 "f": 585,
-"l": 645
+"l": 673
 },
 "Exhibition": {
 "s": "closed"
@@ -1186,7 +1187,7 @@
 "Base to Base Gondola to Palisades": {
 "s": "open",
 "f": 585,
-"l": 645
+"l": 673
 },
 "Kangaroo": {
 "s": "closed"
@@ -1194,12 +1195,12 @@
 "Roundhouse": {
 "s": "open",
 "f": 614,
-"l": 645
+"l": 673
 },
 "Summit Express": {
 "s": "open",
 "f": 614,
-"l": 645
+"l": 673
 },
 "Yellow": {
 "s": "closed"
@@ -1210,7 +1211,7 @@
 "Meadow": {
 "s": "open",
 "f": 614,
-"l": 645
+"l": 673
 },
 "Scott": {
 "s": "closed"
@@ -1218,12 +1219,12 @@
 "Subway": {
 "s": "open",
 "f": 614,
-"l": 645
+"l": 673
 },
 "Treeline Cirque": {
 "s": "open",
 "f": 614,
-"l": 645
+"l": 673
 },
 "Sherwood Express": {
 "s": "closed"
@@ -1339,12 +1340,12 @@
 "Jerome Hill Express": {
 "s": "open",
 "f": 614,
-"l": 645
+"l": 673
 },
 "Mt. Judah Express": {
 "s": "open",
 "f": 645,
-"l": 645
+"l": 673
 },
 "Summit Chair": {
 "s": "closed"
@@ -1352,27 +1353,27 @@
 "White Pine": {
 "s": "open",
 "f": 614,
-"l": 645
+"l": 673
 },
 "Mt. Lincoln Express": {
 "s": "open",
 "f": 614,
-"l": 645
+"l": 673
 },
 "Christmas Tree Express": {
 "s": "open",
 "f": 614,
-"l": 645
+"l": 673
 },
 "Mt. Disney Express": {
 "s": "open",
 "f": 614,
-"l": 645
+"l": 673
 },
 "Nob Hill": {
 "s": "open",
 "f": 614,
-"l": 645
+"l": 673
 },
 "Gondola": {
 "s": "closed"
@@ -1440,12 +1441,12 @@
 "Easy Rider Express": {
 "s": "open",
 "f": 433,
-"l": 645
+"l": 673
 },
 "Grandview Express": {
 "s": "open",
 "f": 433,
-"l": 645
+"l": 673
 },
 "Rock Garden": {
 "s": "closed"
@@ -1459,7 +1460,7 @@
 "Nob Hill": {
 "s": "open",
 "f": 433,
-"l": 645
+"l": 673
 },
 "El Dorado": {
 "s": "closed"
@@ -1481,72 +1482,72 @@
 "Broadway Express 1": {
 "s": "open",
 "f": 585,
-"l": 645
+"l": 673
 },
 "Stump Alley Express 2": {
 "s": "open",
 "f": 585,
-"l": 645
+"l": 673
 },
 "Face Lift Express 3": {
 "s": "open",
 "f": 585,
-"l": 645
+"l": 673
 },
 "Unbound Express 6": {
 "s": "open",
 "f": 585,
-"l": 645
+"l": 673
 },
 "Gold Rush Express 10": {
 "s": "open",
 "f": 614,
-"l": 645
+"l": 673
 },
 "Discovery Express 11": {
 "s": "open",
 "f": 585,
-"l": 645
+"l": 673
 },
 "Chair 12": {
 "s": "open",
 "f": 585,
-"l": 645
+"l": 673
 },
 "Chair 13": {
 "s": "open",
 "f": 585,
-"l": 645
+"l": 673
 },
 "Chair 14": {
 "s": "open",
 "f": 614,
-"l": 645
+"l": 673
 },
 "Chair 23": {
 "s": "open",
 "f": 585,
-"l": 645
+"l": 673
 },
 "Panorama Lower": {
 "s": "open",
 "f": 585,
-"l": 645
+"l": 673
 },
 "Panorama Upper": {
 "s": "open",
 "f": 585,
-"l": 645
+"l": 673
 },
 "Roller Coaster Express 4": {
 "s": "open",
 "f": 585,
-"l": 645
+"l": 673
 },
 "High 5 Express": {
 "s": "open",
 "f": 614,
-"l": 645
+"l": 673
 },
 "Chair 7": {
 "s": "closed"
@@ -1554,17 +1555,17 @@
 "Chair 8": {
 "s": "open",
 "f": 585,
-"l": 645
+"l": 673
 },
 "Canyon Express 16": {
 "s": "open",
 "f": 585,
-"l": 645
+"l": 673
 },
 "Schoolyard Express 17": {
 "s": "open",
 "f": 585,
-"l": 645
+"l": 673
 },
 "Chair 20": {
 "s": "closed"
@@ -1572,27 +1573,27 @@
 "Chair 21": {
 "s": "open",
 "f": 585,
-"l": 645
+"l": 673
 },
 "Chair 22": {
 "s": "open",
 "f": 585,
-"l": 645
+"l": 673
 },
 "Village Gondola": {
 "s": "open",
 "f": 553,
-"l": 645
+"l": 673
 },
 "Cloud Nine Express 9": {
 "s": "open",
 "f": 645,
-"l": 645
+"l": 673
 },
 "Eagle Express 15": {
 "s": "open",
 "f": 585,
-"l": 645
+"l": 673
 },
 "Chair 25": {
 "s": "closed"
