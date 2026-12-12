@@ -1,22 +1,22 @@
 {
-  "News Desk": {
-    "time_utc": "2026-12-11T20:14:08+00:00",
-    "logged": 0,
-    "note": "No 12c+ gap: CNN F&G 24 at Thu close but Fri rebound makes Dec 11 Extreme Fear a coin flip (0.52/0.58); mortgage and CB markets already priced"
-  },
-  "News Pulse": {
-    "time_utc": "2026-12-12T05:38:14+00:00",
-    "logged": 0,
-    "note": "Senate passed funding bill (no shutdown market in catalog); movers already priced; nothing new"
-  },
-  "Gas Risk Scan": {
-    "time_utc": "2026-12-11T11:18:36+00:00",
-    "logged": 0,
-    "note": "national low: RBOB -7.8c 1-day, US fuel inventories rising; no outages or tax changes found"
-  },
-  "Research Picks": {
-    "time_utc": "2026-12-11T22:53:34+00:00",
-    "logged": 0,
-    "note": "None: NHL goalies unconfirmed and Dimers near market; NBA Cup Final has Wembanyama/Harper questionable"
-  }
+ "News Desk": {
+  "time_utc": "2026-12-12T11:13:29Z",
+  "logged": 0,
+  "note": "Oil -6% Dec 11 (Netanyahu ousted, Iran-war vote) already in catalog prices; nothing settling within 3 days with a 12c+ gap"
+ },
+ "News Pulse": {
+  "time_utc": "2026-12-12T05:38:14+00:00",
+  "logged": 0,
+  "note": "Senate passed funding bill (no shutdown market in catalog); movers already priced; nothing new"
+ },
+ "Gas Risk Scan": {
+  "time_utc": "2026-12-12T11:13:29Z",
+  "logged": 0,
+  "note": "National low: RBOB -12.2c on Dec 11, crude at lowest since August; no outages or tax changes within 2 days"
+ },
+ "Research Picks": {
+  "time_utc": "2026-12-11T22:53:34+00:00",
+  "logged": 0,
+  "note": "None: NHL goalies unconfirmed and Dimers near market; NBA Cup Final has Wembanyama/Harper questionable"
+ }
 }
