@@ -1,24 +1,24 @@
 {
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "national_risk": "low",
  "national_reason": "",
  "states": {},
  "sources": [
   {
-   "title": "NYMEX RBOB futures (data.json wholesale): 2.3563 $/gal on Dec 11, -12.2c 1-day, -13.1c 3-day, -10.8c 5-day",
+   "title": "NYMEX RBOB futures (data.json wholesale): 2.3574 $/gal Dec 11 close, -12.1c 1-day, -13.0c 3-day, -10.7c 5-day; weekend, no new session",
    "url": "https://finance.yahoo.com/quote/RB=F/",
    "date": "2026-12-11"
+  },
+  {
+   "title": "OIL: US OIL: December 12 - Americas End of Day Oil Summary: Crude Steady",
+   "url": "https://www.mnimarkets.com/articles/us-oil-december-12-americas-end-of-day-oil-summary-crude-steady-1765568002345",
+   "date": "2026-12-12"
   },
   {
    "title": "Oil Prices Today: Crude Sinks 5% as Netanyahu Is Ousted (lowest since August)",
    "url": "https://financefeeds.com/oil-prices-today-netanyahu-ousted-iran-war-vote/",
    "date": "2026-12-11"
-  },
-  {
-   "title": "Why are oil prices falling today? Iran war bets push Brent to its lowest since August",
-   "url": "https://www.nacionale.com/en/articles/why-are-oil-prices-falling-today-december-11-brent-lowest-since-august-iran-war",
-   "date": "2026-12-11"
   }
  ],
- "made_utc": "2026-12-12T11:13:23Z"
+ "made_utc": "2026-12-13T11:13:05+00:00"
 }
