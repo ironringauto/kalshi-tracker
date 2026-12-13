@@ -1,22 +1,22 @@
 {
-  "News Desk": {
-    "time_utc": "2026-12-12T20:13:15+00:00",
-    "logged": 0,
-    "note": "Sat PM: no catalog market settles within 3 days except Sunday NFL props (pro-priced); Chile hold/BoE/claims already priced or >3d; 12c+ gap rule"
-  },
-  "News Pulse": {
-    "time_utc": "2026-12-13T05:38:19+00:00",
-    "logged": 0,
-    "note": "Sat late-night scan: no fresh market-moving news (feeds: Serbia blast, GOP midterm runoff win, older Senate funding/Belgium PM); nothing passes 12c/3-day bar"
-  },
-  "Gas Risk Scan": {
-    "time_utc": "2026-12-12T11:13:29Z",
-    "logged": 0,
-    "note": "National low: RBOB -12.2c on Dec 11, crude at lowest since August; no outages or tax changes within 2 days"
-  },
-  "Research Picks": {
-    "time_utc": "2026-12-12T22:52:28+00:00",
-    "logged": 0,
-    "note": "None: OTT-EDM models at/below market (OTT 56c vs Dimers 54.8%); DET/LAK goalies unconfirmed"
-  }
+ "News Desk": {
+  "time_utc": "2026-12-13T11:13:12+00:00",
+  "logged": 0,
+  "note": "Quiet Sunday; only 11 catalog markets settle within 3 days (mostly sports/EIA stocks) and no news gives a 12c+ gap"
+ },
+ "News Pulse": {
+  "time_utc": "2026-12-13T05:38:19+00:00",
+  "logged": 0,
+  "note": "Sat late-night scan: no fresh market-moving news (feeds: Serbia blast, GOP midterm runoff win, older Senate funding/Belgium PM); nothing passes 12c/3-day bar"
+ },
+ "Gas Risk Scan": {
+  "time_utc": "2026-12-13T11:13:12+00:00",
+  "logged": 0,
+  "note": "National low: RBOB -12c Dec 11, crude at lowest since Aug, steady Dec 12; no outages found"
+ },
+ "Research Picks": {
+  "time_utc": "2026-12-12T22:52:28+00:00",
+  "logged": 0,
+  "note": "None: OTT-EDM models at/below market (OTT 56c vs Dimers 54.8%); DET/LAK goalies unconfirmed"
+ }
 }
