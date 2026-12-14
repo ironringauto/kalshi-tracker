@@ -1,24 +1,19 @@
 {
- "date": "2026-12-13",
+ "date": "2026-12-14",
  "national_risk": "low",
  "national_reason": "",
  "states": {},
  "sources": [
   {
-   "title": "NYMEX RBOB futures (data.json wholesale): 2.3574 $/gal Dec 11 close, -12.1c 1-day, -13.0c 3-day, -10.7c 5-day; weekend, no new session",
-   "url": "https://finance.yahoo.com/quote/RB=F/",
+   "title": "Gasoline Hits 40-week Low (Trading Economics)",
+   "url": "https://tradingeconomics.com/commodity/gasoline/news/609177",
    "date": "2026-12-11"
   },
   {
-   "title": "OIL: US OIL: December 12 - Americas End of Day Oil Summary: Crude Steady",
-   "url": "https://www.mnimarkets.com/articles/us-oil-december-12-americas-end-of-day-oil-summary-crude-steady-1765568002345",
-   "date": "2026-12-12"
-  },
-  {
-   "title": "Oil Prices Today: Crude Sinks 5% as Netanyahu Is Ousted (lowest since August)",
-   "url": "https://financefeeds.com/oil-prices-today-netanyahu-ousted-iran-war-vote/",
+   "title": "Gasoline Returns to March Lows (Trading Economics)",
+   "url": "https://tradingeconomics.com/commodity/gasoline/news/609054",
    "date": "2026-12-11"
   }
  ],
- "made_utc": "2026-12-13T11:13:05+00:00"
+ "made_utc": "2026-12-14T11:18:49+00:00"
 }
