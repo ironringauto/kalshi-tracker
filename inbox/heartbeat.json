@@ -1,22 +1,22 @@
 {
-  "News Desk": {
-    "time_utc": "2026-12-13T20:13:11+00:00",
-    "logged": 0,
-    "note": "Sunday PM; no non-sports catalog market settles within 3 days (earliest Dec 17), so 12c+/3-day rule leaves nothing"
-  },
-  "News Pulse": {
-    "time_utc": "2026-12-14T05:37:56+00:00",
-    "logged": 0,
-    "note": "Sunday night quiet: Trump-Saudi talks, Paul Martin death, Target remodel; nothing settling a catalog market"
-  },
-  "Gas Risk Scan": {
-    "time_utc": "2026-12-13T11:13:12+00:00",
-    "logged": 0,
-    "note": "National low: RBOB -12c Dec 11, crude at lowest since Aug, steady Dec 12; no outages found"
-  },
-  "Research Picks": {
-    "time_utc": "2026-12-13T22:52:47+00:00",
-    "logged": 0,
-    "note": "None: NHL ANA-TOR/TB-STL goalies unconfirmed (both B2B); SNF BUF@GB split experts no model gap; NBA no 6%+ gap"
-  }
+ "News Desk": {
+  "time_utc": "2026-12-14T11:18:55+00:00",
+  "logged": 0,
+  "note": "No idea cleared 12c gap + 3-day rule; Chicago first-snow and Epstein-veto news already priced or politics-unsettled"
+ },
+ "News Pulse": {
+  "time_utc": "2026-12-14T05:37:56+00:00",
+  "logged": 0,
+  "note": "Sunday night quiet: Trump-Saudi talks, Paul Martin death, Target remodel; nothing settling a catalog market"
+ },
+ "Gas Risk Scan": {
+  "time_utc": "2026-12-14T11:18:55+00:00",
+  "logged": 0,
+  "note": "National low: RBOB at 40-week low (~2.37); pump prices falling; no fresh US refinery outages found"
+ },
+ "Research Picks": {
+  "time_utc": "2026-12-13T22:52:47+00:00",
+  "logged": 0,
+  "note": "None: NHL ANA-TOR/TB-STL goalies unconfirmed (both B2B); SNF BUF@GB split experts no model gap; NBA no 6%+ gap"
+ }
 }
