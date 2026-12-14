@@ -707,12 +707,13 @@ def build(out_dir, resorts_pos, log=print):
     ok = {}
     def dl(job):
         u, f, alt = job
-        for url in [u] + ([alt] if alt else []):
+        for url in [u, u] + ([alt] if alt else []):  # retry once: some cam hosts reset connections intermittently
             try:
                 save_jpg(url, os.path.join(ldir, f))
                 return f, True
             except Exception as e:
                 err = str(e)[:80]
+                time.sleep(2)
         return f, err
     with ThreadPoolExecutor(10) as ex:
         for f, st in ex.map(dl, jobs):
