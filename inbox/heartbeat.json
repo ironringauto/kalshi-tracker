@@ -1,22 +1,22 @@
 {
- "News Desk": {
-  "time_utc": "2026-12-15T11:13:19+00:00",
-  "logged": 0,
-  "note": "No catalog market settles within 3 days (rule needs <=3d and 12c+ gap); headlines (Comey case, G20, oil drop) not tied to eligible markets"
- },
- "News Pulse": {
-  "time_utc": "2026-12-15T05:38:14+00:00",
-  "logged": 0,
-  "note": "Late G20 headlines (US-India/Vietnam trade deals, Putin address) map to no catalog market; nothing new"
- },
- "Gas Risk Scan": {
-  "time_utc": "2026-12-15T11:13:19+00:00",
-  "logged": 0,
-  "note": "National low: Brent/WTI -6% Dec 12 to 4-month lows; RBOB -14c over 3 sessions; AAA avg $3.42 falling; no outages found"
- },
- "Research Picks": {
-  "time_utc": "2026-12-14T22:53:05+00:00",
-  "logged": 0,
-  "note": "none: NHL goalies unconfirmed and Dimers at/below market (SJ 62.5 vs -192; FLA 52.5 vs ~57); MNF QB unresolved; NBA bar not met"
- }
+  "News Desk": {
+    "time_utc": "2026-12-15T11:13:19+00:00",
+    "logged": 0,
+    "note": "No catalog market settles within 3 days (rule needs <=3d and 12c+ gap); headlines (Comey case, G20, oil drop) not tied to eligible markets"
+  },
+  "News Pulse": {
+    "time_utc": "2026-12-15T14:38:00+00:00",
+    "logged": 0,
+    "note": "Overnight: PPI, Trump Media-TAE vote, Tesla EU FSD, Ukraine swap; none settle an unmoved catalog market"
+  },
+  "Gas Risk Scan": {
+    "time_utc": "2026-12-15T11:13:19+00:00",
+    "logged": 0,
+    "note": "National low: Brent/WTI -6% Dec 12 to 4-month lows; RBOB -14c over 3 sessions; AAA avg $3.42 falling; no outages found"
+  },
+  "Research Picks": {
+    "time_utc": "2026-12-14T22:53:05+00:00",
+    "logged": 0,
+    "note": "none: NHL goalies unconfirmed and Dimers at/below market (SJ 62.5 vs -192; FLA 52.5 vs ~57); MNF QB unresolved; NBA bar not met"
+  }
 }
