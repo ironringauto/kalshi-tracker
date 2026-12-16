@@ -1,19 +1,19 @@
 {
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "national_risk": "low",
  "national_reason": "",
  "states": {},
  "sources": [
   {
+   "title": "Oil rebounds slightly from four-month lows; Brent $83.17 and WTI $76.08 settled Dec 15, down ~1.9%, lowest closes since early August",
+   "url": "https://political.org/2026/12/16/oil-rebounds-slightly-from-four-month-lows-as-u-s-stockpiles-unexpectedly-fall/",
+   "date": "2026-12-16"
+  },
+  {
    "title": "Oil crashes up to 6% as peace hopes, shifting politics shake energy markets (Gulf News/Reuters)",
    "url": "https://gulfnews.com/business/energy/oil-crashes-up-to-6-as-peace-hopes-shifting-politics-shake-energy-markets-1.500782535",
    "date": "2026-12-14"
-  },
-  {
-   "title": "AAA national average (12/14: $3.417, down from $3.503 a week earlier)",
-   "url": "https://gasprices.aaa.com/pump-prices-continue-falling-but-remain-higher-than-last-year/",
-   "date": "2026-12-14"
   }
  ],
- "made_utc": "2026-12-15T11:13:17+00:00"
+ "made_utc": "2026-12-16T11:13:30+00:00"
 }
