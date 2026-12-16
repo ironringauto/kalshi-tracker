@@ -1,22 +1,22 @@
 {
-  "News Desk": {
-    "time_utc": "2026-12-15T20:13:03+00:00",
-    "logged": 0,
-    "note": "PM: earliest non-sports catalog close is Dec 20 (>3 days; rule needs <=3d and 12c+ gap); G20/Trump-Xi, prisoner swap not tied to eligible markets"
-  },
-  "News Pulse": {
-    "time_utc": "2026-12-16T05:37:58+00:00",
-    "logged": 0,
-    "note": "10:37 PM: G20 close, Nvidia slide, SCOTUS ruling - no unmoved market with 12c+ gap; nothing logged"
-  },
-  "Gas Risk Scan": {
-    "time_utc": "2026-12-15T11:13:19+00:00",
-    "logged": 0,
-    "note": "National low: Brent/WTI -6% Dec 12 to 4-month lows; RBOB -14c over 3 sessions; AAA avg $3.42 falling; no outages found"
-  },
-  "Research Picks": {
-    "time_utc": "2026-12-15T22:53:14+00:00",
-    "logged": 0,
-    "note": "No picks: WSH/TBL/UTA goalies unconfirmed; SAS Harper Q; DEN-POR models split; no 3%+ model gap on NHL favorites"
-  }
+ "News Desk": {
+  "time_utc": "2026-12-16T11:13:36+00:00",
+  "logged": 0,
+  "note": "No ideas: earliest catalog close is Dec 21 (~131h), so nothing meets the 3-day/12c rule; news is G20/Ukraine talks and oil slide"
+ },
+ "News Pulse": {
+  "time_utc": "2026-12-16T05:37:58+00:00",
+  "logged": 0,
+  "note": "10:37 PM: G20 close, Nvidia slide, SCOTUS ruling - no unmoved market with 12c+ gap; nothing logged"
+ },
+ "Gas Risk Scan": {
+  "time_utc": "2026-12-16T11:13:36+00:00",
+  "logged": 0,
+  "note": "National low: crude at 4-month lows (WTI $76.08 Dec 15); RBOB -16c over 5 sessions; no outages found"
+ },
+ "Research Picks": {
+  "time_utc": "2026-12-15T22:53:14+00:00",
+  "logged": 0,
+  "note": "No picks: WSH/TBL/UTA goalies unconfirmed; SAS Harper Q; DEN-POR models split; no 3%+ model gap on NHL favorites"
+ }
 }
