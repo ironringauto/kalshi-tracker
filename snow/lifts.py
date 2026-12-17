@@ -112,7 +112,7 @@ def aspen(mtn):
 
 
 def snowbasin():
-    s = soup("https://www.snowbasin.com/the-mountain/conditions")
+    s = soup("https://www.snowbasin.com/the-mountain/mountain-report/")
     def st(tr):
         sp = tr.select_one(".mc__icon-open, .mc__icon-closed, .mc__icon-hold, .mc__icon-scheduled, .mc__icon-delayed")
         if sp:
@@ -196,7 +196,7 @@ SRC = {
     "snowbird": (lambda: powdr("snowbird.com"), "https://www.snowbird.com/the-mountain/mountain-report/lift-trail-report/"),
     "brighton": (lambda: boyne("br"), "https://brightonresort.com/conditions"),
     "solitude": (lambda: mtnpowder(65), "https://www.solitudemountain.com/mountain-and-village/conditions-and-maps"),
-    "snowbasin": (snowbasin, "https://www.snowbasin.com/the-mountain/conditions"),
+    "snowbasin": (snowbasin, "https://www.snowbasin.com/the-mountain/mountain-report/"),
     "jackson": (jackson, "https://www.jacksonhole.com/lift-trail-status"),
     "targhee": (targhee, "https://www.grandtarghee.com/the-mountain/cams-conditions/lifts-trails-report"),
     "winterpark": (lambda: mtnpowder(5), "https://www.winterparkresort.com/the-mountain/mountain-report"),
