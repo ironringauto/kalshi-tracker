@@ -1,22 +1,22 @@
 {
-  "News Desk": {
-    "time_utc": "2026-12-16T20:12:59+00:00",
-    "logged": 0,
-    "note": "PM: 0 ideas; no catalog market settles within 3 days with a 12c+ news gap (earliest non-sports Dec 21-22)"
-  },
-  "News Pulse": {
-    "time_utc": "2026-12-17T05:38:08+00:00",
-    "logged": 0,
-    "note": "Trump Epstein-files veto and UNIFIL deaths broke; no catalog market settles on them"
-  },
-  "Gas Risk Scan": {
-    "time_utc": "2026-12-16T11:13:36+00:00",
-    "logged": 0,
-    "note": "National low: crude at 4-month lows (WTI $76.08 Dec 15); RBOB -16c over 5 sessions; no outages found"
-  },
-  "Research Picks": {
-    "time_utc": "2026-12-16T22:53:27Z",
-    "logged": 0,
-    "note": "No picks: thin 4-game NHL slate with no clear goalie gap (VGK Hill/NYR Garand unconfirmed; ANA/COL priced 70%+); NBA starters unresolved (Doncic; Curry; Haliburton; Wembanyama)"
-  }
+ "News Desk": {
+  "time_utc": "2026-12-17T11:13:28+00:00",
+  "logged": 0,
+  "note": "No idea cleared the 12c gap + 3-day rule; catalog is mostly priced NFL/tennis and non-sports markets close Dec 22+"
+ },
+ "News Pulse": {
+  "time_utc": "2026-12-17T05:38:08+00:00",
+  "logged": 0,
+  "note": "Trump Epstein-files veto and UNIFIL deaths broke; no catalog market settles on them"
+ },
+ "Gas Risk Scan": {
+  "time_utc": "2026-12-17T11:13:28+00:00",
+  "logged": 0,
+  "note": "National med: RBOB +10c over 3 sessions as crude rebounded 2-3% Dec 16 (tanker attacks, crude draw); no state flags"
+ },
+ "Research Picks": {
+  "time_utc": "2026-12-16T22:53:27Z",
+  "logged": 0,
+  "note": "No picks: thin 4-game NHL slate with no clear goalie gap (VGK Hill/NYR Garand unconfirmed; ANA/COL priced 70%+); NBA starters unresolved (Doncic; Curry; Haliburton; Wembanyama)"
+ }
 }
