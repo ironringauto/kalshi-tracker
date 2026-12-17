@@ -1,19 +1,24 @@
 {
- "date": "2026-12-16",
- "national_risk": "low",
- "national_reason": "",
+ "date": "2026-12-17",
+ "national_risk": "med",
+ "national_reason": "RBOB futures up ~10.4c/gal over 3 sessions to $2.44 (data.json wholesale) as crude rebounded 2-3% Dec 16 on a US crude draw and Middle East tanker attacks; partly a retracement (5-session RBOB still -3.8c) and EIA gasoline stocks rose 3.1M bbl",
  "states": {},
  "sources": [
   {
-   "title": "Oil rebounds slightly from four-month lows; Brent $83.17 and WTI $76.08 settled Dec 15, down ~1.9%, lowest closes since early August",
-   "url": "https://political.org/2026/12/16/oil-rebounds-slightly-from-four-month-lows-as-u-s-stockpiles-unexpectedly-fall/",
+   "title": "WTI and Brent Rally as EIA Reports 2.1 Million Barrel Crude Inventory Draw (WTI +2.33% to $77.85; Brent +2.77% to $85.42 Wed morning; gasoline stocks +3.1M bbl)",
+   "url": "https://finscans.com/news/2026/12/16/wti-and-brent-rally-as-eia-reports-21-million-barrel-crude",
    "date": "2026-12-16"
   },
   {
-   "title": "Oil crashes up to 6% as peace hopes, shifting politics shake energy markets (Gulf News/Reuters)",
-   "url": "https://gulfnews.com/business/energy/oil-crashes-up-to-6-as-peace-hopes-shifting-politics-shake-energy-markets-1.500782535",
-   "date": "2026-12-14"
+   "title": "Oil prices rise 3% on Middle East tanker attacks (CNBC headline)",
+   "url": "https://www.cnbc.com/2026/12/16/oi-price-today-wti-brent-hormuz.html",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "Oil prices rise more than 2% on US crude stock draw, Middle East tanker attacks",
+   "url": "https://live.euronext.com/en/financial-news/oil-prices-rise-more-2-us-crude-stock-draw-middle-east-tanker-attacks",
+   "date": "2026-12-16"
   }
  ],
- "made_utc": "2026-12-16T11:13:30+00:00"
+ "made_utc": "2026-12-17T11:13:21+00:00"
 }
