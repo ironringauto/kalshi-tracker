@@ -1,22 +1,22 @@
 {
- "News Desk": {
-  "time_utc": "2026-12-18T11:14:04+00:00",
-  "logged": 0,
-  "note": "No idea cleared 12c gap + 3-day settle; catalog is mostly Christmas weather/sports/econ data a week out; financials longshots retired"
- },
- "News Pulse": {
-  "time_utc": "2026-12-18T05:37:41+00:00",
-  "logged": 0,
-  "note": "10 PM run: feeds were opinion/feature pieces, movers were tennis/cricket noise; no unpriced settling news"
- },
- "Gas Risk Scan": {
-  "time_utc": "2026-12-18T11:14:04+00:00",
-  "logged": 0,
-  "note": "national med: RBOB +14c over 3 sessions on crude bounce from 4-mo lows; retail still falling; no states"
- },
- "Research Picks": {
-  "time_utc": "2026-12-17T22:53:18+00:00",
-  "logged": 0,
-  "note": "No picks: NHL goalie sources conflict (PIT/CBJ/EDM/TOR); CGY +200 vs Hildeby is sub-40c with no 6% model gap; NBA held to higher bar"
- }
+  "News Desk": {
+    "time_utc": "2026-12-18T11:14:04+00:00",
+    "logged": 0,
+    "note": "No idea cleared 12c gap + 3-day settle; catalog is mostly Christmas weather/sports/econ data a week out; financials longshots retired"
+  },
+  "News Pulse": {
+    "time_utc": "2026-12-18T14:37:44+00:00",
+    "logged": 0,
+    "note": "Overnight: Epstein veto override, Crimea bridge strike, Mangione sentencing; no catalog market affected"
+  },
+  "Gas Risk Scan": {
+    "time_utc": "2026-12-18T11:14:04+00:00",
+    "logged": 0,
+    "note": "national med: RBOB +14c over 3 sessions on crude bounce from 4-mo lows; retail still falling; no states"
+  },
+  "Research Picks": {
+    "time_utc": "2026-12-17T22:53:18+00:00",
+    "logged": 0,
+    "note": "No picks: NHL goalie sources conflict (PIT/CBJ/EDM/TOR); CGY +200 vs Hildeby is sub-40c with no 6% model gap; NBA held to higher bar"
+  }
 }
