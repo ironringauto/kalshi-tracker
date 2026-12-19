@@ -1,22 +1,22 @@
 {
- "News Desk": {
-  "time_utc": "2026-12-19T11:19:02+00:00",
-  "logged": 0,
-  "note": "No idea cleared the 12c gap + 3-day rule; non-sports catalog settles Dec 23+ and the near-term markets are pro-priced BTC/NBA/NFL"
- },
- "News Pulse": {
-  "time_utc": "2026-12-19T05:38:08+00:00",
-  "logged": 0,
-  "note": "Nothing new: Ukraine strike on Crimea bridge and other late headlines touch no unmoved catalog market with a 12c+ gap"
- },
- "Gas Risk Scan": {
-  "time_utc": "2026-12-19T11:19:02+00:00",
-  "logged": 0,
-  "note": "National med: crude +5-6% on week (Iran tanker attacks) and RBOB +14c over 3 sessions; retail still falling; no states flagged"
- },
- "Research Picks": {
-  "time_utc": "2026-12-18T22:53:54+00:00",
-  "logged": 0,
-  "note": "No picks: CAR-COL and NYI-VGK models match price (CAR 52-53%; VGK 61% vs 62c); other NHL goalie matchups even; NBA no edge above playbook bar"
- }
+  "News Desk": {
+    "time_utc": "2026-12-19T11:19:02+00:00",
+    "logged": 0,
+    "note": "No idea cleared the 12c gap + 3-day rule; non-sports catalog settles Dec 23+ and the near-term markets are pro-priced BTC/NBA/NFL"
+  },
+  "News Pulse": {
+    "time_utc": "2026-12-19T14:37:42+00:00",
+    "logged": 0,
+    "note": "Saturday overnight scan: no market-moving news with an unpriced Kalshi market; movers are tennis matches"
+  },
+  "Gas Risk Scan": {
+    "time_utc": "2026-12-19T11:19:02+00:00",
+    "logged": 0,
+    "note": "National med: crude +5-6% on week (Iran tanker attacks) and RBOB +14c over 3 sessions; retail still falling; no states flagged"
+  },
+  "Research Picks": {
+    "time_utc": "2026-12-18T22:53:54+00:00",
+    "logged": 0,
+    "note": "No picks: CAR-COL and NYI-VGK models match price (CAR 52-53%; VGK 61% vs 62c); other NHL goalie matchups even; NBA no edge above playbook bar"
+  }
 }
