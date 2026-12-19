@@ -1,29 +1,24 @@
 {
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "national_risk": "med",
- "national_reason": "NYMEX RBOB up ~14c/gal over 3 sessions to $2.45 (data.json wholesale; 5-session +9.6c) after crude bounced off 4-month lows Dec 16 on an API crude draw and Middle East tanker/Houthi attacks; retail still falling (AAA $3.366 Dec 17 v $3.379 Dec 16) and Gulf refiners running >100% so a pump uptick is possible but not likely to exceed 2c",
+ "national_reason": "Crude posted its biggest weekly gain in two months (WTI $81.25 +5.3% wk; Brent $90.02 +6.2% wk; Dec 18 close) on Iran's escalating tanker attacks plus an EIA crude draw, and NYMEX RBOB is up ~14c/gal over 3 sessions to $2.45 (data.json wholesale); retail was still falling as of Dec 17 so an uptick is possible but a 2c+ national jump within 2 days is not the base case",
  "states": {},
  "sources": [
   {
-   "title": "Oil rebounds slightly from four-month lows as US stockpiles unexpectedly fall (Brent $84.01, WTI $76.68 early Dec 16; API crude -1.43M bbl; Houthi strikes on Saudi targets)",
-   "url": "https://political.org/2026/12/16/oil-rebounds-slightly-from-four-month-lows-as-u-s-stockpiles-unexpectedly-fall/",
-   "date": "2026-12-16"
+   "title": "Oil Prices Rebound More Than 5% This Week as Middle East Tanker Attacks Renew Supply Concerns - WTI Closes at $81.25, Brent at $90.01",
+   "url": "https://energynow.com/2026/12/oil-prices-rebound-more-than-5-this-week-as-middle-east-tanker-attacks-renew-supply-concerns-wti-closes-at-81-25-brent-at-90-01/",
+   "date": "2026-12-18"
   },
   {
-   "title": "Oil holds near four-month low as Hormuz flows remain resilient (Bloomberg via Energy Connects)",
-   "url": "https://www.energyconnects.com/news/oil/2026/december/oil-holds-near-four-month-low-as-hormuz-flows-remain-resilient/",
-   "date": "2026-12-16"
+   "title": "Oil Posts Biggest Weekly Gain in Two Months (Bloomberg via Rigzone)",
+   "url": "https://www.rigzone.com/news/wire/oil_posts_biggest_weekly_gain_in_two_months-18-dec-2026-185357-article/",
+   "date": "2026-12-18"
   },
   {
-   "title": "AAA gas prices: national regular $3.3662 on 12/17 (yesterday $3.3793, week ago $3.4631)",
-   "url": "https://gasprices.aaa.com/?googsrc=ai-uk",
-   "date": "2026-12-17"
-  },
-  {
-   "title": "US gas prices fall to $3.38, lowest since early March (Gulf Coast refiners above 100% capacity per GasBuddy)",
-   "url": "https://stockanalysis.com/news/us-gas-prices-lowest-since-march-2026/",
-   "date": "2026-12-16"
+   "title": "Gasoline Prices Down for 12th Straight Week (national regular $3.39 Dec 14)",
+   "url": "https://www.advisorperspectives.com/dshort/updates/2026/12/15/gasoline-prices-down-for-12th-straight-week",
+   "date": "2026-12-15"
   }
  ],
- "made_utc": "2026-12-18T11:13:58+00:00"
+ "made_utc": "2026-12-19T11:18:54+00:00"
 }
