@@ -23,3 +23,4 @@ graded results support it. Keep each line to one sentence with the numbers. Neve
 - 2026-11-30 Research picks: picks whose stated edge leaned on a Polymarket price gap went 2-5 (-$9.57); a cross-market price gap alone is not a reason, so require an independent injury or model edge too.
 - 2026-12-03 Research picks: across all sports, picks entered under 40c are 2-6 (-$2.42) while 40-59c picks are 12-4 (+$35.74); treat any sub-40c pick as needing a model gap of 6%+ and an independent injury or goalie edge.
 - 2026-12-06 Research picks: favorites entered at 60c or more are 5-1 (+$9.05) but earn far less per bet than 40-59c picks (13-4; +$39.96), so a heavy favorite is not by itself a reason to log a pick.
+- 2026-12-19 Research picks: NHL picks built on a starting-goalie save-percentage gap are 7-1 (+$24.80); keep requiring both starters confirmed before logging one.
