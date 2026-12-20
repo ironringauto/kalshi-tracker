@@ -1,22 +1,22 @@
 {
- "News Desk": {
-  "time_utc": "2026-12-20T11:19:25+00:00",
-  "logged": 0,
-  "note": "No idea cleared the 12c gap + 3-day rule; Hormuz tanker news bears on Brent weekly but it settles Dec 24 (>3 days) and the Kalshi reference is unclear"
- },
- "News Pulse": {
-  "time_utc": "2026-12-20T05:38:01+00:00",
-  "logged": 0,
-  "note": "Sat night: no market-settling news in last 3h (Vance AmericaFest, Israel protests, Australia cyber); nothing logged"
- },
- "Gas Risk Scan": {
-  "time_utc": "2026-12-20T11:19:25+00:00",
-  "logged": 0,
-  "note": "National med: RBOB +14c over 3 sessions, Brent $90, new Iran tanker claims Dec 19; no state-specific driver"
- },
- "Research Picks": {
-  "time_utc": "2026-12-19T22:54:05+00:00",
-  "logged": 2,
-  "note": "NHL goalie-gap picks: Dallas at WPG; LA Kings at CBJ; skipped TTU-Miami (Castellanos eligibility unresolved)"
- }
+  "News Desk": {
+    "time_utc": "2026-12-20T11:19:25+00:00",
+    "logged": 0,
+    "note": "No idea cleared the 12c gap + 3-day rule; Hormuz tanker news bears on Brent weekly but it settles Dec 24 (>3 days) and the Kalshi reference is unclear"
+  },
+  "News Pulse": {
+    "time_utc": "2026-12-20T14:37:49+00:00",
+    "logged": 0,
+    "note": "Quiet Sunday overnight; holiday ceasefire/Cuba news is old and no catalog market; crypto movers already reacted"
+  },
+  "Gas Risk Scan": {
+    "time_utc": "2026-12-20T11:19:25+00:00",
+    "logged": 0,
+    "note": "National med: RBOB +14c over 3 sessions, Brent $90, new Iran tanker claims Dec 19; no state-specific driver"
+  },
+  "Research Picks": {
+    "time_utc": "2026-12-19T22:54:05+00:00",
+    "logged": 2,
+    "note": "NHL goalie-gap picks: Dallas at WPG; LA Kings at CBJ; skipped TTU-Miami (Castellanos eligibility unresolved)"
+  }
 }
