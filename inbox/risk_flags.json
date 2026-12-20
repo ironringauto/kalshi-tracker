@@ -1,24 +1,24 @@
 {
- "date": "2026-12-19",
+ "date": "2026-12-20",
  "national_risk": "med",
- "national_reason": "Crude posted its biggest weekly gain in two months (WTI $81.25 +5.3% wk; Brent $90.02 +6.2% wk; Dec 18 close) on Iran's escalating tanker attacks plus an EIA crude draw, and NYMEX RBOB is up ~14c/gal over 3 sessions to $2.45 (data.json wholesale); retail was still falling as of Dec 17 so an uptick is possible but a 2c+ national jump within 2 days is not the base case",
+ "national_reason": "Upward pressure building: NYMEX RBOB up ~14c/gal over 3 sessions to $2.45 (Dec 18) and Brent $90.02 / WTI $81.25 after 5%+ weekly gains; on Sat Dec 19 Iran's IRGC claimed four more tankers on fire in Hormuz with transits down to 2-3 ships/day and the Houthis threatened Saudi ports, so crude may open higher Sunday night; retail was still falling through mid-Dec, so a 2c+ national jump within 2 days is possible but not the base case",
  "states": {},
  "sources": [
   {
-   "title": "Oil Prices Rebound More Than 5% This Week as Middle East Tanker Attacks Renew Supply Concerns - WTI Closes at $81.25, Brent at $90.01",
-   "url": "https://energynow.com/2026/12/oil-prices-rebound-more-than-5-this-week-as-middle-east-tanker-attacks-renew-supply-concerns-wti-closes-at-81-25-brent-at-90-01/",
-   "date": "2026-12-18"
+   "title": "Iran reports four oil tankers on fire in the Strait of Hormuz - putting $90 oil back in focus for Monday (Stockcircle)",
+   "url": "https://stockcircle.com/feed/iran-reports-four-oil-tankers-on-fire-in-the-strait-of-hormuz-putting-90-oil-86472948",
+   "date": "2026-12-19"
   },
   {
-   "title": "Oil Posts Biggest Weekly Gain in Two Months (Bloomberg via Rigzone)",
-   "url": "https://www.rigzone.com/news/wire/oil_posts_biggest_weekly_gain_in_two_months-18-dec-2026-185357-article/",
-   "date": "2026-12-18"
+   "title": "Yemen's Houthis threaten Saudi ports after Ras Isa operation (Irish Times / Reuters)",
+   "url": "https://www.irishtimes.com/world/middle-east/2026/12/19/yemens-houthis-threaten-saudi-ports-after-ras-isa-operation/",
+   "date": "2026-12-19"
   },
   {
-   "title": "Gasoline Prices Down for 12th Straight Week (national regular $3.39 Dec 14)",
-   "url": "https://www.advisorperspectives.com/dshort/updates/2026/12/15/gasoline-prices-down-for-12th-straight-week",
-   "date": "2026-12-15"
+   "title": "Iran Hits 8 Tankers in a Day as Oil Jumps 5% and Shipping Grinds to Halt (IBTimes)",
+   "url": "https://www.ibtimes.com.au/tanker-attacks-surge-strait-hormuz-shipping-disrupted-1880880",
+   "date": "2026-12-18"
   }
  ],
- "made_utc": "2026-12-19T11:18:54+00:00"
+ "made_utc": "2026-12-20T11:19:19+00:00"
 }
