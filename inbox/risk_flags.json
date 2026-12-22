@@ -1,19 +1,24 @@
 {
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "national_risk": "med",
- "national_reason": "RBOB is flat today at $2.45 but up ~11c/gal over 5 sessions after Brent's 6.2% weekly gain (Brent ~$90 on Hormuz and Jazan attacks); AAA is still slipping but barely ($3.3424 Dec 20 to $3.3403 Dec 21) so the decline may be ending; a 2c+ national rise within 2 days is possible but not the base case",
+ "national_reason": "RBOB $2.49 is up ~18c/gal over 5 sessions (+2.3c on the last session) as Brent holds ~$90 after a 6.2% weekly gain on Hormuz tanker strikes and the Dec 21 Jazan port attack; AAA was still edging down through Dec 21 so a 2c+ national rise within 2 days is possible but not the base case",
  "states": {},
  "sources": [
   {
-   "title": "Oil price today: Brent retreats below $90 as Middle East shipping risks mount (Invezz)",
+   "title": "Oil price today: Brent tops $90 as Hormuz strikes and Jazan attack raise shipping risks (Invezz)",
    "url": "https://invezz.com/news/2026/12/21/oil-price-today-brent-tops-90-hormuz-strikes-jazan-attack/",
    "date": "2026-12-21"
   },
   {
-   "title": "AAA Fuel Prices: national average $3.3403 as of 12/21/26",
-   "url": "https://gasprices.aaa.com/2026/12/",
+   "title": "Brent crude climbs above $90 early Monday as ships and a Saudi port come under attack (Boston Report)",
+   "url": "https://thebostonreport.com/2026/12/21/brent-crude-climbs-above-90-early-monday-as-ships-and-a-saudi-port-come-under-attack/",
    "date": "2026-12-21"
+  },
+  {
+   "title": "NYMEX RBOB gasoline futures close $2.4933, 5-session change +$0.1826 (data.json wholesale, Yahoo RB=F)",
+   "url": "https://finance.yahoo.com/quote/RB=F/",
+   "date": "2026-12-22"
   }
  ],
- "made_utc": "2026-12-21T11:14:53+00:00"
+ "made_utc": "2026-12-22T11:13:32+00:00"
 }
