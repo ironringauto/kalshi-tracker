@@ -1,22 +1,22 @@
 {
- "News Desk": {
-  "time_utc": "2026-12-22T11:13:38+00:00",
-  "logged": 0,
-  "note": "No ideas: earliest catalog close is Dec 26 (outside 3-day rule) and no fresh news showed a 12c+ gap; overnight headlines (Match Act; prediction-market bill) map to no catalog market"
- },
- "News Pulse": {
-  "time_utc": "2026-12-22T05:38:03+00:00",
-  "logged": 0,
-  "note": "10 PM run: winter storm outages, chip export bill, Boebert exit already public; nothing clears 12c gap"
- },
- "Gas Risk Scan": {
-  "time_utc": "2026-12-22T11:13:38+00:00",
-  "logged": 0,
-  "note": "National med: RBOB +18c over 5 sessions with Brent ~$90 on Hormuz/Jazan attacks; AAA still edging down; no state flags"
- },
- "Research Picks": {
-  "time_utc": "2026-12-21T22:52:48+00:00",
-  "logged": 0,
-  "note": "No picks: all NHL starters unconfirmed (DFO 0 of 10); model prices matched market (UTA 72 vs 74c; WSH; CAR); KC -650 MNF no edge"
- }
+  "News Desk": {
+    "time_utc": "2026-12-22T11:13:38+00:00",
+    "logged": 0,
+    "note": "No ideas: earliest catalog close is Dec 26 (outside 3-day rule) and no fresh news showed a 12c+ gap; overnight headlines (Match Act; prediction-market bill) map to no catalog market"
+  },
+  "News Pulse": {
+    "time_utc": "2026-12-22T14:37:54+00:00",
+    "logged": 0,
+    "note": "Overnight: Match Act AI-chip export curbs, Israel PM-Trump meeting, Xbox outage; no unmoved catalog market with 12c+ gap"
+  },
+  "Gas Risk Scan": {
+    "time_utc": "2026-12-22T11:13:38+00:00",
+    "logged": 0,
+    "note": "National med: RBOB +18c over 5 sessions with Brent ~$90 on Hormuz/Jazan attacks; AAA still edging down; no state flags"
+  },
+  "Research Picks": {
+    "time_utc": "2026-12-21T22:52:48+00:00",
+    "logged": 0,
+    "note": "No picks: all NHL starters unconfirmed (DFO 0 of 10); model prices matched market (UTA 72 vs 74c; WSH; CAR); KC -650 MNF no edge"
+  }
 }
