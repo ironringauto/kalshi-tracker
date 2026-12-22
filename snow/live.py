@@ -401,10 +401,17 @@ def x_posts(handle):
 
 def x_posts_embed(handle):
     """Fallback: the public embed timeline (used when X changes its profile page)."""
+    u = f"https://syndication.twitter.com/srv/timeline-profile/screen-name/{handle}"
     try:
-        h = http(f"https://syndication.twitter.com/srv/timeline-profile/screen-name/{handle}", timeout=25)
+        h = http(u, timeout=25)
     except Exception:
-        return []
+        # X rate-limits Python's HTTP client separately (429); curl usually still gets through
+        try:
+            import subprocess
+            h = subprocess.run(["curl", "-s", "--compressed", "-m", "25", "-A", UA, u],
+                               capture_output=True, text=True, timeout=30).stdout
+        except Exception:
+            return []
     m = re.search(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>', h, re.S)
     if not m:
         return []
