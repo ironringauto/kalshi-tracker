@@ -247,6 +247,8 @@ def scorecard(log_path, days=30):
     tot = defaultdict(list)   # source -> [(fc5, obs5)]
     seen = set()
     for r in rows:
+        if r["source"] == "opensnow":  # no longer collected (terms bar scraping)
+            continue
         iss = r["issued_utc"][:10]
         key = (r["resort"], r["source"], r["kind"], r["target"], iss)
         if key in seen:

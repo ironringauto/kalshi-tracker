@@ -686,9 +686,6 @@ def render_others(r):
     o = r.get("outside") or {}
     dates = [d["date"] for d in r["days"][:5]]
     items = [("Ours", r["total5"], None)]
-    os_ = o.get("opensnow")
-    if os_ and os_.get("d1_5") is not None:
-        items.append(("OpenSnow", float(os_["d1_5"]), f'{os_.get("d1_5_lo")}–{os_.get("d1_5_hi")}"' if os_.get("d1_5_lo") is not None else None))
     sf = o.get("snowfc")
     if sf and any(d in sf for d in dates):
         items.append(("Snow-Forecast", round(sum(sf.get(d, 0) for d in dates), 1), None))
@@ -738,7 +735,7 @@ def render_accuracy(data):
         for src, v in sorted((tbl or {}).items(), key=lambda kv: (kv[1] or {}).get("avg_miss_in", 99)):
             if not v:
                 continue
-            nm = {"ours": "Our tracker", "nws": "NWS", "snowforecast": "Snow-Forecast", "opensnow": "OpenSnow"}.get(src, src)
+            nm = {"ours": "Our tracker", "nws": "NWS", "snowforecast": "Snow-Forecast"}.get(src, src)
             out += (f"<tr><th>{nm}</th><td>{v['n']}</td><td>{v['avg_miss_in']}\"</td>"
                     f"<td>{'' if v['total_ratio'] is None else str(round(v['total_ratio'] * 100)) + '%'}</td>"
                     f"<td>{'' if v['storm_ratio'] is None else str(round(v['storm_ratio'] * 100)) + '% (' + str(v['storm_days']) + ')'}</td></tr>")
@@ -750,7 +747,7 @@ def render_accuracy(data):
                    + (f'<tr><td colspan="5" class="sub2">Next-day snowfall</td></tr>{nd}' if nd else "")
                    + (f'<tr><td colspan="5" class="sub2">5-day totals</td></tr>{fd}' if fd else "") + "</table>")
     else:
-        outside = ('<p class="mut">Logging OpenSnow, Snow-Forecast, NWS and our own forecasts every evening since Dec 2, 2026. '
+        outside = ('<p class="mut">Logging Snow-Forecast, NWS and our own forecasts every evening since Dec 2, 2026. '
                    'Once those days have passed, each one is scored against measured snow (NOAA observers at Alta and Silver Lake '
                    'Brighton, SNOTEL elsewhere) and the head-to-head table appears here.</p>')
     win = w.get("window") or ["", ""]
