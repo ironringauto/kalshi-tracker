@@ -476,8 +476,9 @@ def provo_outlook(members, now_utc):
             "precip_in": round(pr, 2)}
 
 
-def alerts_and_call(resorts, now_denver):
+def alerts_and_call(resorts, now_denver, longrange=None):
     alerts = []
+    ens = {d["date"]: d for d in (((longrange or {}).get("regions") or {}).get("UT") or {}).get("days", [])}
     home = [r for r in resorts if r["region"] == "UT"]
     pw = sorted(((r["days"][0], r["name"]) for r in home if r["days"][0]["ovn"] >= 6), key=lambda x: -x[0]["ovn"])
     if pw:
@@ -499,10 +500,15 @@ def alerts_and_call(resorts, now_denver):
             alerts.append({"level": "storm" if reg == "UT" else "away",
                            "text": f"Storm building in {REGION_NAMES[reg]} by {d['label']} (48-hr totals, "
                                    f"{d['conf']} confidence): {top}"})
-    early = [(d, r["name"]) for r in home for d in r["days"][6:] if d["nws_ovn"] is None and d["ovn"] >= 10]
+    # Past the NWS range a big number can come from one model run. Keep the early look only when a second model
+    # agrees or a fair share of NOAA's 31 ensemble runs (longrange.py) also show a bigger storm that day.
+    early = [(d, r["name"]) for r in home for d in r["days"][6:] if d["nws_ovn"] is None and d["ovn"] >= 10
+             and (len(d["sources"]) >= 2 or not ens or (d["date"] in ens and ens[d["date"]]["p_big"] >= 30))]
     if early:
         d, n = max(early, key=lambda x: x[0]["ovn"])
-        alerts.append({"level": "early", "text": f'Early look: models show ~{d["ovn"]:.0f}" at {n} by {d["label"]} (past the NWS range, will change)'})
+        e = ens.get(d["date"])
+        back = f'; {e["p_snow"]}% of NOAA\'s {e["n"]} ensemble runs show snow that day, {e["p_big"]}% a bigger storm' if e else ""
+        alerts.append({"level": "early", "text": f'Early look: models show ~{d["ovn"]:.0f}" at {n} by {d["label"]} (past the NWS range, will change{back})'})
     call = "No standout powder morning in Utah this week."
     if home:
         best = max(((r, d) for r in home for d in r["days"] if d["nws_ovn"] is not None or d is r["days"][0]), key=lambda x: x[1]["score"])
@@ -594,6 +600,31 @@ def render_chart(rs):
         o.append(f'<text x="{W - R + 8}" y="{y + 4:.0f}" class="el" style="fill:{c}">{esc(name)} {val:.0f}"</text>')
     o.append("</svg>")
     return "".join(o)
+
+
+def render_longrange(reg, lr):
+    """Days 8-15 for one region: share of NOAA ensemble runs with snow each day (odds, not inches)."""
+    R = ((lr or {}).get("regions") or {}).get(reg)
+    if not R or not R.get("days"):
+        return ""
+    cells = []
+    for d in R["days"]:
+        ps, pb = d["p_snow"], d["p_big"]
+        tip = (f'{d["label"]}: {ps}% of {d["n"]} model runs show snow, {pb}% a bigger storm (roughly 6 in or more)'
+               + (f'; {d["p_warm"]}% of the wet runs are warm enough for rain at mid-mountain' if d["p_warm"] >= 25 else ""))
+        cls = "hi" if ps >= 60 else "md" if ps >= 35 else "lo"
+        cells.append(f'<div class="lrc {cls}" title="{esc(tip)}"><div class="lrp">{ps}%</div>'
+                     f'<div class="lrt"><div class="lrf" style="height:{max(ps, 3)}%"><i style="height:{round(100 * pb / ps) if ps else 0}%"></i></div></div>'
+                     f'<div class="lrb">{f"big {pb}%" if pb >= 10 else "&nbsp;"}</div><div class="dl">{d["dow"][:2]}<br>{d["dnum"]}</div></div>')
+    a, b = R["days"][0], R["days"][-1]
+    cpc = f'<div class="lrn">{esc(R["cpc_text"])}</div>' if R.get("cpc_text") else ""
+    return (f'<div class="lr"><div class="lrh"><b>Long range: {esc(a["label"])} to {esc(b["label"])}</b>'
+            f'<span class="mut">chance of snow each day, not inches</span></div>'
+            f'<div class="lrs" style="grid-template-columns:repeat({len(cells)},1fr)">{"".join(cells)}</div>'
+            f'<div class="lrsum">{esc(R["summary"])}</div>{cpc}'
+            f'<div class="lrn mut">Each bar is the share of NOAA\'s {lr.get("members", 31)} ensemble model runs that bring snow that day; '
+            f'the dark part is the share with a bigger storm (roughly 6" or more). This far out it can tell a stormy stretch '
+            f'from a quiet one, but not the exact day or amount.</div></div>')
 
 
 def render_card(r, scale):
@@ -928,6 +959,7 @@ def render(data, tzs=None):
         secs.append(f'<details class="reg" id="reg-{reg}" open><summary><span class="rt">{REGION_NAMES[reg]}</span>'
                     f'<span class="rs">{len(rs)} resorts · most snow next 5 days: {esc(top["name"])} ~{top["total5"]:.0f}"</span></summary>'
                     f'{cyn}<div class="chartbox"><div class="ct">Projected snow piling up, inches by each morning (overnight + daytime)</div>{render_chart(rs)}</div>'
+                    f'{render_longrange(reg, data.get("longrange"))}'
                     f'<div class="grid">{"".join(render_card(r, scale) for r in rs)}</div></details>')
     opts = "".join(f'<optgroup label="{REGION_NAMES[reg]}">' + "".join(
         f'<option value="{r["id"]}">{esc(r["name"])}</option>' for r in sorted([r for r in data["resorts"] if r["region"] == reg], key=lambda r: r["name"]))
@@ -1031,7 +1063,14 @@ def main():
         log("FATAL: no forecast data from any source")
         print(json.dumps({"fatal": True, "warnings": LOG}, indent=1))
         sys.exit(2)
-    alerts, call, sunday = alerts_and_call(resorts, now.astimezone(ZoneInfo("America/Denver")))
+    longrange = None
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import longrange as longrange_mod
+        longrange = longrange_mod.build(RESORTS, now, log=log)
+    except Exception as e:
+        log(f"Long-range outlook: {e}")
+    alerts, call, sunday = alerts_and_call(resorts, now.astimezone(ZoneInfo("America/Denver")), longrange)
     fetch_nws_alerts(resorts)
     for r in resorts:
         r["hourly"] = nws_hourly(members.get(r["id"], {}).get("NWS"), tzs.get(r["id"], REGION_TZ[r["region"]]), now)
@@ -1081,7 +1120,7 @@ def main():
             "provo": provo_outlook(members, now), "resorts": resorts, "afd_slc": afd,
             "sources_ok": srcs, "nws_ok": sum(1 for r in resorts if "NWS" in r["sources"]),
             "snotel_ok": len(snotel), "warnings": LOG, "radar": radar_meta, "tzs": tzs, "live_asof": live_asof, "live_health": live_health, "lifts_health": lifts_health,
-            "outside": outside_data, "outside_health": outside_health, "weights": load_weights()}
+            "outside": outside_data, "outside_health": outside_health, "weights": load_weights(), "longrange": longrange}
     logp = os.path.join(here, "verify", "forecast_log.csv")
     if "--log-forecasts" in sys.argv:
         try:
@@ -1135,6 +1174,7 @@ header h1{margin:0;font-size:21px}
 .city:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#fff;margin-right:4px;vertical-align:1px;box-shadow:0 0 2px #000}
 .attr{font-size:10.5px;color:var(--mut);text-align:right;margin-top:4px}
 .wxcv{opacity:.8}
+.leaflet-tile-pane{filter:brightness(.78) saturate(.72)}
 .rm{fill:#fff;stroke:#14202e;stroke-width:2}
 .leaflet-tooltip.rlab{background:rgba(20,32,46,.82);color:#fff;border:none;box-shadow:none;font-size:12px;font-weight:600;padding:2px 6px;border-radius:6px}
 .leaflet-tooltip.rlab:before{display:none}
@@ -1152,7 +1192,9 @@ header h1{margin:0;font-size:21px}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .links a{padding:7px 11px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);text-decoration:none;font-size:13.5px}
 .links a.primary{background:var(--s2);border-color:var(--s2);color:#fff;font-weight:600}
-.mnote{font-size:12px;color:var(--mut);margin-top:8px}
+.mnote{font-size:12px;color:var(--mut);margin-top:6px}
+.mhelp{margin-top:8px}.mhelp>summary,.key>summary{cursor:pointer;font-size:12.5px;color:var(--s2);font-weight:600}
+.key>summary b{color:var(--s2)}.keyb{margin-top:6px}
 .key{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13px;color:var(--mut);margin-top:16px}
 .key b{color:var(--ink)}
 details.reg{margin-top:18px}
@@ -1170,6 +1212,16 @@ details.reg:not([open])>summary::before{content:"▸"}
 .chart .ln{fill:none;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
 .chart .el{font-size:12px;font-weight:700}
 .chart .farbg{fill:var(--line);opacity:.45}
+.lr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.lrh{display:flex;justify-content:space-between;align-items:baseline;gap:4px 10px;flex-wrap:wrap;font-size:13.5px;margin-bottom:8px}.lrh .mut{font-size:12px}
+.lrs{display:grid;gap:4px;max-width:640px}
+.lrc{text-align:center;font-size:10.5px}
+.lrp{font-weight:700;font-size:12.5px}.lrc.lo .lrp{color:var(--mut);font-weight:600}
+.lrt{height:54px;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(var(--line),var(--line)) bottom/100% 1px no-repeat}
+.lrf{width:70%;border-radius:4px 4px 0 0;background:var(--s1);display:flex;align-items:flex-end;overflow:hidden}.lrf i{display:block;width:100%;background:var(--s3)}
+.lrc.lo .lrf{background:var(--s0)}.lrc.lo .lrf i{background:var(--s2)}
+.lrb{color:var(--mut);font-size:10px;white-space:nowrap}
+.lrsum{font-size:13.5px;margin-top:8px}.lrn{font-size:12px;margin-top:4px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;scroll-margin-top:64px}
 .grid{align-items:start}.grid>.card{min-width:0;max-width:100%}details.card>.cb{min-width:0;overflow:hidden}
@@ -1425,12 +1477,12 @@ details.trip[open]>summary::before{content:"▾ "}
   </div>
   <div class="chips" id="chips"></div>
   <div class="legend" id="legend"></div>
-  <div class="mnote" id="mnote">Pinch or use + and − to zoom (on a computer, click the map once to zoom with the scroll wheel), drag to move, tap anywhere for that spot's forecast. White dots are your resorts; their numbers are projected snow from now until the time shown, the same blended forecast as the cards below.</div>
+  <details class="mhelp"><summary>How to use the map</summary><div class="mnote" id="mnote">Pinch or use + and − to zoom (on a computer, click the map once to zoom with the scroll wheel), drag to move, tap anywhere for that spot's forecast. White dots are your resorts; their numbers are projected snow from now until the time shown, the same blended forecast as the cards below. Zoomed out, the Pacific and Canada use a coarser global model so you can see storms coming; zoomed in, only the sharp U.S. models are shown.</div></details>
   <div class="links"><a class="primary" href="https://www.windy.com/-Weather-radar-radar?radar,41.0,-112.0,5">Live radar right now</a><a href="https://radar.weather.gov/station/kmtx/standard">Salt Lake radar</a></div>
   <div class="attr">Imagery: NASA EOSDIS GIBS (Blue Marble), USGS The National Map. Weather: NOAA HRRR (0-2 days), National Blend of Models (2-10 days), GFS outside the U.S.</div>
 </div>
 
-<div class="key"><b>What the score means:</b> the number in each card's corner rates that resort's best powder morning in the window, 0 to 10. It is mostly overnight snow before first chair (about 3" = 3.5, 6" = 6, 10" = 7.6, 15" = 9), minus points when the forecasts disagree, gusts top 35 mph (lift holds), temps run above freezing (heavy snow), or it lands on a Utah weekend (crowds). 6+ is a go day, 3.5 to 6 is good, under 3.5 is a refresh. Tap a resort to open its full report (lifts, trail map, cams, roads, hourly); tap again to fold it. Tap a region name to hide or show it.</div>
+<details class="key"><summary><b>What the score means</b> and how to read the cards</summary><div class="keyb">The number in each card's corner rates that resort's best powder morning in the window, 0 to 10. It is mostly overnight snow before first chair (about 3" = 3.5, 6" = 6, 10" = 7.6, 15" = 9), minus points when the forecasts disagree, gusts top 35 mph (lift holds), temps run above freezing (heavy snow), or it lands on a Utah weekend (crowds). 6+ is a go day, 3.5 to 6 is good, under 3.5 is a refresh. Tap a resort to open its full report (lifts, trail map, cams, roads, hourly); tap again to fold it. Tap a region name to hide or show it.</div></details>
 {{sections}}
 
 {{accuracy}}
@@ -1447,7 +1499,7 @@ details.trip[open]>summary::before{content:"▾ "}
 </div>
 
 <div class="foot">
-<p><b>How to read it.</b> The map's weather colors come from NOAA models: the HRRR model (3 km grid) for the next 48 hours, the same model behind most weather apps' future radar; then the National Blend of Models (2.5 km grid, the starting point for NWS forecasts) out to 10 days in 6-hour steps; and the GFS model (about 25 km, smoothed) only over the ocean, Canada and Mexico. "Future radar" shows what is expected to be falling at each time; "Snow total" shows snow piled up from now to that time. The resort numbers on the map, the charts and the cards use the official NWS snowfall forecast averaged with the median of independent weather models. Faded, striped bars and shaded chart areas are past the NWS range (about 7 days) and come from models alone. Sources this run: {{models}}. Snow on the ground comes from the nearest SNOTEL station (measured, not resort-reported). Cam photos, road status, X posts and avalanche ratings are grabbed from the resorts, state transportation departments, X and avalanche.org at each update (5:39 AM, 11:39 AM and 5:39 PM Mountain), because this page cannot play other sites live; tap "Live video" for a stream.</p>
+<p><b>How to read it.</b> The map's weather colors come from NOAA models: the HRRR model for the next 48 hours, hour by hour at its full 3 km detail (the same model behind most weather apps' future radar); then the National Blend of Models (2.5 km grid, the starting point for NWS forecasts) out to 10 days in 6-hour steps; and the GFS model (about 25 km, smoothed) only over the ocean, Canada and Mexico. "Future radar" shows what is expected to be falling at each time; "Snow total" shows snow piled up from now to that time. The resort numbers on the map, the charts and the cards use the official NWS snowfall forecast averaged with the median of independent weather models. Faded, striped bars and shaded chart areas are past the NWS range (about 7 days) and come from models alone. The long-range strip in each region (days 8 to 15) does not give inches at all: it counts how many of the 31 runs of NOAA's GEFS ensemble bring snow each day, next to the official NOAA 8-14 day outlook, because that far out only the odds of a stormy stretch can be forecast. Sources this run: {{models}}. Snow on the ground comes from the nearest SNOTEL station (measured, not resort-reported). Cam photos, road status, X posts and avalanche ratings are grabbed from the resorts, state transportation departments, X and avalanche.org at each full update (about 5:39 AM and 5:39 PM Mountain; lifts and the canyon drive also refresh at 9:39, 11:39 and 1:39), because this page cannot play other sites live; tap "Live video" for a stream.</p>
 {{health}}
 {{warn}}
 </div>
@@ -1525,7 +1577,7 @@ details.trip[open]>summary::before{content:"▾ "}
     o.m.setTooltipContent(txt+" "+Math.round(cumAt(r,t))+'"');if(!o.m.isTooltipOpen())o.m.openTooltip()})}
   map.on("zoomend",labels);
   // ---- palettes ----
-  var RAIN=["#9be89b","#6fd66f","#3fbd3f","#1f9a1f","#e8e000","#f5a300","#f05a00","#cc0000"],SNOW=["#cfe8ff","#a8d4ff","#7ab8ff","#4d94ff","#2f66eb","#3b35d0","#7330d0","#a82bd0"],MIX=["#ffd6ea","#ffb8dc","#ff94c9","#ff6fb5","#f2479f","#d6267f","#b3125f","#8c0046"];
+  var RAIN=["#8ee58e","#55d055","#2bb42b","#138f13","#f2e600","#f7a600","#f25c00","#d00000"],SNOW=["#bfe2ff","#93c9ff","#64abff","#3c8af7","#2a62e6","#3a3fd6","#6c30d4","#a62bd3"],MIX=["#ffcfe6","#ffaed7","#ff8cc5","#ff69b1","#f2459d","#d6267f","#b3125f","#8c0046"];
   var SB=[0.5,1,2,3,4,6,8,12,18,24,30,36,48],SC=["#bdd7e7","#6baed6","#3182bd","#08519c","#082694","#ffff96","#ffc400","#ff8700","#db1400","#9e0000","#690000","#ccccff","#9f8cd8"];
   function hex(h,a){return[parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16),a]}
   var PAL={1:RAIN.map(function(h){return hex(h,0)}),2:SNOW.map(function(h){return hex(h,0)}),3:MIX.map(function(h){return hex(h,0)})};
@@ -1534,12 +1586,12 @@ details.trip[open]>summary::before{content:"▾ "}
   // ---- model grids ----
   function sprite(src){return new Promise(function(res){var im=new Image();im.onload=function(){try{var c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;var x=c.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0);var d=x.getImageData(0,0,c.width,c.height).data,o=new Uint8Array(d.length/4);for(var i=0;i<o.length;i++)o[i]=d[i*4];res(o)}catch(e){res(null)}};im.onerror=function(){res(null)};im.src=src})}
   function meta(m){return{m:m,dlat:(m.north-m.south)/(m.ny-1),dlon:(m.east-m.west)/(m.nx-1),chunks:[],per:m.chunks?m.chunks[0].n:1e9}}
-  var G=R?meta(R):null,HDs=H&&H.parts?H.parts.map(function(p){var d=meta(p);d.isH=true;return d}):[],HD=HDs.length?HDs[0]:null;
-  var NDs=NB?NB.parts.map(function(p){var d=meta(p);d.isH=true;d.L={};d.perL={};Object.keys(p.layers).forEach(function(k){d.L[k]=[];d.perL[k]=p.layers[k].length?p.layers[k][0].n:1e9});return d}):[],NOK=false;
+  var G=R?meta(R):null,HDs=H&&H.parts?H.parts.map(function(p){var d=meta(p);d.isH=true;d.fine=H.levels>8;return d}):[],HD=HDs.length?HDs[0]:null;
+  var NDs=NB?NB.parts.map(function(p){var d=meta(p);d.isH=true;d.L={};d.perL={};d.got={};Object.keys(p.layers).forEach(function(k){d.L[k]=[];d.got[k]=0;d.perL[k]=p.layers[k].length?p.layers[k][0].n:1e9});return d}):[],NOK={radar:false,snow:false};
   function getv(ds,f,layer){if(f<0)return null;if(ds.L){var A=ds.L[layer],per=ds.perL[layer];if(!A)return null;var c=Math.floor(f/per),a=A[c];return a?{a:a,base:(f-c*per)*ds.m.ny*ds.m.nx}:null}
     if(ds.isH){var c=Math.floor(f/ds.per),a=ds.chunks[c];return a?{a:a,base:(f-c*ds.per)*ds.m.ny*ds.m.nx}:null}
     var a=layer=="snow"?ds.snow:ds.radar;return a?{a:a,base:f*ds.m.ny*ds.m.nx}:null}
-  var OUT=[0,0,0,0];
+  var OUT=[0,0,0,0],CS=[0,0,0,0],WW=[0,0,0,0];
   // cubic B-spline sampling for the coarse GFS grid: smooth shapes instead of 25 km squares
   function bw(t){var t2=t*t,t3=t2*t;return[(1-3*t+3*t2-t3)/6,(4-6*t2+3*t3)/6,(1+3*t+3*t2-3*t3)/6,t3/6]}
   function sampC(ds,gv,layer,lat,lon){var m=ds.m,sx=(lon-m.west)/ds.dlon,sy=(m.north-lat)/ds.dlat;if(sx<-.5||sy<-.5||sx>m.nx-.5||sy>m.ny-.5)return null;
@@ -1549,24 +1601,41 @@ details.trip[open]>summary::before{content:"▾ "}
     if(layer!="radar")return Math.round(acc);
     if(acc<0.6)return 0;var k=kw[2]>=kw[1]&&kw[2]>=kw[3]?2:kw[3]>kw[1]?3:1,pk=PAL[k],li=Math.max(0,Math.min(7,acc-1)),i0=Math.floor(li),i1=Math.min(7,i0+1),f=li-i0;
     OUT[0]=pk[i0][0]*(1-f)+pk[i1][0]*f;OUT[1]=pk[i0][1]*(1-f)+pk[i1][1]*f;OUT[2]=pk[i0][2]*(1-f)+pk[i1][2]*f;OUT[3]=Math.min(235,Math.max(0,(acc-0.6)*240));return -1}
-  function samp(ds,gv,layer,lat,lon){if(!ds.isH)return sampC(ds,gv,layer,lat,lon);var m=ds.m,sx=(lon-m.west)/ds.dlon,sy=(m.north-lat)/ds.dlat;if(sx<-.5||sy<-.5||sx>m.nx-.5||sy>m.ny-.5)return null;
+  // Sharp grids (HRRR, National Blend), radar layer: smooth cubic sampling so shapes have clean curved edges instead of
+  // grid-cell corners, then a crisp cutoff. Dry areas exit after 16 reads.
+  var V16=new Uint8Array(16),WX=[0,0,0,0],WY=[0,0,0,0],KW=[0,0,0,0];
+  function sampF(ds,gv,lat,lon){var m=ds.m,sx=(lon-m.west)/ds.dlon,sy=(m.north-lat)/ds.dlat;if(sx<-.5||sy<-.5||sx>m.nx-.5||sy>m.ny-.5)return null;
+    var nx=m.nx,ny=m.ny,ix=Math.floor(sx),iy=Math.floor(sy),D=gv.a,b=gv.base,mx=nx-1,my=ny-1;
+    var xa=ix-1<0?0:ix-1>mx?mx:ix-1,xb=ix<0?0:ix>mx?mx:ix,xc=ix+1<0?0:ix+1>mx?mx:ix+1,xd=ix+2<0?0:ix+2>mx?mx:ix+2,any=0,k=0;
+    for(var j=-1;j<3;j++){var yy=iy+j,o=b+(yy<0?0:yy>my?my:yy)*nx,v;
+      v=D[o+xa];if(v==255)v=0;V16[k++]=v;any|=v;v=D[o+xb];if(v==255){if(j==0||j==1)return null;v=0}V16[k++]=v;any|=v;
+      v=D[o+xc];if(v==255){if(j==0||j==1)return null;v=0}V16[k++]=v;any|=v;v=D[o+xd];if(v==255)v=0;V16[k++]=v;any|=v}
+    if(!(any&15))return 0;
+    var t=sx-ix,t2=t*t,t3=t2*t;WX[0]=(1-3*t+3*t2-t3)/6;WX[1]=(4-6*t2+3*t3)/6;WX[2]=(1+3*t+3*t2-3*t3)/6;WX[3]=t3/6;
+    t=sy-iy;t2=t*t;t3=t2*t;WY[0]=(1-3*t+3*t2-t3)/6;WY[1]=(4-6*t2+3*t3)/6;WY[2]=(1+3*t+3*t2-3*t3)/6;WY[3]=t3/6;
+    var acc=0;KW[1]=KW[2]=KW[3]=0;
+    for(k=0;k<16;k++){v=V16[k];var l=v&15;if(!l)continue;var w=WX[k&3]*WY[k>>2]*l;acc+=w;KW[(v>>4)||1]+=w}
+    if(acc<0.5)return 0;
+    // l8 = intensity on the 1-8 palette scale (the fine grid stores 15 steps)
+    var l8=ds.fine?0.5+acc*0.5:acc,li=l8-1<0?0:l8-1>7?7:l8-1,i0=Math.floor(li),i1=i0<7?i0+1:7,f=li-i0,r=0,g=0,bb=0;
+    for(k=1;k<4;k++){var kw=KW[k];if(!kw)continue;var pk=PAL[k];r+=kw*(pk[i0][0]*(1-f)+pk[i1][0]*f);g+=kw*(pk[i0][1]*(1-f)+pk[i1][1]*f);bb+=kw*(pk[i0][2]*(1-f)+pk[i1][2]*f)}
+    // crisp edge: fully solid within a third of a step, with a slightly darker rim so shapes read on any background
+    var e=(acc-0.5)*3;if(e>1)e=1;var rim=(0.8+0.2*e)/acc;OUT[0]=r*rim;OUT[1]=g*rim;OUT[2]=bb*rim;OUT[3]=245*e;return -1}
+  function samp(ds,gv,layer,lat,lon){if(!ds.isH)return sampC(ds,gv,layer,lat,lon);if(layer=="radar")return sampF(ds,gv,lat,lon);var m=ds.m,sx=(lon-m.west)/ds.dlon,sy=(m.north-lat)/ds.dlat;if(sx<-.5||sy<-.5||sx>m.nx-.5||sy>m.ny-.5)return null;
     var nx=m.nx,ny=m.ny,x0=Math.max(0,Math.min(nx-1,Math.floor(sx))),x1=Math.min(nx-1,x0+1),y0=Math.max(0,Math.min(ny-1,Math.floor(sy))),y1=Math.min(ny-1,y0+1),fx=Math.max(0,Math.min(1,sx-x0)),fy=Math.max(0,Math.min(1,sy-y0)),D=gv.a,b=gv.base;
     var a00=D[b+y0*nx+x0],a01=D[b+y0*nx+x1],a10=D[b+y1*nx+x0],a11=D[b+y1*nx+x1],w00=(1-fx)*(1-fy),w01=fx*(1-fy),w10=(1-fx)*fy,w11=fx*fy;
     if(ds.isH&&(a00==255||a01==255||a10==255||a11==255))return null;
-    if(layer=="radar"){var l=(a00&15)*w00+(a01&15)*w01+(a10&15)*w10+(a11&15)*w11;if(l<0.5)return 0;
-      var r=0,g=0,bb=0,ws=0,cs=[a00,a01,a10,a11],ww=[w00,w01,w10,w11];
-      for(var q=0;q<4;q++){var v=cs[q];if(!v||!(v&15))continue;var pk=PAL[(v>>4)||1]||PAL[1],li=Math.max(0,Math.min(7,l-1)),i0=Math.floor(li),i1=Math.min(7,i0+1),f=li-i0,wq=ww[q]*(v&15);
-        r+=wq*(pk[i0][0]*(1-f)+pk[i1][0]*f);g+=wq*(pk[i0][1]*(1-f)+pk[i1][1]*f);bb+=wq*(pk[i0][2]*(1-f)+pk[i1][2]*f);ws+=wq}
-      if(!ws)return 0;OUT[0]=r/ws;OUT[1]=g/ws;OUT[2]=bb/ws;OUT[3]=Math.min(235,Math.max(0,(l-0.5)*260));return -1}
     return Math.round(a00*w00+a01*w01+a10*w10+a11*w11)}
   // weather canvas redrawn at screen resolution for the current view: crisp at any zoom
   var cv=document.createElement("canvas");cv.className="wxcv";cv.style.position="absolute";cv.style.pointerEvents="none";map.getPane("wx").appendChild(cv);
-  var raf=0;function redraw(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;draw()})}
+  var raf=0,wantFast=false,zooming=false;function redraw(fast){wantFast=fast===true;if(raf)return;raf=requestAnimationFrame(function(){raf=0;draw(wantFast)})}
   // which sharp model drives this frame: HRRR (radar, first 48 h) → National Blend (to 10 days) → none (GFS only)
-  function hiSrc(fr){if(layer=="radar"){if(fr.h>=0&&HD&&HD.chunks.length)return{ds:HDs,f0:fr.h,f1:-1,w:0,name:"HRRR 3 km model"};if(fr.nr>=0&&NOK)return{ds:NDs,f0:fr.nr,f1:-1,w:0,name:"National Blend 2.5 km (6-hr avg)"};return null}
-    if(NOK&&(fr.n0>=0||fr.n1>=0))return{ds:NDs,f0:fr.n0,f1:fr.n1,w:fr.w,name:"National Blend 2.5 km"};return null}
-  function draw(){var fr=F[frame];if(!G||!G.radar||!fr){cv.style.display="none";return}cv.style.display="";
-    var sz=map.getSize(),S2=sz.x<700?1.5:1.25,W=Math.ceil(sz.x/S2),Hh=Math.ceil(sz.y/S2);cv.width=W;cv.height=Hh;cv.style.width=sz.x+"px";cv.style.height=sz.y+"px";L.DomUtil.setPosition(cv,map.containerPointToLayerPoint([0,0]));
+  function hgot(fr){return fr.h>=0&&HD&&HDs.some(function(d){return d.chunks[Math.floor(fr.h/d.per)]})}
+  function hiSrc(fr){if(layer=="radar"){if(hgot(fr))return{ds:HDs,f0:fr.h,f1:-1,w:0,name:"HRRR 3 km model"};if(fr.nr>=0&&NOK.radar)return{ds:NDs,f0:fr.nr,f1:-1,w:0,name:"National Blend 2.5 km (6-hr avg)"};return null}
+    if(NOK.snow&&(fr.n0>=0||fr.n1>=0))return{ds:NDs,f0:fr.n0,f1:fr.n1,w:fr.w,name:"National Blend 2.5 km"};return null}
+  function draw(fast){var fr=F[frame];if(!G||!fr||zooming){cv.style.display="none";return}cv.style.display="";
+    // one canvas pixel per screen pixel (up to 2x on sharp phone and laptop screens), capped so every device stays smooth
+    var sz=map.getSize(),dpr=Math.min(window.devicePixelRatio||1,2),cap=timer?3.2e5:1.5e6,S2=fast?Math.max(1.5,Math.sqrt(sz.x*sz.y/2.5e5)):Math.max(1/dpr,Math.sqrt(sz.x*sz.y/cap)),W=Math.ceil(sz.x/S2),Hh=Math.ceil(sz.y/S2);if(!(W>0&&Hh>0))return;cv.width=W;cv.height=Hh;cv.style.width=sz.x+"px";cv.style.height=sz.y+"px";L.DomUtil.setPosition(cv,map.containerPointToLayerPoint([0,0]));
     var x=cv.getContext("2d"),img=x.createImageData(W,Hh),o=img.data,lonC=new Float64Array(W),latR=new Float64Array(Hh);
     for(var i=0;i<W;i++)lonC[i]=map.containerPointToLatLng([(i+.5)*S2,0]).lng;for(var j=0;j<Hh;j++)latR[j]=map.containerPointToLatLng([0,(j+.5)*S2]).lat;
     var hs=hiSrc(fr),gA=hs?hs.ds.map(function(d){return getv(d,hs.f0,layer)}):null,gB=hs&&layer=="snow"?hs.ds.map(function(d){return getv(d,hs.f1,"snow")}):null,hw2=hs?hs.w:0;
@@ -1585,7 +1654,7 @@ details.trip[open]>summary::before{content:"▾ "}
           if(!hit)c=gc;else{var a1=hc?hc[3]*hw:0,a2=gc?gc[3]*(1-hw):0,at=a1+a2;c=at>0?[((hc?hc[0]*a1:0)+(gc?gc[0]*a2:0))/at,((hc?hc[1]*a1:0)+(gc?gc[1]*a2:0))/at,((hc?hc[2]*a1:0)+(gc?gc[2]*a2:0))/at,at]:null}}
         if(!c){o[d+3]=0;continue}o[d]=c[0];o[d+1]=c[1];o[d+2]=c[2];o[d+3]=c[3]}}
     x.putImageData(img,0,0)}
-  map.on("move resize",redraw);map.on("zoomstart",function(){cv.style.display="none"});map.on("zoomend",redraw);
+  map.on("move",function(){redraw(true)});map.on("moveend resize",function(){redraw(false)});map.on("zoomstart",function(){zooming=true;cv.style.display="none"});map.on("zoomend",function(){zooming=false;redraw(false);setTimeout(declutter,60)});
   function fmt(t){return t.toLocaleString([], {weekday:"short",hour:"numeric"})}
   function rel(t){var hh=Math.round((t.getTime()-Date.now())/3600000);if(Math.abs(hh)<=1)return"right now";if(hh<0)return-hh+" hrs ago";if(hh<48)return"in "+hh+" hrs";return"in "+Math.round(hh/24)+" days"}
   // ---- wind: GFS 10 m wind, color = speed, moving streaks = direction (like a weather app wind map) ----
@@ -1620,11 +1689,12 @@ details.trip[open]>summary::before{content:"▾ "}
   map.on("moveend zoomend resize",function(){moving=false;if(layer==="wind"){resetParticles();startParticles()}});
   function legend(){var g=$("legend");if(layer=="wind"){g.innerHTML="<span>Wind at ground level (mph):</span>"+[[5,"5"],[10,"10"],[20,"20"],[28,"30"],[36,"40"],[45,"50"],[60,"60+"]].map(function(q){var c=wcol(q[0]);return'<span><i style="display:inline-block;width:12px;height:10px;background:rgb('+c.map(Math.round).join(",")+');margin-right:3px"></i>'+q[1]+"</span>"}).join("")+'<span class="mut">The moving streaks show which way the wind blows. Zoom out (or tap Pacific) to watch storms come in off the ocean.</span>';return}
     if(layer=="radar"){function sw(p){return'<span class="sw">'+p.map(function(c){return'<i style="background:'+c+'"></i>'}).join("")+"</span>"}
-      g.innerHTML="<span>Light → heavy:</span><span>Snow"+sw(SNOW)+"</span><span>Mix/ice"+sw(MIX)+"</span><span>Rain"+sw(RAIN)+"</span><span class=\"mut\">Zoomed out, the Pacific and Canada use a coarser global model so you can see storms coming; zoomed in, only the sharp U.S. models are shown.</span>"}
+      g.innerHTML="<span>Light → heavy:</span><span>Snow"+sw(SNOW)+"</span><span>Mix/ice"+sw(MIX)+"</span><span>Rain"+sw(RAIN)+"</span>"}
     else{g.innerHTML="<span>Snow piled up by the time shown:</span>"+SB.map(function(b,i){return'<span><i style="display:inline-block;width:12px;height:10px;background:'+SC[i]+';margin-right:3px"></i>'+b+'"</span>'}).join("")}}
   function show(f){frame=f;var fr=F[f];if(!fr)return;var t=fr.t;
     $("tmain").textContent=fmt(t);
-    var hs=layer=="wind"?null:hiSrc(fr),src=layer=="wind"?"GFS wind, 10 m above ground":hs?hs.name:G?(NB&&!NOK?"GFS 25 km (sharp layer loading…)":"GFS 25 km model"):"blended resort forecast";
+    var lk=layer=="snow"?"snow":"radar",pend=(lk=="radar"&&fr.h>=0&&HD&&!hgot(fr))||(NB&&!NOK[lk]&&(fr.h<0||lk=="snow"));
+    var hs=layer=="wind"?null:hiSrc(fr),src=layer=="wind"?(WD?"GFS wind, 10 m above ground":"Loading wind…"):hs?hs.name:G?(pend?"Loading the sharp layer…":"GFS 25 km model"):"blended resort forecast";
     $("tsub").textContent=rel(t)+" · "+src;
     draw();
     labels()}
@@ -1636,26 +1706,44 @@ details.trip[open]>summary::before{content:"▾ "}
   sl.addEventListener("input",function(){stop();show(+sl.value)});
   document.querySelectorAll("#seg button").forEach(function(b){b.onclick=function(){layer=b.getAttribute("data-l");
     if(layer=="snow"&&frame===start){var tgt=Date.now()+5*86400000,bi=start;for(var q=start;q<F.length;q++){if(F[q].t.getTime()<=tgt)bi=q}frame=bi;sl.value=bi}
-    document.querySelectorAll("#seg button").forEach(function(x){x.classList.toggle("on",x===b)});if(layer!=="wind")stopParticles();else resetParticles();legend();show(frame)}});
+    document.querySelectorAll("#seg button").forEach(function(x){x.classList.toggle("on",x===b)});if(layer!=="wind")stopParticles();else{resetParticles();loadWind()}
+    Q.sort(function(a,c){return(c[2]==layer)-(a[2]==layer)});legend();show(frame)}});
   map.on("click",function(e){if(layer=="wind"){var fw=F[frame],ww=windAt(fw.g,e.latlng.lat,e.latlng.lng);if(ww){var mph=Math.round(Math.sqrt(ww[0]*ww[0]+ww[1]*ww[1])*2.237),dir=(Math.atan2(-ww[0],-ww[1])*180/Math.PI+360)%360,names=["N","NE","E","SE","S","SW","W","NW"];
       L.popup().setLatLng(e.latlng).setContent("<b>"+fmt(fw.t)+"</b><br>Wind "+mph+" mph from the "+names[Math.round(dir/45)%8]+'<br><span style="color:#888">GFS model, 10 m above ground</span>').openOn(map)}return}
-    if(!G||!G.radar)return;var fr=F[frame],la=e.latlng.lat,lo=e.latlng.lng,kinds={1:"Rain",2:"Snow",3:"Mixed or icy"},ints=["","very light","very light","light","light","moderate","moderate","heavy","very heavy"],vr=0,srcn="GFS model, ~25 km grid";
+    if(!G)return;var fr=F[frame],la=e.latlng.lat,lo=e.latlng.lng,kinds={1:"Rain",2:"Snow",3:"Mixed or icy"},ints=["","very light","very light","light","light","moderate","moderate","heavy","very heavy"],vr=0,srcn="GFS model, ~25 km grid";
     function pick(ds,f,layer){var i=Math.round((lo-ds.m.west)/ds.dlon),j=Math.round((ds.m.north-la)/ds.dlat);if(i<0||j<0||i>=ds.m.nx||j>=ds.m.ny)return null;var gv=getv(ds,f,layer);return gv?gv.a[gv.base+j*ds.m.nx+i]:null}
-    vr=null;if(fr.h>=0&&HD&&HD.chunks.length){for(var q=0;q<HDs.length;q++){var hv=pick(HDs[q],fr.h,"radar");if(hv!==null&&hv!==255){vr=hv;srcn="HRRR model, ~3 km";break}}}
-    if(vr===null&&fr.nr>=0&&NOK){for(var q=0;q<NDs.length;q++){var nv=pick(NDs[q],fr.nr,"radar");if(nv!==null&&nv!==255){vr=nv;srcn="National Blend, ~2.5 km, 6-hr average";break}}}
+    vr=null;if(hgot(fr)){for(var q=0;q<HDs.length;q++){var hv=pick(HDs[q],fr.h,"radar");if(hv!==null&&hv!==255){vr=hv;if(HDs[q].fine&&(hv&15))vr=(hv&240)|Math.round(0.5+(hv&15)*0.5);srcn="HRRR model, ~3 km";break}}}
+    if(vr===null&&fr.nr>=0&&NOK.radar){for(var q=0;q<NDs.length;q++){var nv=pick(NDs[q],fr.nr,"radar");if(nv!==null&&nv!==255){vr=nv;srcn="National Blend, ~2.5 km, 6-hr average";break}}}
     if(vr===null)vr=pick(G,fr.g,"radar")||0;
-    var vs=null,ssrc="GFS";if(NOK&&(fr.n0>=0||fr.n1>=0)){for(var q=0;q<NDs.length;q++){var a0=fr.n0>=0?pick(NDs[q],fr.n0,"snow"):0,a1=fr.n1>=0?pick(NDs[q],fr.n1,"snow"):0;if(a0!==null&&a1!==null&&a0!==255&&a1!==255){vs=(a0*(1-fr.w)+a1*fr.w)/2;ssrc="National Blend";break}}}
+    var vs=null,ssrc="GFS";if(NOK.snow&&(fr.n0>=0||fr.n1>=0)){for(var q=0;q<NDs.length;q++){var a0=fr.n0>=0?pick(NDs[q],fr.n0,"snow"):0,a1=fr.n1>=0?pick(NDs[q],fr.n1,"snow"):0;if(a0!==null&&a1!==null&&a0!==255&&a1!==255){vs=(a0*(1-fr.w)+a1*fr.w)/2;ssrc="National Blend";break}}}
     if(vs===null)vs=fr.g>=0?(pick(G,fr.g,"snow")||0)/2:0;
     var k=vr>>4,l=vr&15,nowtxt=vr&&l?kinds[k]+", "+ints[Math.min(l,8)]:"Nothing falling";
     L.popup().setLatLng(e.latlng).setContent("<b>"+fmt(fr.t)+"</b><br>"+nowtxt+'<br><span style="color:#888">'+srcn+"</span><br>Snow piled up from now ("+ssrc+"): "+(vs<0.5?"under 0.5":Math.round(vs*2)/2)+'"').openOn(map)});
   if(!G){$("seg").style.display="none";$("legend").textContent="Model map unavailable tonight; resort numbers still update."}
-  pc.style.display="none";legend();show(start);
-  if(WM){var wim=new Image();wim.onload=function(){try{var c=document.createElement("canvas");c.width=wim.naturalWidth;c.height=wim.naturalHeight;var cx=c.getContext("2d",{willReadFrequently:true});cx.drawImage(wim,0,0);var d=cx.getImageData(0,0,c.width,c.height).data,n=d.length/4,u=new Uint8Array(n),v=new Uint8Array(n);for(var i=0;i<n;i++){u[i]=d[i*4];v[i]=d[i*4+1]}WD={u:u,v:v};if(layer=="wind")show(frame)}catch(e){}};wim.src=WM.file}
-  else{var wb=document.querySelector('#seg button[data-l="wind"]');if(wb)wb.style.display="none"}
-  if(G){var jobs=[sprite("radar.png"),sprite("snowacc.png")];HDs.forEach(function(d){d.m.chunks.forEach(function(c){jobs.push(sprite(c.file))})});HDs.forEach(function(d){if(d.m.edge)sprite(d.m.edge).then(function(e){d.edge=e;redraw()})});
-    Promise.all(jobs).then(function(a){G.radar=a[0];G.snow=a[1];var pos=2;HDs.forEach(function(d){d.chunks=a.slice(pos,pos+d.m.chunks.length);pos+=d.m.chunks.length;if(d.chunks.some(function(x){return!x}))d.chunks=[]});if(!G.radar){$("legend").textContent="Model map could not load."}show(frame);
-      if(NDs.length){var nj=[];NDs.forEach(function(d){Object.keys(d.m.layers).forEach(function(k){d.m.layers[k].forEach(function(c,ci){nj.push(sprite(c.file).then(function(a){d.L[k][ci]=a}))})});if(d.m.edge)nj.push(sprite(d.m.edge).then(function(e){d.edge=e}))});
-        Promise.all(nj).then(function(){NOK=NDs.every(function(d){return Object.keys(d.m.layers).every(function(k){var A=d.L[k];return A.length==d.m.layers[k].length&&A.every(Boolean)})});show(frame)})}})}
+  // hide a town name when a resort label sits on top of it
+  function declutter(){var rs=[];marks.forEach(function(o){var t=o.m.getTooltip&&o.m.getTooltip(),el=t&&o.m.isTooltipOpen()&&t.getElement&&t.getElement();if(el)rs.push(el.getBoundingClientRect())});
+    cityL.forEach(function(c){var el=map.hasLayer(c.m)&&c.m.getElement&&c.m.getElement();if(!el)return;el.style.visibility="";var b=el.getBoundingClientRect(),hit=false;
+      for(var q=0;q<rs.length;q++){var r=rs[q];if(b.left<r.right+2&&b.right>r.left-2&&b.top<r.bottom+1&&b.bottom>r.top-1){hit=true;break}}
+      if(hit)el.style.visibility="hidden"})}
+  pc.style.display="none";legend();show(start);setTimeout(declutter,60);
+  var windAsked=false;
+  function loadWind(){if(!WM||windAsked)return;windAsked=true;var wim=new Image();wim.onload=function(){try{var c=document.createElement("canvas");c.width=wim.naturalWidth;c.height=wim.naturalHeight;var cx=c.getContext("2d",{willReadFrequently:true});cx.drawImage(wim,0,0);var d=cx.getImageData(0,0,c.width,c.height).data,n=d.length/4,u=new Uint8Array(n),v=new Uint8Array(n);for(var i=0;i<n;i++){u[i]=d[i*4];v[i]=d[i*4+1]}WD={u:u,v:v};c.width=c.height=1;if(layer=="wind")show(frame)}catch(e){}};wim.src=WM.file}
+  if(!WM){var wb=document.querySelector('#seg button[data-l="wind"]');if(wb)wb.style.display="none"}
+  // Download queue: [file, callback, layer]. Two at a time keeps memory low on phones and gets the first picture up sooner.
+  var Q=[],act=0;
+  function pump(){while(act<2&&Q.length){(function(j){act++;sprite(j[0]).then(function(a){act--;try{j[1](a)}catch(e){}pump()})})(Q.shift())}}
+  if(G){
+    function hjob(d,ci){var c=d.m.chunks[ci];if(c)Q.push([c.file,function(a){d.chunks[ci]=a;var fr=F[frame];if(fr&&fr.h>=0&&Math.floor(fr.h/d.per)===ci)show(frame)},"radar"])}
+    var h0=Math.max(0,F[start]?F[start].h:0);
+    HDs.forEach(function(d){hjob(d,Math.floor(h0/d.per));if(d.m.edge)Q.push([d.m.edge,function(e){d.edge=e;redraw()},"radar"])});
+    Q.push(["radar.png",function(a){G.radar=a;if(!a)$("legend").textContent="Model map could not load.";show(frame)},"radar"]);
+    HDs.forEach(function(d){for(var ci=0;ci<d.m.chunks.length;ci++){if(ci!==Math.floor(h0/d.per))hjob(d,ci)}});
+    NDs.forEach(function(d){if(d.m.edge)Q.push([d.m.edge,function(e){d.edge=e},"radar"])});
+    ["radar","snow"].forEach(function(k){
+      if(k=="snow")Q.push(["snowacc.png",function(a){G.snow=a;if(layer=="snow")show(frame)},"snow"]);
+      NDs.forEach(function(d){(d.m.layers[k]||[]).forEach(function(c,ci){Q.push([c.file,function(a){if(a){d.L[k][ci]=a;d.got[k]++}
+        NOK[k]=NDs.every(function(x){return x.got[k]===(x.m.layers[k]||[]).length});if(NOK[k])show(frame)},k])})})});
+    pump()}
 })();
 </script>
 <div id="lb" role="dialog" aria-label="Photo"><img alt=""><div></div></div>

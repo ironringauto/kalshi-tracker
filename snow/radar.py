@@ -185,8 +185,11 @@ def build(out_dir, now=None, log=print):
 # ---------- HRRR: 3 km model, next 48 hours, whole CONUS (future radar only) ----------
 # Regridded to two lat/lon grids: sharp in the West, coarser in the East. 255 = outside HRRR coverage.
 HR_BOX = dict(toplat=53.5, bottomlat=20.5, leftlon=-135, rightlon=-60)
-HR_PARTS = [("W", 53.0, 21.0, -135.0, -100.0, 0.04, 8), ("E", 53.0, 21.0, -100.0, -60.0, 0.08, 12)]
-HR_HOURS = list(range(1, 25)) + list(range(26, 49, 2))
+# West at 0.03 degrees (about 3 km, the model's own grid spacing). Chunks stay under 8 million pixels each:
+# phones cannot decode larger images.
+HR_PARTS = [("W", 53.0, 21.0, -135.0, -100.0, 0.03, 6), ("E", 53.0, 21.0, -100.0, -60.0, 0.08, 12)]
+HR_HOURS = list(range(1, 49))  # every hour for the full 48
+HR_LEVELS = 15  # intensity steps of 2.5 dBZ from 10 dBZ up (the coarse grids use 8 steps)
 
 
 def latest_hrrr(now):
@@ -265,8 +268,8 @@ def build_hrrr(out_dir, now=None, log=print):
             g = lambda nm: np.asarray(v.get(nm, np.zeros_like(v["refc"]))).ravel()[p["idx"]]
             dbz, t2 = g("refc"), g("t2")
             sn, rn, ice = g("csnow"), g("crain"), g("cfrzr") + g("cicep")
-            lvl = np.clip(((dbz - 12) // 5 + 1), 0, 8).astype("uint8")
-            lvl[dbz < 12] = 0
+            lvl = np.clip(np.floor((dbz - 10) / 2.5) + 1, 0, HR_LEVELS).astype("uint8")
+            lvl[dbz < 10] = 0
             kind = np.where(ice > 0.5, 3, np.where(sn > 0.5, np.where(rn > 0.5, 3, 2), np.where(rn > 0.5, 1, np.where(t2 <= 0.5, 2, 1))))
             b = np.where(lvl > 0, kind * 16 + lvl, 0).astype("uint8")
             b[p["far"]] = 255
@@ -283,7 +286,7 @@ def build_hrrr(out_dir, now=None, log=print):
             padded[:, -1] = padded[:, -2]
         else:
             padded[:, 0] = padded[:, 1]
-        edge = np.clip(distance_transform_edt(~padded)[1:-1, 1:-1] / (40.0 if p["name"] == "W" else 20.0), 0, 1)
+        edge = np.clip(distance_transform_edt(~padded)[1:-1, 1:-1] / (1.6 / p["res"]), 0, 1)  # fade over ~1.6 degrees
         Image.fromarray((edge * 255).astype("uint8"), "L").save(os.path.join(out_dir, f"hrrr{p['name']}_edge.png"), optimize=True)
         files = []
         for c in range(0, len(p["frames"]), p["chunk"]):
@@ -292,7 +295,7 @@ def build_hrrr(out_dir, now=None, log=print):
             files.append({"file": fname, "n": len(p["frames"][c:c + p["chunk"]])})
         meta.append({"name": p["name"], "nx": len(p["lon"]), "ny": len(p["lat"]), "north": float(p["lat"][0]), "south": float(p["lat"][-1]),
                      "west": float(p["lon"][0]), "east": float(p["lon"][-1]), "chunks": files, "edge": f"hrrr{p['name']}_edge.png"})
-    return {"run": run.isoformat(), "times": times, "parts": meta}
+    return {"run": run.isoformat(), "times": times, "parts": meta, "levels": HR_LEVELS}
 
 
 # ---------- NBM (National Blend of Models): 2.5 km, 6-hourly, ~10 days, CONUS ----------
