@@ -2,7 +2,7 @@
 X posts from road agencies, avalanche danger. Everything is downloaded at run time
 and saved into the output folder, because the published page cannot load other sites.
 """
-import gzip, html, io, json, math, os, re, time, urllib.parse, urllib.request
+import gzip, html, io, json, math, os, re, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
 
@@ -97,8 +97,17 @@ DANGER = {1: ("Low", "#50b848"), 2: ("Moderate", "#fff200"), 3: ("Considerable",
 # ---------------------------------------------------------------- helpers
 def http(url, timeout=25, raw=False):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        b = r.read()
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                b = r.read()
+            break
+        except (urllib.error.URLError, ConnectionError) as e:
+            # Caltrans drops about half of all connections; a reset is worth another try
+            reason = getattr(e, "reason", e)
+            if attempt == 4 or not isinstance(reason, ConnectionResetError):
+                raise
+            time.sleep(1 + attempt)
     if b[:2] == b"\x1f\x8b":
         b = gzip.decompress(b)
     return b if raw else b.decode("utf-8", "ignore")
